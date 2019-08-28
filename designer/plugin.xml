@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension
+         id="product"
+         name="Judo Designer IDE"
+         point="org.eclipse.core.runtime.products">
+      <product
+            application="org.eclipse.ui.ide.workbench"
+            name="Judo Eclipse Designer Tools">
+         <property
+               name="appName"
+               value="Judo Eclipse Designer Tools">
+         </property>
+         <property
+               name="aboutText"
+               value="Specified in the plugin.xml of the branding plugin.">
+         </property>
+         <property
+               name="startupForegroundColor"
+               value="FF5800">
+         </property>
+         <property
+               name="startupMessageRect"
+               value="7,265,320,20">
+         </property>
+         <property
+               name="startupProgressRect"
+               value="2,290,448,10">
+         </property>
+         <property
+               name="aboutImage"
+               value="eclipse_lg.png">
+         </property>
+<!--         <property
+               name="windowImages"
+               value="judo-icon16.png,judo-icon32.png,judo-icon48.png,judo-icon256.png">
+         </property> -->
+         <property
+              name="introBrandingImage"
+              value="product:intro-judo.png">
+         </property>
+         <property
+               name="introTitle"
+               value="Welcome to the Judo Eclipse Designer Tools">
+         </property>
+         <property
+               name="introBrandingImageText"
+               value="Judo Eclipse Project">
+         </property>
+         <property
+               name="applicationXMI"
+               value="org.eclipse.platform/LegacyIDE.e4xmi">
+         </property>
+         <property 
+               name="cssTheme"
+               value="org.eclipse.e4.ui.css.theme.e4_default">
+         </property>
+         <property
+               name="applicationCSSResources" 
+               value="platform:/plugin/org.eclipse.ui.themes/images/"> 
+         </property>
+         <property
+               name="introDescription-root"
+               value="Get Started...">
+         </property>
+         <property
+               name="buildIdLocation"
+               value="0,220">
+         </property>
+         <property
+               name="buildIdSize"
+               value="293,40">
+         </property>
+         <property
+               name="preferenceCustomization"
+               value="plugin_customization.ini">
+         </property>
+      </product>
+   </extension>
+    <!--
+
+   <extension
+         point="org.eclipse.ui.intro">
+      <introProductBinding
+            introId="org.eclipse.ui.intro.universal"
+            productId="hu.blackbelt.judo.eclipse.epp.package.designer.product">
+      </introProductBinding>
+   </extension>
+ 	<extension
+         point="org.eclipse.ui.intro.quicklinks">
+       <url
+            location="http://org.eclipse.ui.intro/showHelpTopic?id=/org.eclipse.emf.ecoretools.doc/doc/EcoreTools%20User%20Manual.html"
+            label="%ql.ecoreHelp.label"
+            description="%ql.ecoreHelp.description"
+            icon="platform:/plugin/org.eclipse.ui.intro.universal/themes/solstice/graphics/icons/ctool/start-cheatsheet.png"
+            importance="high">
+      </url>      
+      <command
+            id="org.eclipse.ui.newWizard(newWizardId=org.eclipse.ecoretools.emf.design.wizardID)"
+            description="%ql.newEcoreProject.description"
+            label="%ql.newEcoreProject.label"
+            importance="high"
+            resolution="launchbar">
+      </command>      
+      <command
+            id="org.eclipse.oomph.setup.ui.questionnaire"
+            importance="medium"
+            icon="platform:/plugin/org.eclipse.ui.intro.universal/themes/solstice/graphics/icons/ctool/settings.png"
+            label="%ql.setupQuestionnaire.label">
+      </command>
+      <override
+            command="org.eclipse.ui.newWizard*"
+            icon="platform:/plugin/org.eclipse.ui.intro.universal/themes/solstice/graphics/icons/ctool/new-project.png"
+            theme="org.eclipse.ui.intro.universal.solstice">
+      </override>      
+      <command
+            id="org.eclipse.epp.mpc.ui.command.showMarketplaceWizard(trigger=welcome)"
+            label="%ql.mpc.label"
+            description="%ql.mpc.description"
+            icon="platform:/plugin/org.eclipse.epp.mpc.ui/intro/css/marketplace.png">
+      </command>
+   </extension>
+   -->
+    <!-- Make sure the 'launch' action sets are available with the modeling perspective, see bug 5180 -->
+   <extension point="org.eclipse.ui.perspectiveExtensions">
+	<perspectiveExtension targetID="org.eclipse.sirius.ui.tools.perspective.modeling">
+		<actionSet id="org.eclipse.debug.ui.launchActionSet">
+		</actionSet>
+	</perspectiveExtension>
+	</extension>
+</plugin>
