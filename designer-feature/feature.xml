@@ -2,7 +2,7 @@
 <feature
       id="hu.blackbelt.judo.eclipse.epp.package.designer.feature"
       label="Judo EPP Designer Feature"
-      version="4.12.0.qualifier"
+      version="1.0.0.qualifier"
       provider-name="BlackBelt Technology"
       plugin="hu.blackbelt.judo.eclipse.epp.package.designer"
       license-feature="org.eclipse.license"
@@ -20,12 +20,6 @@
       %license
    </license>
 
-<!--
-   <includes
-         id="org.eclipse.platform"
-         version="0.0.0"
-         search-location="both"/>
--->
    <plugin
          id="hu.blackbelt.judo.eclipse.epp.package.designer"
          download-size="0"

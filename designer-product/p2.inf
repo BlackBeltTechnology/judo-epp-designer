@@ -5,10 +5,10 @@ properties.0.name = org.eclipse.equinox.p2.type.product
 properties.0.value = true
 
 properties.1.name = org.eclipse.equinox.p2.description
-properties.1.value = 2019-06 Release of the Eclipse Modeling Tools package.
+properties.1.value = Release of the Judo Designer package.
 
 properties.2.name = org.eclipse.equinox.p2.provider
-properties.2.value = Eclipse Packaging Project
+properties.2.value = BlackBelt Technology
 
 # Bug 490515 - Prevent upgrade from old to new EPP package layout
 # https://bugs.eclipse.org/bugs/show_bug.cgi?id=490515

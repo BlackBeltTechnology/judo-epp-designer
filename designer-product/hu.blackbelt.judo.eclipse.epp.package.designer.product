@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?pde version="3.5"?>
 
-<product name="Judo Eclipse Modeling Tools" uid="hu.blackbelt.judo.eclipse.epp.package.designer.product" id="hu.blackbelt.judo.eclipse.epp.package.designer.product" application="org.eclipse.ui.ide.workbench" version="4.12.0.qualifier" useFeatures="true" includeLaunchers="true">
+<product name="Judo Designer" uid="hu.blackbelt.judo.eclipse.epp.package.designer.product" id="hu.blackbelt.judo.eclipse.epp.package.designer.product" application="org.eclipse.ui.ide.workbench" version="4.12.0.qualifier" useFeatures="true" includeLaunchers="true">
 
    <aboutInfo>
       <image path="/hu.blackbelt.judo.eclipse.epp.package.modeling/eclipse_lg.png"/>
@@ -38,7 +38,14 @@ openFile
       <vmArgsMac>-XstartOnFirstThread
 -Dorg.eclipse.swt.internal.carbon.smallFonts
 -Xdock:icon=../Resources/judo-icon256.icns
+-javaagent:../Eclipse/lombok.jar
       </vmArgsMac>
+      <vmArgsLin>
+-javaagent:lombok.jar
+      </vmArgsLin>
+      <vmArgsWin>
+-javaagent:lombok.jar      
+      </vmArgsWin>
    </launcherArgs>
 
    <windowImages/>
@@ -51,8 +58,9 @@ openFile
    <launcher name="judo-designer">
       <linux icon="icons/judo-icon256.xpm"/>
       <macosx icon="icons/judo-icon256.icns"/>
-      <win useIco="false">
-         <ico path="launch/judo-icon256.ico"/>
+      <win useIco="true">
+         <ico path="launch/judo-icon.ico"/>
+         <!--
          <bmp
             winSmallHigh="icons/judo-icon16_32.bmp"
             winSmallLow="icons/judo-icon16_8.bmp"
@@ -61,6 +69,7 @@ openFile
             winLargeHigh="icons/judo-icon48_32.bmp"
             winLargeLow="icons/judo-icon48_8.bmp"
             winExtraLargeHigh="icons/judo-icon256_32.bmp"/>
+            -->
       </win>
    </launcher>
 
@@ -202,15 +211,13 @@ Java and all Java-based trademarks are trademarks of Oracle Corporation in the U
    </plugins>
 
    <features>
-      <feature id="hu.blackbelt.judo.eclipse.epp.package.designer.feature" version="4.12.0.qualifier"/>
+      <feature id="hu.blackbelt.judo.eclipse.epp.package.designer.feature" installMode="root"/>
       <feature id="hu.blackbelt.judo.meta.esm.feature" installMode="root"/>
-      <feature id="org.eclipse.epsilon.emf.dt.dependencies.feature" installMode="root"/>
-      <feature id="org.eclipse.epsilon.emf.dt.feature" installMode="root"/>
-      <feature id="org.eclipse.epsilon.emf.feature" installMode="root"/>
       <feature id="org.eclipse.e4.rcp" installMode="root"/>
       <feature id="org.eclipse.emf.common" installMode="root"/>
       <feature id="org.eclipse.emf.ecore" installMode="root"/>
       <feature id="org.eclipse.platform" installMode="root"/>
+      <feature id="org.eclipse.sirius.runtime.ide.ui" installMode="root"/>
    </features>
 
    <configurations>
