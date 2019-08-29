@@ -14,23 +14,8 @@
   <artifactId>hu.blackbelt.judo.eclipse.epp.package.designer.product</artifactId>
   <packaging>eclipse-repository</packaging>
 
-  <pluginRepositories>
-      <pluginRepository>
-          <id>eclipse-cbi</id>
-          <url>https://repo.eclipse.org/content/groups/cbi/</url>
-      </pluginRepository>
-  </pluginRepositories>
-  
   <build>
       <plugins>
-          
-          <plugin>
-              <groupId>org.eclipse.tycho</groupId>
-              <artifactId>target-platform-configuration</artifactId>
-              <configuration>
-                  <executionEnvironment>JavaSE-1.8</executionEnvironment>
-              </configuration>
-          </plugin>
           
           <plugin>
 	         <groupId>org.eclipse.tycho</groupId>
@@ -41,113 +26,12 @@
 	            <repositoryName>Judo Designer Build ${project.version}</repositoryName>
 	         </configuration>
 	      </plugin>
-          <!-- 
-          <plugin>
-              <groupId>org.eclipse.tycho.extras</groupId>
-              <artifactId>tycho-p2-extras-plugin</artifactId>
-              <executions>
-                  <execution>
-                      <id>mirror-to-central-epp-repository</id>
-                      <phase>verify</phase>
-                      <goals>
-                          <goal>mirror</goal>
-                      </goals>
-                      <configuration>
-                          <targetPlatformAsSource>true</targetPlatformAsSource>
-                          <currentModuleAsSource>true</currentModuleAsSource>
-                          <source/>
-                          <ius>
-                              <iu>
-                                  <query>
-                                      <expression>id ~= /*epp.package*/</expression>
-                                  </query>
-                              </iu>
-                          </ius>
-                          <destination>${eclipse.epp.targetRepository}</destination>
-                          <followOnlyFilteredRequirements>true</followOnlyFilteredRequirements>
-                          <followStrictOnly>true</followStrictOnly>
-                          <includeFeatures>false</includeFeatures>
-                          <includeOptional>false</includeOptional>
-                          <includeNonGreedy>false</includeNonGreedy>
-                          <includePacked>true</includePacked>
-                          <mirrorMetadataOnly>false</mirrorMetadataOnly>
-                          <append>true</append>
-                      </configuration>
-                  </execution>
-              </executions>
-          </plugin>
-          -->
-          
-          <!-- 
-          <plugin>
-              <groupId>org.eclipse.cbi.maven.plugins</groupId>
-              <artifactId>eclipse-dmg-packager</artifactId>
-              <executions>
-                  <execution>
-                      <goals>
-                          <goal>package-dmg</goal>
-                      </goals>
-                      <phase>pre-integration-test</phase>
-                      <configuration>
-                          <skip>true</skip>
-                          <source>${project.build.directory}/products/judo-designer_${project.version}-macosx.cocoa.x86_64.tar.gz</source>
-                          <sign>${eclipse-sign-dmg-property}</sign>
-                          <timeoutMillis>600000</timeoutMillis>
-                      </configuration>
-                  </execution>
-              </executions>
-          </plugin>
-          -->
-          
+
           <plugin>
               <groupId>org.apache.maven.plugins</groupId>
               <artifactId>maven-antrun-plugin</artifactId>
           </plugin>
-          
-          <!-- 
-          <plugin>
-              <groupId>name.abuchen</groupId>
-              <artifactId>fix-info-plist-maven-plugin</artifactId>
-              <executions>
-                  <execution>
-                      <id>fix-info-plist</id>
-                      <phase>package</phase>
-                      <goals>
-                          <goal>fix-info-plist</goal>
-                      </goals>
-                  </execution>
-              </executions>
-              <configuration>
-                  <productId>${project.artifactId}</productId>
-                  <appName>JudoDesigner.app</appName>
-                  <properties>
-                      <property>
-                          <name>CFBundleGetInfoString</name>
-                          <value>Copyright BlackBelt Technology</value>
-                      </property>
-                      <property>
-                          <name>CFBundleIconFile</name>
-                          <value>judo-icon256.icns</value>
-                      </property>
-                      <property>
-                          <name>CFBundleName</name>
-                          <value>Judo Designer</value>
-                      </property>
-                      <property>
-                          <name>CFBundleDisplayName</name>
-                          <value>Judo Designer</value>
-                      </property>
-                  </properties>
-              </configuration>
-          </plugin>
-          -->
-        <!--
-          <plugin>
-              <groupId>hu.blackbelt.judo.eclipse.epp</groupId>
-              <artifactId>eclipse-ini-patcher</artifactId>
-          </plugin>
-          -->
-          
+
           <plugin>
               <groupId>org.eclipse.tycho</groupId>
               <artifactId>tycho-p2-director-plugin</artifactId>
