@@ -21,3 +21,12 @@ org.eclipse.pde.build.append.startlevels=false
 # update.description = Eclipse package upgrade from versions before Eclipse Neon (4.6) is not possible. See bug 332989.
 
 
+instructions.install = \
+    chmod(targetDir:${installFolder},targetFile:add-menuitem.sh,permissions:755); \
+    chmod(targetDir:${installFolder},targetFile:remove-menuitem.sh,permissions:755);
+    
+# instructions.install.import= \
+#    org.eclipse.equinox.p2.touchpoint.eclipse.chmod
+
+# TODO: https://eclipsesource.com/blogs/2013/05/23/custom-touchpoints-in-p2/
+# instructions.configure = com.ianbull.p2.touchpoint.exec.Execute(artifact:@artifact, program:add-menuitem.sh);
