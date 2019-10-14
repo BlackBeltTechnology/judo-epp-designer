@@ -9,8 +9,8 @@
 		  <unit id="org.eclipse.license.feature.group" version="2.0.2.v20181016-2210"/>
 	  </location>
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <repository location="https://nexus.blackbelt.cloud/repository/p2-judo/judo-meta-esm/1.1.0.develop_00160"/>
-		  <unit id="hu.blackbelt.judo.meta.esm.feature.feature.group" version="1.1.0.develop_00160"/>
+		  <repository location="https://nexus.blackbelt.cloud/repository/p2-judo/judo-meta-esm/1.1.0.develop_00161"/>
+		  <unit id="hu.blackbelt.judo.meta.esm.feature.feature.group" version="1.1.0.develop_00161"/>
 	  </location>
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
 		  <repository location="https://nexus.blackbelt.cloud/repository/p2-judo/epsilon-runtime-eclipse/1.2.0.develop_00013/"/>
