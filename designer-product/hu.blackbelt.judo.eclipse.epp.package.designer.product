@@ -35,16 +35,14 @@ openFile
 -XX:+UseStringDeduplication
 --add-modules=ALL-SYSTEM
       </vmArgs>
+      <vmArgsLin>-javaagent:lombok.jar
+      </vmArgsLin>
       <vmArgsMac>-XstartOnFirstThread
 -Dorg.eclipse.swt.internal.carbon.smallFonts
 -Xdock:icon=../Resources/judo-icon256.icns
 -javaagent:../Eclipse/lombok.jar
       </vmArgsMac>
-      <vmArgsLin>
--javaagent:lombok.jar
-      </vmArgsLin>
-      <vmArgsWin>
--javaagent:lombok.jar      
+      <vmArgsWin>-javaagent:lombok.jar
       </vmArgsWin>
    </launcherArgs>
 
@@ -60,16 +58,7 @@ openFile
       <macosx icon="icons/judo-icon256.icns"/>
       <win useIco="true">
          <ico path="launch/judo-icon.ico"/>
-         <!--
-         <bmp
-            winSmallHigh="icons/judo-icon16_32.bmp"
-            winSmallLow="icons/judo-icon16_8.bmp"
-            winMediumHigh="icons/judo-icon32_32.bmp"
-            winMediumLow="icons/judo-icon32_8.bmp"
-            winLargeHigh="icons/judo-icon48_32.bmp"
-            winLargeLow="icons/judo-icon48_8.bmp"
-            winExtraLargeHigh="icons/judo-icon256_32.bmp"/>
-            -->
+         <bmp/>
       </win>
    </launcher>
 
@@ -218,6 +207,7 @@ Java and all Java-based trademarks are trademarks of Oracle Corporation in the U
       <feature id="org.eclipse.emf.ecore" installMode="root"/>
       <feature id="org.eclipse.platform" installMode="root"/>
       <feature id="org.eclipse.sirius.runtime.ide.ui" installMode="root"/>
+      <feature id="org.eclipse.egit" installMode="root"/>
    </features>
 
    <configurations>

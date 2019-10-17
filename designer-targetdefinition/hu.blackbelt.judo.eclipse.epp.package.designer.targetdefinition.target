@@ -7,6 +7,12 @@
 		  <unit id="org.eclipse.equinox.executable.feature.group" version="3.8.400.v20190515-0925"/>
 		  <unit id="org.eclipse.sdk.feature.group" version="4.12.0.v20190605-1801"/>
 		  <unit id="org.eclipse.license.feature.group" version="2.0.2.v20181016-2210"/>
+		  <unit id="org.eclipse.egit.feature.group" version="5.5.1.201910021850-r"/>
+		  <unit id="org.eclipse.egit.source.feature.group" version="5.5.1.201910021850-r"/>
+		  <unit id="org.eclipse.jgit.feature.group" version="5.5.1.201910021850-r"/>
+		  <unit id="org.eclipse.jgit.http.apache.feature.group" version="5.5.1.201910021850-r"/>
+		  <unit id="org.eclipse.jgit.lfs.feature.group" version="5.5.1.201910021850-r"/>
+		  <unit id="org.eclipse.jgit.ssh.apache.feature.group" version="5.5.1.201910021850-r"/>
 	  </location>
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
 		  <repository location="https://nexus.blackbelt.cloud/repository/p2-judo/judo-meta-esm/1.1.0.develop_00161"/>
