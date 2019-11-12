@@ -3,7 +3,7 @@
 <target includeMode="feature" name="hu.blackbelt.judo.eclipse.epp.package.designer.targetdefinition.target" sequenceNumber="1558342632">
   <locations>
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <repository location="https://nexus.blackbelt.cloud/repository/p2-judo/judo-epp-common/4.12.0.20191028_081630_a32c12c_develop"/>
+		  <repository location="https://nexus.judo.technology/repository/p2/judo-epp-common/4.12.0.20191028_081630_a32c12c_develop"/>
 		  <unit id="org.eclipse.equinox.executable.feature.group" version="3.8.400.v20190515-0925"/>
 		  <unit id="org.eclipse.sirius.properties.feature.feature.group" version="6.2.2.201907100713"/>
 		  <unit id="org.eclipse.sdk.feature.group" version="4.12.0.v20190605-1801"/>
@@ -16,11 +16,11 @@
 		  <unit id="org.eclipse.jgit.ssh.apache.feature.group" version="5.5.1.201910021850-r"/>
 	  </location>
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <repository location="https://nexus.blackbelt.cloud/repository/p2-judo/judo-meta-esm/1.1.0.20191025_201354_0da09c6_develop"/>
+		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-esm/1.1.0.20191025_201354_0da09c6_develop"/>
 		  <unit id="hu.blackbelt.judo.meta.esm.feature.feature.group" version="1.1.0.20191025_201354_0da09c6_develop"/>
 	  </location>
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <repository location="https://nexus.blackbelt.cloud/repository/p2-judo/epsilon-runtime-eclipse/1.2.0.20191022_140351_5c24c35_develop/"/>
+		  <repository location="https://nexus.judo.technology/repository/p2/epsilon-runtime-eclipse/1.2.0.20191022_140351_5c24c35_develop/"/>
 		  <unit id="hu.blackbelt.epsilon.runtime.feature.feature.group" version="1.2.0.20191022_140351_5c24c35_develop"/>
 	  </location>
   </locations>
