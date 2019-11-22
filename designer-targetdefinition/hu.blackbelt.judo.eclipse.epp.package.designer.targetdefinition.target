@@ -19,11 +19,6 @@
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
       	  <repository location="https://nexus.judo.technology/repository/p2/judo-tatami/1.0.0.20191119_162744_208b160_feature_JNG_639_Aggregate_p2_repository_in_Tatami"/>
 		  <unit id="hu.blackbelt.judo.meta.esm.feature.feature.group" version="1.1.0.20191025_201354_0da09c6_develop"/>
-		  <unit id="hu.blackbelt.judo.meta.jql.feature.feature.group" version="1.0.0.20191016_092449_edf1d62_develop"/>
-		  <unit id="hu.blackbelt.judo.meta.expression.feature.feature.group" version="1.0.0.20191029_152727_8a176e4_develop"/>
-          <unit id="io.swagger.annotations" version="1.5.21"/>
-          <unit id="io.swagger.core" version="1.5.21"/>
-          <unit id="io.swagger.models" version="1.5.21"/>
       </location>
 
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
