@@ -51,8 +51,6 @@
         
         <judo-runtime-eclipse-version>1.2.0.develop_00011</judo-runtime-eclipse-version>
         <judo-meta-esm-version>1.1.0.20191025_201354_0da09c6_develop</judo-meta-esm-version>
-        <judo-meta-jql-version>1.0.0.20191016_092449_edf1d62_develop</judo-meta-jql-version>
-        <judo-meta-expression-version>1.0.0.20191029_152727_8a176e4_develop</judo-meta-expression-version>
         <judo-tatami-version>1.0.0.20191119_162744_208b160_feature_JNG_639_Aggregate_p2_repository_in_Tatami</judo-tatami-version>
     </properties>
     <prerequisites>
