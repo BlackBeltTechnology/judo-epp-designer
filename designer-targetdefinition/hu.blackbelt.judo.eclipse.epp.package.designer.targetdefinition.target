@@ -14,11 +14,12 @@
 		  <unit id="org.eclipse.jgit.http.apache.feature.group" version="5.5.1.201910021850-r"/>
 		  <unit id="org.eclipse.jgit.lfs.feature.group" version="5.5.1.201910021850-r"/>
 		  <unit id="org.eclipse.jgit.ssh.apache.feature.group" version="5.5.1.201910021850-r"/>
+		  <unit id='org.eclipse.sirius.runtime.ide.ui.feature.group' version='6.2.2.201907100713'/>
 	  </location>
 
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-      	  <repository location="https://nexus.judo.technology/repository/p2/judo-tatami/1.0.0.20191119_162744_208b160_feature_JNG_639_Aggregate_p2_repository_in_Tatami"/>
-		  <unit id="hu.blackbelt.judo.meta.esm.feature.feature.group" version="1.1.0.20191025_201354_0da09c6_develop"/>
+      	  <repository location="https://nexus.judo.technology/repository/p2/judo-tatami/1.0.0.20191125_102639_a7a7516_develop"/>
+		  <unit id="hu.blackbelt.judo.meta.esm.feature.feature.group" version="1.1.0.20191118_165027_2170ebe_develop"/>
       </location>
 
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
