@@ -18,7 +18,7 @@
 	  </location>
 
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-      	  <repository location="https://nexus.judo.technology/repository/p2/judo-tatami/1.0.0.20191125_102639_a7a7516_develop"/>
+      	  <repository location="https://nexus.judo.technology/repository/p2/judo-tatami/1.0.0.20191126_155021_8ee5fe1_develop"/>
 		  <unit id="hu.blackbelt.judo.meta.esm.feature.feature.group" version="1.1.0.20191118_165027_2170ebe_develop"/>
       </location>
 
