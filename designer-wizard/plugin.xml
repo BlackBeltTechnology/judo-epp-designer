@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension
+         point="org.eclipse.ui.newWizards">
+      <category
+            id="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judoCategory"
+            name="Judo">
+      </category>
+      <wizard
+            category="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judoCategory"
+            class="hu.blackbelt.judo.eclipse.epp.designer.wizard.EsmModelWizard"
+            icon="icon/judo-icon.ico"
+            id="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.esmmodelWizard"
+            name="New Judo Project">
+      </wizard>
+   </extension>
+
+</plugin>
