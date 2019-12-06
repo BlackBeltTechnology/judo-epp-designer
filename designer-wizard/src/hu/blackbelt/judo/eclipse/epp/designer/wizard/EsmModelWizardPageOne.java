@@ -1,9 +1,11 @@
 package hu.blackbelt.judo.eclipse.epp.designer.wizard;
 
-import static hu.blackbelt.judo.eclipse.epp.designer.wizard.EsmModelWizard.WORKSPACE_DIR;
+import static org.eclipse.core.resources.ResourcesPlugin.getWorkspace;
 
 import java.io.File;
 
+import org.eclipse.core.resources.IWorkspace;
+import org.eclipse.core.resources.IWorkspaceRoot;
 import org.eclipse.jface.wizard.WizardPage;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.events.KeyEvent;
@@ -20,6 +22,12 @@ import org.eclipse.swt.widgets.Text;
  * First (and currently the only) page in the Esm Model Wizard for Judo projects
  */
 public class EsmModelWizardPageOne extends WizardPage {
+	public static final IWorkspace workspace = getWorkspace();
+    public static final IWorkspaceRoot root = workspace.getRoot();
+    public static final String WORKSPACE_STR = root.getLocation().toString();
+    
+    public static final String DEFAULT_TEMPLATE_NAME = "New empty project";
+	
     private Composite container;
     private Text projectNameText;
     private Combo dropDownMenu;
@@ -63,7 +71,7 @@ public class EsmModelWizardPageOne extends WizardPage {
             	boolean goodToGo;
                 if(goodToGo = !projectName.isEmpty()) {
                 	
-					final File isDirectoryExists = new File(WORKSPACE_DIR, projectName);
+        	        final File isDirectoryExists = new File(WORKSPACE_STR, projectName);
 					
 					if(!(goodToGo = projectName.matches("^[a-zA-Z](_?[0-9a-zA-Z])*$"))) {
 						setErrorMessage("Name's length must be at least 1 character and can contain: "
@@ -81,7 +89,6 @@ public class EsmModelWizardPageOne extends WizardPage {
                 setPageComplete(goodToGo);
             }
         });
-        File alma = EsmModelWizard.WORKSPACE_LOCATION; 
         
         projectNameText.setLayoutData(gd);
         
@@ -93,9 +100,12 @@ public class EsmModelWizardPageOne extends WizardPage {
         dropDownMenu.setLayoutData(gd);
         
         dropDownMenuLabel.setText("Project template: ");
-        dropDownMenu.add("New empty project");
-        dropDownMenu.setText("New empty project");
-        // TODO need auto refresh in case the user changes directory after canceling the wizard
+        dropDownMenu.add(DEFAULT_TEMPLATE_NAME);
+        dropDownMenu.setText(DEFAULT_TEMPLATE_NAME);
+        /*
+         * TODO need auto refresh in case the user changes directory after canceling the wizard
+         *     or not if it's already refreshing itself automatically.
+         */
         collectTemplates(parent);
 
         
@@ -111,16 +121,16 @@ public class EsmModelWizardPageOne extends WizardPage {
     //////////////////////////
     
     /**
-     * Returns the name (String) of the file that was selected as a template.
-     * @return Selected template's name
+     * Returns the name of the file that was selected as a template or null if new template selected
+     * @return Template's name or null
      */
-    public String getSelectedTemplate() {
+    public String getTemplate() {
     	return dropDownMenu.getText();
     }
     
     /**
-     * Returns the name (String) of the new project.
-     * @return Projet's name
+     * Returns the name of the new project.
+     * @return Project's name
      */
     public String getProjectName() {
     	return projectNameText.getText();
@@ -131,7 +141,7 @@ public class EsmModelWizardPageOne extends WizardPage {
      */
     private void collectTemplates(Composite parent) {
 		try {
-			for (File file : WORKSPACE_DIR.listFiles()) {
+			for (File file : new File(WORKSPACE_STR).listFiles()) {
 				// TODO maybe some rules to check if it's a valid file
 				if(file.getName().matches("^[a-zA-Z](_?[0-9a-zA-Z])*$")) {
 					dropDownMenu.add(file.getName());
@@ -140,7 +150,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 		} catch (Exception e) {
 			MessageBox msg = new MessageBox(parent.getShell(), ERROR);
 			msg.setMessage("An error occured during collecting templates in the workspace directory: "
-					+ WORKSPACE_DIR.getAbsolutePath());
+					+ WORKSPACE_STR.toString());
 			msg.open();
 		}
 	}
