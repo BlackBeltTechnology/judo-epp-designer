@@ -11,6 +11,8 @@
     <relativePath>../</relativePath>
   </parent>
 
+  <name>JUDO :: EPP :: PACKAGE :: DESIGNER :: PRODUCT</name>
+
   <artifactId>hu.blackbelt.judo.eclipse.epp.package.designer.product</artifactId>
   <packaging>eclipse-repository</packaging>
 

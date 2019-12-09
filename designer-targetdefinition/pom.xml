@@ -11,7 +11,7 @@
     <artifactId>hu.blackbelt.judo.eclipse.epp.package.designer.targetdefinition</artifactId>
     <packaging>eclipse-target-definition</packaging>
 
-    <name>Judo Eclipse Packaging Project (EPP) Designer Target definition</name>
+	<name>JUDO :: EPP :: PACKAGE :: DESIGNER :: TARGETDEFINITION</name>
 
     <profiles>
 	    <profile>

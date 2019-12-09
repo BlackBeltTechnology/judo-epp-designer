@@ -33,7 +33,6 @@ public class JudoProjectCreator {
 				project.create(new NullProgressMonitor());
 				project.open(null);
 				
-				
 				//-------------------//
 				//      FOLDERS      // TODO create necessary folders
 				//___________________//
