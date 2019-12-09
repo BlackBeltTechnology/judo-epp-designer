@@ -1,14 +1,12 @@
 package hu.blackbelt.judo.eclipse.epp.designer.wizard;
 
-import static hu.blackbelt.judo.eclipse.epp.designer.wizard.EsmModelWizardPageOne.DEFAULT_TEMPLATE_NAME;
-import static hu.blackbelt.judo.eclipse.epp.designer.wizard.EsmModelWizardPageOne.WORKSPACE_STR;
+import static hu.blackbelt.judo.eclipse.epp.designer.wizard.EsmModelWizardPageOne.DEFAULT_TEMPLATE;
 import static org.eclipse.core.resources.ResourcesPlugin.getWorkspace;
 
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.ByteArrayInputStream;
 
 import org.eclipse.core.resources.IFile;
+import org.eclipse.core.resources.IFolder;
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IWorkspace;
 import org.eclipse.core.resources.IWorkspaceRoot;
@@ -27,19 +25,29 @@ public class JudoProjectCreator {
 	 */
 	
 	public static void createProject(final String projectName, final String template) {
-		if(template.equals(DEFAULT_TEMPLATE_NAME)) {
-			IWorkspace workspace = getWorkspace();
-	        IWorkspaceRoot root = workspace.getRoot();
-	        IProject project = root.getProject(projectName);
+		//IWorkspace workspace = getWorkspace();
+		//IWorkspaceRoot root = getWorkspace().getRoot();
+		IProject project = getWorkspace().getRoot().getProject(projectName);
+		if(template.equals(DEFAULT_TEMPLATE)) {
 			try {
 				project.create(new NullProgressMonitor());
 				project.open(null);
-				// TODO add files to project
-				//IFile file = project.getFile(projectName + "text.txt");
 				
 				
-				// TODO open special perspective
-				openPerspective();
+				//-------------------//
+				//      FOLDERS      // TODO create necessary folders
+				//___________________//
+				IFolder folder = project.getFolder("testFolder");
+				folder.create(true, true, null);
+				
+				
+				//-----------------//
+				//      FILES      // TODO create necessary files
+				//_________________//
+				IFile file = folder.getFile("testFile.txt");
+				file.create(stringToByteArrayInputStream("testLine"), true, null);
+				
+				//openPerspective();
 			} catch (CoreException e) {
 				project = null;
 			}
@@ -50,6 +58,10 @@ public class JudoProjectCreator {
 	}
 	
 	private static void openPerspective() {
-		// TODO Open perspective exclusive to judo project
+		// TODO Open perspective exclusive to judo project (JNG-641)
+	}
+	
+	private static ByteArrayInputStream stringToByteArrayInputStream(Object s) {
+		return s != null ? new ByteArrayInputStream(s.toString().getBytes()) : null;
 	}
 }

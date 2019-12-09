@@ -7,9 +7,6 @@ import org.eclipse.jface.wizard.Wizard;
 import org.eclipse.ui.INewWizard;
 import org.eclipse.ui.IWorkbench;
 
-/**
- * Custom wizard for creating judo projects with ESM model
- */
 public class EsmModelWizard extends Wizard implements INewWizard {
 	protected EsmModelWizardPageOne pageOne;
 	
