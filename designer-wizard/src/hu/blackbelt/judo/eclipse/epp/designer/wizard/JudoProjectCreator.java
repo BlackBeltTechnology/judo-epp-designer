@@ -8,8 +8,6 @@ import java.io.ByteArrayInputStream;
 import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IFolder;
 import org.eclipse.core.resources.IProject;
-import org.eclipse.core.resources.IWorkspace;
-import org.eclipse.core.resources.IWorkspaceRoot;
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.NullProgressMonitor;
 
@@ -28,31 +26,34 @@ public class JudoProjectCreator {
 		//IWorkspace workspace = getWorkspace();
 		//IWorkspaceRoot root = getWorkspace().getRoot();
 		IProject project = getWorkspace().getRoot().getProject(projectName);
-		if(template.equals(DEFAULT_TEMPLATE)) {
 			try {
 				project.create(new NullProgressMonitor());
 				project.open(null);
-				
-				//-------------------//
-				//      FOLDERS      // TODO create necessary folders
-				//___________________//
-				IFolder folder = project.getFolder("testFolder");
+				/*
+				 *  TODO create necessary folders:
+				 *  model
+				 */
+				IFolder folder = project.getFolder("model");
 				folder.create(true, true, null);
 				
-				
-				//-----------------//
-				//      FILES      // TODO create necessary files
-				//_________________//
-				IFile file = folder.getFile("testFile.txt");
-				file.create(stringToByteArrayInputStream("testLine"), true, null);
-				
+				if(template.equals(DEFAULT_TEMPLATE)) {
+					/*
+					 * TODO create necessary files:
+					 * .aird
+					 * .model
+					 */
+					IFile aird = folder.getFile(projectName + ".aird");
+					aird.create(null, true, null);
+					IFile model = folder.getFile(projectName + ".model");
+					model.create(null, true, null);
+					
+				} else {
+					// TODO use template
+				}
 				//openPerspective();
 			} catch (CoreException e) {
 				project = null;
 			}
-		} else {
-			// TODO use template
-		}
 		
 	}
 	
