@@ -1,9 +1,11 @@
 package hu.blackbelt.judo.eclipse.epp.designer.wizard;
 
 import static hu.blackbelt.judo.eclipse.epp.designer.wizard.JudoProjectCreator.createProject;
+import static org.eclipse.jface.dialogs.IMessageProvider.ERROR;
 
 import org.eclipse.jface.viewers.IStructuredSelection;
 import org.eclipse.jface.wizard.Wizard;
+import org.eclipse.swt.widgets.MessageBox;
 import org.eclipse.ui.INewWizard;
 import org.eclipse.ui.IWorkbench;
 
@@ -31,7 +33,13 @@ public class EsmModelWizard extends Wizard implements INewWizard {
 
     @Override
     public boolean performFinish() {
-    	createProject(pageOne.getProjectName(), pageOne.getTemplate());
+    	try {
+			createProject(pageOne.getProjectName(), pageOne.getTemplate());
+		} catch (Exception e) {
+			MessageBox msg = new MessageBox(this.getShell(), ERROR);
+			msg.setMessage("An error occured while creating new judo project: " + e.getMessage());
+			msg.open();
+		}
         return true;
     }
 

@@ -3,7 +3,13 @@ package hu.blackbelt.judo.eclipse.epp.designer.wizard;
 import static org.eclipse.core.resources.ResourcesPlugin.getWorkspace;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 
+import org.eclipse.core.resources.IFile;
+import org.eclipse.core.resources.IProject;
+import org.eclipse.core.resources.IResource;
 import org.eclipse.jface.wizard.WizardPage;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.events.KeyEvent;
@@ -29,8 +35,6 @@ public class EsmModelWizardPageOne extends WizardPage {
     
     public static final String DEFAULT_TEMPLATE = "New empty project";
     public static final String DEFAULT_PROJECT_NAME = "Judo_Default_Project";
-    
-    
 	
     private Composite container;
     private Text projectNameText;
@@ -108,12 +112,24 @@ public class EsmModelWizardPageOne extends WizardPage {
     //    HELPER METHODS    //
     //////////////////////////
 
+    /*
+	 * workspace/
+     * |---project/
+     *     |---model/
+     *         |---diagram.aird
+     *         |---model.model (-> template)
+     */
     private void collectTemplates(Composite parent) {
 		try {
-			for (File project : new File(WORKSPACE_ROOT_LOCATION_STRING).listFiles()) {
-				for(File model : new File(project + "model").listFiles()) {
-					if(model.getName().split(".")[0].matches(REGEX) && model.getName().split(".")[1].equals("model")) {
-						dropDownMenu.add(model.getName());
+			for(IProject projects : getWorkspace().getRoot().getProjects()) {
+				for(IResource resource : projects.getFolder("model").members()) {
+					if(resource instanceof IFile) {
+						IFile file = (IFile) resource;
+						String name = file.getName();
+						
+						if(name.contains(".model") && name.split("\\.")[0].matches(REGEX)) {
+							dropDownMenu.add(name);
+						}
 					}
 				}
 			}
