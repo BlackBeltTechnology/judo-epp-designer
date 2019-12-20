@@ -8,6 +8,7 @@ import static org.eclipse.core.resources.ResourcesPlugin.getWorkspace;
 
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -26,6 +27,7 @@ public abstract class JudoProjectCreator {
 	private static IProject project;
 	private static IFolder modelFolder;
 	private static IFile modelFile;
+	private static IFile airdFile;
 
 	/*
 	 * workspace/
@@ -45,14 +47,16 @@ public abstract class JudoProjectCreator {
 			project.create(new NullProgressMonitor());
 			project.open(null);
 
+			
 			/*
 			 * Create folders: /model
 			 */
 			modelFolder = project.getFolder("model");
 			modelFolder.create(true, true, null);
 
+			
 			/*
-			 * Create files: projectName.model, projectName.aird
+			 * Create file: projectName.model
 			 */
 			modelFile = modelFolder.getFile(projectName + ".model");
 			if (template.equals(DEFAULT_TEMPLATE)) {
@@ -81,6 +85,36 @@ public abstract class JudoProjectCreator {
 					}
 				}
 			}
+			
+			
+			/*
+			 * Create file: projectName.aird
+			 */
+			airdFile = modelFolder.getFile(projectName + ".aird");
+			File temp = new File(projectName + randomUUID() + ".aird");
+			FileWriter out = new FileWriter(temp);
+			
+			out.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
+			out.append("<viewpoint:DAnalysis xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" "
+					+ "xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" "
+					+ "xmlns:description=\"http://www.eclipse.org/sirius/description/1.1.0\" "
+					+ "xmlns:viewpoint=\"http://www.eclipse.org/sirius/1.1.0\" "
+					+ "xsi:schemaLocation=\"http://www.eclipse.org/sirius/description/1.1.0 "
+					+ "http://www.eclipse.org/sirius/1.1.0#//description\" "
+					+ "uid=\"" + randomUUID() + "\" "
+					+ "selectedViews=\"" + randomUUID() + "\" version=\"14.1.0.201810161215\">");
+			out.append("<semanticResources>Judo_Default_Project.model</semanticResources>");
+			out.append("<ownedViews xmi:type=\"viewpoint:DView\" uid=\"" + randomUUID() + "\">");
+			out.append("<viewpoint xmi:type=\"description:Viewpoint\" "
+					+ "href=\"platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']\"/>");
+			out.append("</ownedViews>");
+			out.append("</viewpoint:DAnalysis>");
+			out.append("");
+			
+			out.close();
+			
+			airdFile.create(new FileInputStream(temp), true, null);
+
 		} catch (CoreException | IOException | EsmValidationException e) {
 			project = null;
 			if (e instanceof CoreException) {
