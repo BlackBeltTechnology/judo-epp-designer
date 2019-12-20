@@ -35,6 +35,7 @@ public class EsmModelWizard extends Wizard implements INewWizard {
     public boolean performFinish() {
     	try {
 			createProject(pageOne.getProjectName(), pageOne.getTemplate());
+			
 		} catch (Exception e) {
 			MessageBox msg = new MessageBox(this.getShell(), ERROR);
 			msg.setMessage("An error occured while creating new judo project: " + e.getMessage());
