@@ -23,25 +23,23 @@ import hu.blackbelt.judo.meta.esm.runtime.EsmModel.EsmValidationException;
 
 public abstract class JudoProjectCreator {
 
+	private static IProject project;
+	private static IFolder modelFolder;
+	private static IFile modelFile;
+
 	/*
-	 * To be able to finish this method:
-	 *   TODO Create archetype for judo project (maybeee)
-	 *   TODO Create project based on previously created archetype (maybeeeeee)
+	 * workspace/
+	 * |---project/
+	 *     |---model/
+	 *         |---diagram.aird
+	 *         |---model.model (-> template)
 	 */
 
-	public static void createProject(final String projectName, final String template, final ArrayList<IFile> modelTemplates) throws Exception {
-		/*
-		 * workspace/
-		 * |---project/
-		 *     |---model/
-		 *         |---diagram.aird
-		 *         |---model.model (-> template)
-		 */
-
+	public static void createProject(final String projectName, final String template, final ArrayList<IFile> modelTemplates)
+			throws Exception {
 		/*
 		 * Create project
 		 */
-		IProject project;
 		try {
 			project = getWorkspace().getRoot().getProject(projectName);
 			project.create(new NullProgressMonitor());
@@ -50,31 +48,34 @@ public abstract class JudoProjectCreator {
 			/*
 			 * Create folders: /model
 			 */
-			IFolder modelFolder = project.getFolder("model");
+			modelFolder = project.getFolder("model");
 			modelFolder.create(true, true, null);
 
 			/*
 			 * Create files: projectName.model, projectName.aird
 			 */
-			IFile modelFile = modelFolder.getFile(projectName + ".model");
+			modelFile = modelFolder.getFile(projectName + ".model");
 			if (template.equals(DEFAULT_TEMPLATE)) {
 
 				// create model
-				File out = new File(projectName  + randomUUID().toString() + ".model");
-				
+				File out = new File(projectName + randomUUID().toString() + ".model");
+
 				EsmModel esmModel = buildEsmModel()
 						.uri(URI.createURI(out.toURI().toString()))
 						.name(projectName)
 						.build();
+
+				esmModel.addContent(newModelBuilder()
+						.withName(projectName)
+						.build());
 				
-				esmModel.addContent(newModelBuilder().withName(projectName).build());
 				esmModel.saveEsmModel();
-				
+
 				modelFile.create(new FileInputStream(out), true, null);
 			} else {
 				// load model
-				for(IFile currentModelFile : modelTemplates) {
-					if(currentModelFile.getFullPath().toString().equals(template)) {
+				for (IFile currentModelFile : modelTemplates) {
+					if (currentModelFile.getFullPath().toString().equals(template)) {
 						modelFile.create(new FileInputStream(currentModelFile.getLocation().toFile()), true, null);
 						break;
 					}
@@ -82,11 +83,11 @@ public abstract class JudoProjectCreator {
 			}
 		} catch (CoreException | IOException | EsmValidationException e) {
 			project = null;
-			if(e instanceof CoreException) {
+			if (e instanceof CoreException) {
 				throw new Exception("Unable to create new project: " + e.getMessage());
-			} else if(e instanceof IOException) {
+			} else if (e instanceof IOException) {
 				throw new Exception("Unable to create temp model file: " + e.getMessage());
-			} else if(e instanceof EsmValidationException) {
+			} else if (e instanceof EsmValidationException) {
 				throw new Exception("Unable to validate model: " + e.getMessage());
 			}
 		}

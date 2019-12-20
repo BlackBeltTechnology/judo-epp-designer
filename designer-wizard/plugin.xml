@@ -15,14 +15,4 @@
             name="New Judo Project">
       </wizard>
    </extension>
-   <extension
-         id="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judoNature"
-         name="Judo Project Nature"
-         point="org.eclipse.core.resources.natures">
-      <runtime>
-         <run
-               class="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.JudoProjectNature">
-         </run>
-      </runtime>
-   </extension>
 </plugin>

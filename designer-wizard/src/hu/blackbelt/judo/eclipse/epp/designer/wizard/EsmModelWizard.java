@@ -11,40 +11,41 @@ import org.eclipse.ui.IWorkbench;
 
 public class EsmModelWizard extends Wizard implements INewWizard {
 	protected EsmModelWizardPageOne pageOne;
-	
+
 	public EsmModelWizard() {
 		super();
-        setNeedsProgressMonitor(true);
+		setNeedsProgressMonitor(true);
 	}
 
 	@Override
-	public void init(IWorkbench workbench, IStructuredSelection selection) {}
-	
+	public void init(IWorkbench workbench, IStructuredSelection selection) {
+	}
+
 	@Override
-    public String getWindowTitle() {
-        return "Creating new Judo project";
-    }
+	public String getWindowTitle() {
+		return "Creating new Judo project";
+	}
 
-    @Override
-    public void addPages() {
-        pageOne = new EsmModelWizardPageOne();
-        addPage(pageOne);
-    }
+	@Override
+	public void addPages() {
+		pageOne = new EsmModelWizardPageOne();
+		addPage(pageOne);
+	}
 
-    @Override
-    public boolean performFinish() {
-    	try {
+	@Override
+	public boolean performFinish() {
+		try {
 			createProject(pageOne.getProjectName(), pageOne.getTemplate(), pageOne.getModelTemplates());
-			
+
 		} catch (Exception e) {
 			MessageBox msg = new MessageBox(this.getShell(), ERROR);
 			msg.setMessage("An error occured while creating new judo project: " + e.getMessage());
 			msg.open();
 		}
-        return true;
-    }
+		return true;
+	}
 
-    // ONLY FOR TESTING PORPOSES 'CUS ECLIPSE IS ******* SLOW
-    //public static void main(String[] args) {}
-	
+	// ONLY FOR TESTING PORPOSES 'CUS ECLIPSE IS ******* SLOW
+	// public static void main(String[] args) {}
+
 }
