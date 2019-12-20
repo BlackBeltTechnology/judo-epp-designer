@@ -34,7 +34,7 @@ public class EsmModelWizard extends Wizard implements INewWizard {
     @Override
     public boolean performFinish() {
     	try {
-			createProject(pageOne.getProjectName(), pageOne.getTemplate());
+			createProject(pageOne.getProjectName(), pageOne.getTemplate(), pageOne.getModelTemplates());
 			
 		} catch (Exception e) {
 			MessageBox msg = new MessageBox(this.getShell(), ERROR);

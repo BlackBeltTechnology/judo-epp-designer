@@ -47,8 +47,8 @@
         <project-shortname>judo-epp-designer</project-shortname>
         <project-repositoryId>BlackBeltTechnology/judo-epp-designer</project-repositoryId>
         
-        <judo-runtime-eclipse-version>1.2.0.develop_00011</judo-runtime-eclipse-version>
-        <judo-meta-esm-version>1.0.0.develop_00068</judo-meta-esm-version>
+        <judo-runtime-eclipse-version>1.2.0.20191105_183445_4b0b2da_develop</judo-runtime-eclipse-version>
+        <judo-meta-esm-version>1.1.0.20191217_095100_4179752_develop</judo-meta-esm-version>
     </properties>
     <prerequisites>
         <maven>3.5.0</maven>

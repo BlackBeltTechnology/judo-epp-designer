@@ -3,10 +3,12 @@ package hu.blackbelt.judo.eclipse.epp.designer.wizard;
 import static org.eclipse.core.resources.ResourcesPlugin.getWorkspace;
 
 import java.io.File;
+import java.util.ArrayList;
 
 import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IResource;
+import org.eclipse.core.runtime.CoreException;
 import org.eclipse.jface.wizard.WizardPage;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.events.KeyEvent;
@@ -37,6 +39,8 @@ public class EsmModelWizardPageOne extends WizardPage {
     private Text projectNameText;
     private Combo dropDownMenu;
     
+    private ArrayList<IFile> modelTemplates;
+    
     public EsmModelWizardPageOne() {
         super("Create new Judo project");
         setTitle("Create new Judo project");
@@ -50,10 +54,13 @@ public class EsmModelWizardPageOne extends WizardPage {
         GridLayout layout = new GridLayout(2, false);
         GridData gd = new GridData(GridData.FILL_HORIZONTAL);
         container.setLayout(layout);
+        
+        
 
-        //--------------------------//
-        //       Project name       //
-        //__________________________//
+        /*				 |--------------------|
+         * Project name: | projectName        |
+         *				 |--------------------|
+         */
         Label projectNameLabel = new Label(container, SWT.NONE);
         projectNameLabel.setText("Project name: ");
 
@@ -79,9 +86,12 @@ public class EsmModelWizardPageOne extends WizardPage {
         
         projectNameText.setLayoutData(gd);
         
-        //------------------------------------//
-        //      Drop down menu, template      //
-        //____________________________________//
+        
+        
+        /*					 |---------------------------------------|
+         * Project template: | /projectName/model/projectName.model  |
+         *					 |---------------------------------------|
+         */
         Label dropDownMenuLabel = new Label(container, SWT.None);
         dropDownMenu = new Combo(container, SWT.DROP_DOWN);
         dropDownMenu.setLayoutData(gd);
@@ -103,7 +113,9 @@ public class EsmModelWizardPageOne extends WizardPage {
     	return projectNameText.getText();
     }
     
-    
+    public ArrayList<IFile> getModelTemplates() {
+    	return modelTemplates;
+    }
     
     //////////////////////////
     //    HELPER METHODS    //
@@ -117,6 +129,8 @@ public class EsmModelWizardPageOne extends WizardPage {
      *         |---model.model (-> template)
      */
     private void collectTemplates(Composite parent) {
+    	modelTemplates = new ArrayList<IFile>();
+    	modelTemplates.clear();
 		try {
 			for(IProject projects : getWorkspace().getRoot().getProjects()) {
 				for(IResource resource : projects.getFolder("model").members()) {
@@ -125,15 +139,15 @@ public class EsmModelWizardPageOne extends WizardPage {
 						String name = file.getName();
 						
 						if(name.contains(".model") && name.split("\\.")[0].matches(REGEX)) {
-							dropDownMenu.add(name);
+							dropDownMenu.add(file.getFullPath().toString());
+							modelTemplates.add(file);
 						}
 					}
 				}
 			}
-		} catch (Exception e) {
+		} catch (CoreException e) {
 			MessageBox msg = new MessageBox(parent.getShell(), ERROR);
-			msg.setMessage("An error occured during collecting templates in the workspace directory: "
-					+ WORKSPACE_ROOT_LOCATION_STRING);
+			msg.setMessage("An error occured during collecting templates in the workspace directory: " + e.getMessage());
 			msg.open();
 		}
 	}
@@ -146,7 +160,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 	        final File isDirectoryExists = new File(WORKSPACE_ROOT_LOCATION_STRING, name);
 			
 			if(!(goodToGo = name.matches(REGEX))) {
-				setErrorMessage(REGEX_DESCRIPTION);
+				setErrorMessage("Invalid project name");
 			} else if(!(goodToGo = !(isDirectoryExists.exists() && isDirectoryExists.isDirectory()))) {
 				setErrorMessage("Project " + name + " already exists.");
             } else {

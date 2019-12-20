@@ -1,6 +1,7 @@
 package hu.blackbelt.judo.eclipse.epp.designer.wizard;
 
 import static hu.blackbelt.judo.eclipse.epp.designer.wizard.EsmModelWizardPageOne.DEFAULT_TEMPLATE;
+import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.buildEsmModel;
 import static java.util.UUID.randomUUID;
 import static org.eclipse.core.resources.ResourcesPlugin.getWorkspace;
@@ -8,6 +9,7 @@ import static org.eclipse.core.resources.ResourcesPlugin.getWorkspace;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.util.ArrayList;
 
 import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IFolder;
@@ -16,8 +18,8 @@ import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.NullProgressMonitor;
 import org.eclipse.emf.common.util.URI;
 
-import hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
+import hu.blackbelt.judo.meta.esm.runtime.EsmModel.EsmValidationException;
 
 public abstract class JudoProjectCreator {
 
@@ -27,7 +29,7 @@ public abstract class JudoProjectCreator {
 	 *   TODO Create project based on previously created archetype (maybeeeeee)
 	 */
 
-	public static void createProject(final String projectName, final String template) throws Exception {
+	public static void createProject(final String projectName, final String template, final ArrayList<IFile> modelTemplates) throws Exception {
 		/*
 		 * workspace/
 		 * |---project/
@@ -36,6 +38,9 @@ public abstract class JudoProjectCreator {
 		 *         |---model.model (-> template)
 		 */
 
+		/*
+		 * Create project
+		 */
 		IProject project;
 		try {
 			project = getWorkspace().getRoot().getProject(projectName);
@@ -43,19 +48,18 @@ public abstract class JudoProjectCreator {
 			project.open(null);
 
 			/*
-			 * Create folders: model
+			 * Create folders: /model
 			 */
 			IFolder modelFolder = project.getFolder("model");
 			modelFolder.create(true, true, null);
 
+			/*
+			 * Create files: projectName.model, projectName.aird
+			 */
+			IFile modelFile = modelFolder.getFile(projectName + ".model");
 			if (template.equals(DEFAULT_TEMPLATE)) {
-				/*
-				 * Create files: projectName.model, projectName.aird
-				 */
 
-				// create namespace model
-				// Temporary solution -> should use model builder instead
-				IFile modelFile = modelFolder.getFile(projectName + ".model");
+				// create model
 				File out = new File(projectName  + randomUUID().toString() + ".model");
 				
 				EsmModel esmModel = buildEsmModel()
@@ -63,21 +67,28 @@ public abstract class JudoProjectCreator {
 						.name(projectName)
 						.build();
 				
-				esmModel.addContent(NamespaceBuilders.newModelBuilder().withName(projectName).build());
+				esmModel.addContent(newModelBuilder().withName(projectName).build());
 				esmModel.saveEsmModel();
 				
 				modelFile.create(new FileInputStream(out), true, null);
-				
-				// create .aird for model
-				
 			} else {
-				// copy model to new project
+				// load model
+				for(IFile currentModelFile : modelTemplates) {
+					if(currentModelFile.getFullPath().toString().equals(template)) {
+						modelFile.create(new FileInputStream(currentModelFile.getLocation().toFile()), true, null);
+						break;
+					}
+				}
 			}
-		} catch (CoreException e) {
+		} catch (CoreException | IOException | EsmValidationException e) {
 			project = null;
-			throw new Exception("Unable to create new project: " + e.getMessage());
-		} catch (IOException e) {
-			throw new Exception("Unable to create temp file for the model: " + e.getMessage());
+			if(e instanceof CoreException) {
+				throw new Exception("Unable to create new project: " + e.getMessage());
+			} else if(e instanceof IOException) {
+				throw new Exception("Unable to create temp model file: " + e.getMessage());
+			} else if(e instanceof EsmValidationException) {
+				throw new Exception("Unable to validate model: " + e.getMessage());
+			}
 		}
 	}
 }
