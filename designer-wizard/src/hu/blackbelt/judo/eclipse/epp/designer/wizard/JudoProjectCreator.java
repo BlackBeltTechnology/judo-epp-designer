@@ -37,8 +37,9 @@ public abstract class JudoProjectCreator {
 	 *         |---model.model (-> template)
 	 */
 
-	public static void createProject(final String projectName, final String template, final ArrayList<IFile> modelTemplates)
+	public static boolean createProject(final String projectName, final String template, final ArrayList<IFile> modelTemplates)
 			throws Exception {
+		boolean l;
 		/*
 		 * Create project
 		 */
@@ -126,6 +127,10 @@ public abstract class JudoProjectCreator {
 			} else if (e instanceof EsmValidationException) {
 				throw new Exception("Unable to validate model: " + e.getMessage());
 			}
+		} finally {
+			l = project != null;
 		}
+		return l;
 	}
+	
 }

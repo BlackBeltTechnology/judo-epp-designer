@@ -8,6 +8,8 @@ import org.eclipse.jface.wizard.Wizard;
 import org.eclipse.swt.widgets.MessageBox;
 import org.eclipse.ui.INewWizard;
 import org.eclipse.ui.IWorkbench;
+import org.eclipse.ui.IWorkbenchWindow;
+import org.eclipse.ui.PlatformUI;
 
 public class EsmModelWizard extends Wizard implements INewWizard {
 	protected EsmModelWizardPageOne pageOne;
@@ -35,8 +37,11 @@ public class EsmModelWizard extends Wizard implements INewWizard {
 	@Override
 	public boolean performFinish() {
 		try {
-			createProject(pageOne.getProjectName(), pageOne.getTemplate(), pageOne.getModelTemplates());
-
+			if(createProject(pageOne.getProjectName(), pageOne.getTemplate(), pageOne.getModelTemplates())) {
+				IWorkbench workbench = PlatformUI.getWorkbench();
+				IWorkbenchWindow window = workbench.getActiveWorkbenchWindow();
+				workbench.showPerspective("hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judoperspective", window);
+			}
 		} catch (Exception e) {
 			MessageBox msg = new MessageBox(this.getShell(), ERROR);
 			msg.setMessage("An error occured while creating new judo project: " + e.getMessage());
@@ -44,8 +49,5 @@ public class EsmModelWizard extends Wizard implements INewWizard {
 		}
 		return true;
 	}
-
-	// ONLY FOR TESTING PORPOSES 'CUS ECLIPSE IS ******* SLOW
-	// public static void main(String[] args) {}
-
+	
 }

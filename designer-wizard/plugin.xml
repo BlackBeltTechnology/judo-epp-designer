@@ -11,8 +11,36 @@
             category="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judoCategory"
             class="hu.blackbelt.judo.eclipse.epp.designer.wizard.EsmModelWizard"
             icon="icon/judo-icon.ico"
-            id="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.esmmodelWizard"
+            id="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judowizard"
             name="New Judo Project">
       </wizard>
+   </extension>
+   <extension
+         point="org.eclipse.ui.perspectiveExtensions">
+      <perspectiveExtension
+            targetID="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judoperspective">
+         <view
+               id="org.eclipse.ui.console.ConsoleView"
+               minimized="false"
+               relationship="stack">
+         </view>
+         <view
+               id="org.eclipse.sirius.ui.tools.views.model.explorer"
+               minimized="false"
+               ratio=".2"
+               relationship="left"
+               relative="org.eclipse.ui.console.ConsoleView"
+               visible="true">
+         </view>
+      </perspectiveExtension>
+   </extension>
+   <extension
+         point="org.eclipse.ui.perspectives">
+      <perspective
+            class="hu.blackbelt.judo.eclipse.epp.designer.wizard.JudoModellingPerspective"
+            icon="icon/judo-icon.ico"
+            id="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judoperspective"
+            name="JudoModelling">
+      </perspective>
    </extension>
 </plugin>

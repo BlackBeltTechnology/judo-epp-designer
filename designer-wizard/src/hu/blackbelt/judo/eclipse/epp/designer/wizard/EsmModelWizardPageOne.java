@@ -185,8 +185,5 @@ public class EsmModelWizardPageOne extends WizardPage {
 		}
 		return toReturn;
 	}
-
-	// ONLY FOR TESTING PORPOSES 'CUS ECLIPSE IS ******* SLOW
-	// public static void main(String[] args) {}
-
+	
 }
