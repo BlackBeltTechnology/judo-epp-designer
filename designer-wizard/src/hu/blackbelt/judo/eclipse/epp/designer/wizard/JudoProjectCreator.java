@@ -39,7 +39,7 @@ public abstract class JudoProjectCreator {
 
 	public static boolean createProject(final String projectName, final String template, final ArrayList<IFile> modelTemplates)
 			throws Exception {
-		boolean l;
+		
 		/*
 		 * Create project
 		 */
@@ -118,7 +118,8 @@ public abstract class JudoProjectCreator {
 			airdFile.create(new FileInputStream(temp), true, null);
 			temp.delete();
 
-		} catch (CoreException | IOException | EsmValidationException e) {
+			return true;
+		} catch (IOException | CoreException | EsmValidationException e) {
 			project = null;
 			if (e instanceof CoreException) {
 				throw new Exception("Unable to create new project: " + e.getMessage());
@@ -127,10 +128,9 @@ public abstract class JudoProjectCreator {
 			} else if (e instanceof EsmValidationException) {
 				throw new Exception("Unable to validate model: " + e.getMessage());
 			}
-		} finally {
-			l = project != null;
+			
+			return false;
 		}
-		return l;
 	}
 	
 }

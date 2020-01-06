@@ -91,7 +91,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 		 * Project template: | /projectName/model/projectName.model  |
 		 *                   |---------------------------------------|
 		 */
-		Label dropDownMenuLabel = new Label(container, SWT.None);
+		Label dropDownMenuLabel = new Label(container, SWT.NONE);
 		dropDownMenu = new Combo(container, SWT.DROP_DOWN);
 		dropDownMenu.setLayoutData(gd);
 

@@ -4,7 +4,7 @@
 <product name="Judo Designer" uid="hu.blackbelt.judo.eclipse.epp.package.designer.product" id="hu.blackbelt.judo.eclipse.epp.package.designer.product" application="org.eclipse.ui.ide.workbench" version="1.0.0.qualifier" useFeatures="true" includeLaunchers="true">
 
    <aboutInfo>
-      <image path="/hu.blackbelt.judo.eclipse.epp.package.modeling/eclipse_lg.png"/>
+      <image path="/hu.blackbelt.judo.eclipse.epp.package.designer.product/icons/judo-icon256.png"/>
       <text>
          Specified in the plugin.xml of the branding plugin.
       </text>
