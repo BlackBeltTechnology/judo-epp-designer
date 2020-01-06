@@ -14,14 +14,6 @@
 		  <unit id="org.eclipse.jgit.http.apache.feature.group" version="5.5.1.201910021850-r"/>
 		  <unit id="org.eclipse.jgit.lfs.feature.group" version="5.5.1.201910021850-r"/>
 		  <unit id="org.eclipse.jgit.ssh.apache.feature.group" version="5.5.1.201910021850-r"/>
-          <unit id="org.eclipse.epsilon.core.dt.feature.feature.group" version="1.5.1.201809302027"/>
-          <unit id="org.eclipse.epsilon.emf.dt.dependencies.feature.feature.group" version="1.5.1.201809302027"/>
-          <unit id="org.eclipse.epsilon.emf.dt.feature.feature.group" version="1.5.1.201809302027"/>
-          <unit id="org.eclipse.epsilon.eunit.dt.emf.feature.feature.group" version="1.5.1.201809302027"/>
-          <unit id="org.eclipse.epsilon.hutn.dt.feature.feature.group" version="1.5.1.201809302027"/>
-          <unit id="org.eclipse.epsilon.simulink.dt.feature.feature.group" version="1.5.1.201809302027"/>
-          <unit id="org.eclipse.epsilon.uml.dt.feature.feature.group" version="1.5.1.201809302027"/>
-          <unit id="org.eclipse.sirius.runtime.ide.ui.feature.group" version="6.2.2.201907100713"/>
 	  </location>
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
 		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-esm/1.1.0.20191217_095100_4179752_develop"/>

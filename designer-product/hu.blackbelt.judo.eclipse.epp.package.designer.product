@@ -209,13 +209,6 @@ Java and all Java-based trademarks are trademarks of Oracle Corporation in the U
       <feature id="org.eclipse.sirius.runtime.ide.ui" installMode="root"/>
       <feature id="org.eclipse.sirius.properties.feature" installMode="root"/>
       <feature id="org.eclipse.egit" installMode="root"/>
-      <feature id="org.eclipse.epsilon.core.dt.feature" installMode="root"/>
-      <feature id="org.eclipse.epsilon.emf.dt.dependencies.feature" installMode="root"/>
-      <feature id="org.eclipse.epsilon.emf.dt.feature" installMode="root"/>
-      <feature id="org.eclipse.epsilon.eunit.dt.emf.feature" installMode="root"/>
-      <feature id="org.eclipse.epsilon.hutn.dt.feature" installMode="root"/>
-      <feature id="org.eclipse.epsilon.simulink.dt.feature" installMode="root"/>
-      <feature id="org.eclipse.epsilon.uml.dt.feature" installMode="root"/>
    </features>
 
    <configurations>
