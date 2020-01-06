@@ -166,6 +166,8 @@ public class EsmModelWizardPageOne extends WizardPage {
 			} else {
 				setErrorMessage(null);
 			}
+			
+			isDirectoryExists.delete();
 
 		} else {
 			setErrorMessage("Project name can't be empty");

@@ -76,6 +76,7 @@ public abstract class JudoProjectCreator {
 				esmModel.saveEsmModel();
 
 				modelFile.create(new FileInputStream(out), true, null);
+				out.delete();
 			} else {
 				// load model
 				for (IFile currentModelFile : modelTemplates) {
@@ -114,6 +115,7 @@ public abstract class JudoProjectCreator {
 			out.close();
 			
 			airdFile.create(new FileInputStream(temp), true, null);
+			temp.delete();
 
 		} catch (CoreException | IOException | EsmValidationException e) {
 			project = null;
