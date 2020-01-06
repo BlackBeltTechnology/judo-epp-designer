@@ -34,7 +34,12 @@ public abstract class JudoProjectCreator {
 	 * |---project/
 	 *     |---model/
 	 *         |---diagram.aird
-	 *         |---model.model (-> template)
+	 *         |---model.model
+	 * |---project1/
+	 *     |---model1/
+	 *         |---diagram1.aird
+	 *         |---model1.model
+	 * ...
 	 */
 
 	public static boolean createProject(final String projectName, final String template, final ArrayList<IFile> modelTemplates)
@@ -48,7 +53,7 @@ public abstract class JudoProjectCreator {
 			project.create(new NullProgressMonitor());
 			project.open(null);
 
-			
+
 			/*
 			 * Create folders: /model
 			 */
@@ -117,7 +122,7 @@ public abstract class JudoProjectCreator {
 			
 			airdFile.create(new FileInputStream(temp), true, null);
 			temp.delete();
-
+			
 			return true;
 		} catch (IOException | CoreException | EsmValidationException e) {
 			project = null;

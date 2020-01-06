@@ -102,6 +102,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 
 		setControl(container);
 		setPageComplete(true);
+		
 	}
 
 	public String getTemplate() {
@@ -119,14 +120,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 	//////////////////////////
 	//    HELPER METHODS    //
 	//////////////////////////
-
-	/*
-	 * workspace/
-	 * |---project/
-	 *     |---model/
-	 *         |---diagram.aird
-	 *         |---model.model (-> template)
-	 */
+	
 	private void collectTemplates(Composite parent) {
 		modelTemplates = new ArrayList<IFile>();
 		modelTemplates.clear();
