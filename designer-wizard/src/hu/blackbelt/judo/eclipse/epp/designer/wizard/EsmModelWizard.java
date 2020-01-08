@@ -37,11 +37,10 @@ public class EsmModelWizard extends Wizard implements INewWizard {
 	@Override
 	public boolean performFinish() {
 		try {
-			if(createProject(pageOne.getProjectName(), pageOne.getTemplate(), pageOne.getModelTemplates())) {
-				IWorkbench workbench = PlatformUI.getWorkbench();
-				IWorkbenchWindow window = workbench.getActiveWorkbenchWindow();
-				workbench.showPerspective("hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judoperspective", window);
-			}
+			createProject(pageOne.getProjectName(), pageOne.getTemplate(), pageOne.getModelTemplates());
+			IWorkbench workbench = PlatformUI.getWorkbench();
+			IWorkbenchWindow window = workbench.getActiveWorkbenchWindow();
+			workbench.showPerspective("hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judoperspective", window);
 		} catch (Exception e) {
 			MessageBox msg = new MessageBox(this.getShell(), ERROR);
 			msg.setMessage("An error occured while creating new judo project: " + e.getMessage());
