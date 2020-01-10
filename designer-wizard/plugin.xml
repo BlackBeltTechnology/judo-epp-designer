@@ -15,43 +15,4 @@
             name="New Judo Project">
       </wizard>
    </extension>
-   <extension
-         point="org.eclipse.ui.perspectiveExtensions">
-      <perspectiveExtension
-            targetID="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judoperspective">
-         <view
-               id="org.eclipse.sirius.ui.tools.views.model.explorer"
-               minimized="false"
-               ratio=".25"
-               relationship="left"
-               relative="org.eclipse.ui.editorss"
-               visible="true">
-         </view>
-         <view
-               id="org.eclipse.ui.views.PropertySheet"
-               minimized="false"
-               ratio=".75"
-               relationship="bottom"
-               relative="org.eclipse.ui.editorss"
-               visible="true">
-         </view>
-         <view
-               id="org.eclipse.ui.views.ContentOutline"
-               minimized="false"
-               ratio=".6"
-               relationship="bottom"
-               relative="org.eclipse.sirius.ui.tools.views.model.explorer"
-               visible="true">
-         </view>
-      </perspectiveExtension>
-   </extension>
-   <extension
-         point="org.eclipse.ui.perspectives">
-      <perspective
-            class="hu.blackbelt.judo.eclipse.epp.designer.wizard.JudoModellingPerspective"
-            icon="icon/judo-icon.ico"
-            id="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judoperspective"
-            name="Judo Modelling">
-      </perspective>
-   </extension>
 </plugin>
