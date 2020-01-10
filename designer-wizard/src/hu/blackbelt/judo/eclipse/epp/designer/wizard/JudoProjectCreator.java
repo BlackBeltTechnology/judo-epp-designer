@@ -1,5 +1,6 @@
 package hu.blackbelt.judo.eclipse.epp.designer.wizard;
 
+import static hu.blackbelt.judo.eclipse.epp.designer.wizard.EsmModelWizardPageOne.NEW_TEMPLATE;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.buildEsmModel;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.loadEsmModel;
@@ -48,27 +49,22 @@ public abstract class JudoProjectCreator {
 	
 	public static void createProject(final String projectName, final String template, final ArrayList<IFile> modelTemplates) 
 			throws Exception {
-		
-		if(template == null) {
-			createProject(projectName, true, null, modelTemplates);
-		} else {
-			createProject(projectName, false, template, modelTemplates);
-		}
+		createProject(projectName, template.equals(NEW_TEMPLATE), template, modelTemplates);
 	}
 	
 	private static void createProject(final String projectName, final Boolean createNew, final String template, final ArrayList<IFile> modelTemplates)
 			throws Exception {
-		
-		/*
-		 * Create project
-		 */
+
 		try {
+			/*
+			 * Create project
+			 */
 			project = getWorkspace().getRoot().getProject(projectName);
 			project.create(new NullProgressMonitor());
 			project.open(null);
 
 			/*
-			 * Create folders: /model
+			 * Create folder: /model
 			 */
 			modelFolder = project.getFolder("model");
 			modelFolder.create(true, true, null);
@@ -116,12 +112,11 @@ public abstract class JudoProjectCreator {
 			/*
 			 * Create file: projectName.aird
 			 */
-			
 			airdFile = modelFolder.getFile(projectName + ".aird");
 			File temp = new File(projectName + randomUUID() + ".aird");
 			FileWriter out = new FileWriter(temp);
 			
-			out.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
+			out.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
 			out.append("<viewpoint:DAnalysis xmi:version=\"2.0\" xmlns:xmi=\"http://www.omg.org/XMI\" "
 					+ "xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" "
 					+ "xmlns:description=\"http://www.eclipse.org/sirius/description/1.1.0\" "
@@ -129,14 +124,13 @@ public abstract class JudoProjectCreator {
 					+ "xsi:schemaLocation=\"http://www.eclipse.org/sirius/description/1.1.0 "
 					+ "http://www.eclipse.org/sirius/1.1.0#//description\" "
 					+ "uid=\"" + randomUUID() + "\" "
-					+ "selectedViews=\"" + randomUUID() + "\" version=\"14.1.0.201810161215\">");
-			out.append("<semanticResources>" + projectName + ".model</semanticResources>");
-			out.append("<ownedViews xmi:type=\"viewpoint:DView\" uid=\"" + randomUUID() + "\">");
+					+ "selectedViews=\"" + randomUUID() + "\" version=\"14.1.0.201810161215\">\n");
+			out.append("<semanticResources>" + projectName + ".model</semanticResources>\n");
+			out.append("<ownedViews xmi:type=\"viewpoint:DView\" uid=\"" + randomUUID() + "\">\n");
 			out.append("<viewpoint xmi:type=\"description:Viewpoint\" "
-					+ "href=\"platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']\"/>");
-			out.append("</ownedViews>");
-			out.append("</viewpoint:DAnalysis>");
-			out.append("");
+					+ "href=\"platform:/plugin/hu.blackbelt.judo.meta.esm.designer/description/esm.odesign#//@ownedViewpoints[name='viewpointModelling']\"/>\n");
+			out.append("</ownedViews>\n");
+			out.append("</viewpoint:DAnalysis>\n");
 			
 			out.close();
 			
@@ -147,15 +141,17 @@ public abstract class JudoProjectCreator {
 			project = null;
 			if (e instanceof CoreException) {
 				throw new Exception("Unable to create new project: " + e.getMessage());
-			} else if (e instanceof FileNotFoundException) {
-				throw new Exception("Unable to find selected model");
-			} else if (e instanceof IOException) {
-				throw new Exception("Unable to create file to save model: " + e.getMessage());
-			} else if (e instanceof EsmValidationException) {
-				throw new Exception("Unable to validate model: " + e.getMessage());
-			} else {
-				throw new Exception("Unknown exception: " + e.getMessage());
 			}
+			if (e instanceof FileNotFoundException) {
+				throw new Exception("Unable to find selected model");
+			}
+			if (e instanceof IOException) {
+				throw new Exception("Unable to create file to save model: " + e.getMessage());
+			}
+			if (e instanceof EsmValidationException) {
+				throw new Exception("Unable to validate model: " + e.getMessage());
+			}
+			throw new Exception("Unknown exception: " + e.getMessage());
 		}
 	}
 	
