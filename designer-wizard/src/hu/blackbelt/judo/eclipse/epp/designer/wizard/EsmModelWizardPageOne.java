@@ -32,7 +32,8 @@ public class EsmModelWizardPageOne extends WizardPage {
 			+ ", digits (0-9) (but cannot start with digit)"
 			+ ", underscore (_) (only one between any two character).";
 
-	public static final String DEFAULT_TEMPLATE = "New empty project";
+	private static String DEFAULT_TEMPLATE = null;
+	public static final String NEW_TEMPLATE = "New empty project";
 	public static final String DEFAULT_PROJECT_NAME = "Judo_Default_Project";
 
 	private Composite container;
@@ -96,8 +97,13 @@ public class EsmModelWizardPageOne extends WizardPage {
 		dropDownMenu.setLayoutData(gd);
 
 		dropDownMenuLabel.setText("Project template: ");
-		dropDownMenu.add(DEFAULT_TEMPLATE);
-		dropDownMenu.setText(DEFAULT_TEMPLATE);
+		
+		/*
+		 * read default template from a setting
+		 */
+		
+		dropDownMenu.add(NEW_TEMPLATE);
+		dropDownMenu.setText(DEFAULT_TEMPLATE  == null ? NEW_TEMPLATE : DEFAULT_TEMPLATE);
 		collectTemplates(parent);
 
 		setControl(container);
@@ -106,7 +112,8 @@ public class EsmModelWizardPageOne extends WizardPage {
 	}
 
 	public String getTemplate() {
-		return dropDownMenu.getText();
+		return dropDownMenu.getText().equals(NEW_TEMPLATE) ? null : dropDownMenu.getText();
+		//return dropDownMenu.getText();
 	}
 
 	public String getProjectName() {
@@ -138,6 +145,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 					}
 				}
 			}
+			//collect default templates from elsewhere too
 		} catch (CoreException e) {
 			MessageBox msg = new MessageBox(parent.getShell(), ERROR);
 			msg.setMessage("An error occured during collecting templates in the workspace directory: "

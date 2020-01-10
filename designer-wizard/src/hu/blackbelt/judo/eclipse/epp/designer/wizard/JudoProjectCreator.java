@@ -1,6 +1,5 @@
 package hu.blackbelt.judo.eclipse.epp.designer.wizard;
 
-import static hu.blackbelt.judo.eclipse.epp.designer.wizard.EsmModelWizardPageOne.DEFAULT_TEMPLATE;
 import static hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders.newModelBuilder;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.buildEsmModel;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.loadEsmModel;
@@ -11,6 +10,7 @@ import static org.eclipse.emf.common.util.URI.createURI;
 
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -21,7 +21,6 @@ import org.eclipse.core.resources.IFolder;
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.NullProgressMonitor;
-import org.eclipse.emf.common.util.URI;
 
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel.EsmValidationException;
@@ -46,7 +45,18 @@ public abstract class JudoProjectCreator {
 	 * ...
 	 */
 
-	public static void createProject(final String projectName, final String template, final ArrayList<IFile> modelTemplates)
+	
+	public static void createProject(final String projectName, final String template, final ArrayList<IFile> modelTemplates) 
+			throws Exception {
+		
+		if(template == null) {
+			createProject(projectName, true, null, modelTemplates);
+		} else {
+			createProject(projectName, false, template, modelTemplates);
+		}
+	}
+	
+	private static void createProject(final String projectName, final Boolean createNew, final String template, final ArrayList<IFile> modelTemplates)
 			throws Exception {
 		
 		/*
@@ -70,7 +80,7 @@ public abstract class JudoProjectCreator {
 			File tempModel = new File(projectName + randomUUID().toString() + ".model");
 			EsmModel esmModel;
 			
-			if (template.equals(DEFAULT_TEMPLATE)) {
+			if (createNew) {
 				// create model
 				esmModel = buildEsmModel()
 						.uri(createURI(tempModel.toURI().toString()))
@@ -90,7 +100,7 @@ public abstract class JudoProjectCreator {
 					}
 				}
 				if(!l) {
-					throw new ModelNotFoundException();
+					throw new FileNotFoundException();
 				}
 				esmModel = loadEsmModel(esmLoadArgumentsBuilder()
 						.uri(createURI(tempModel.toURI().toString()))
@@ -106,6 +116,7 @@ public abstract class JudoProjectCreator {
 			/*
 			 * Create file: projectName.aird
 			 */
+			
 			airdFile = modelFolder.getFile(projectName + ".aird");
 			File temp = new File(projectName + randomUUID() + ".aird");
 			FileWriter out = new FileWriter(temp);
@@ -131,26 +142,21 @@ public abstract class JudoProjectCreator {
 			
 			airdFile.create(new FileInputStream(temp), true, null);
 			temp.delete();
-		} catch (IOException | CoreException | EsmValidationException | ModelNotFoundException e) {
+		} catch (Exception e) {
 			project.delete(true, null);
 			project = null;
 			if (e instanceof CoreException) {
 				throw new Exception("Unable to create new project: " + e.getMessage());
+			} else if (e instanceof FileNotFoundException) {
+				throw new Exception("Unable to find selected model");
 			} else if (e instanceof IOException) {
 				throw new Exception("Unable to create file to save model: " + e.getMessage());
 			} else if (e instanceof EsmValidationException) {
 				throw new Exception("Unable to validate model: " + e.getMessage());
-			} else if (e instanceof ModelNotFoundException) {
-				throw new Exception("Unable to find selected model");
+			} else {
+				throw new Exception("Unknown exception: " + e.getMessage());
 			}
-		} catch (Exception e) {
-			project.delete(true, null);
-			project = null;
-			throw new Exception("unknown exception: " + e.getMessage());
 		}
 	}
 	
 }
-
-// Custom Exception
-class ModelNotFoundException extends Exception {}

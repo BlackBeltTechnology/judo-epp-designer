@@ -7,7 +7,8 @@ Bundle-Activator: hu.blackbelt.judo.eclipse.epp.designer.wizard.Activator
 Require-Bundle: org.eclipse.ui,
  org.eclipse.core.runtime,
  org.eclipse.core.resources,
- hu.blackbelt.judo.meta.esm.model
+ hu.blackbelt.judo.meta.esm.model,
+ org.eclipse.sirius
 Bundle-RequiredExecutionEnvironment: JavaSE-1.8
 Automatic-Module-Name: hu.blackbelt.judo.eclipse.epp.package.designer.wizard
 Bundle-ActivationPolicy: lazy
