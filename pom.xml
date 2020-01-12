@@ -50,7 +50,6 @@
         <project-repositoryId>BlackBeltTechnology/judo-epp-designer</project-repositoryId>
         
         <judo-runtime-eclipse-version>1.2.0.develop_00011</judo-runtime-eclipse-version>
-        <judo-meta-esm-version>1.1.0.20191118_165027_2170ebe_develop</judo-meta-esm-version>
         <judo-tatami-version>1.0.0.20191126_155021_8ee5fe1_develop</judo-tatami-version>
     </properties>
     <prerequisites>
