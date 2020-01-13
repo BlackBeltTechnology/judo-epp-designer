@@ -3,7 +3,7 @@
 <target includeMode="feature" name="hu.blackbelt.judo.eclipse.epp.package.designer.targetdefinition.target" sequenceNumber="1558342632">
   <locations>
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <repository location="https://nexus.judo.technology/repository/p2/judo-eclipse-zulu-jdk/8.0.232.20200109_120240_180e6e4_develop"/>
+		  <repository location="https://nexus.judo.technology/repository/p2/judo-eclipse-zulu-jdk/8.0.232.20200113_150333_e63bb6b_develop"/>
 		  <unit id="hu.blackbelt.judo.eclipse.jdk.zulu.feature.feature.group" version="0.0.0"/>
 	  </location>
 
@@ -20,10 +20,11 @@
 		  <unit id="org.eclipse.jgit.lfs.feature.group" version="0.0.0"/>
 		  <unit id="org.eclipse.jgit.ssh.apache.feature.group" version="0.0.0"/>
 		  <unit id="org.eclipse.sirius.runtime.ide.ui.feature.group" version="0.0.0"/>
+    	  <unit id="org.eclipse.jdt.feature.group" version="0.0.0"/>
 	  </location>
 
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-      	  <repository location="https://nexus.judo.technology/repository/p2/judo-tatami/1.0.0.20200112_230649_3d589c9_develop"/>
+      	  <repository location="https://nexus.judo.technology/repository/p2/judo-tatami/1.0.0.20200113_150528_1b4d90c_develop"/>
 		  <unit id="hu.blackbelt.judo.meta.esm.feature.feature.group" version="0.0.0"/>
 		  <unit id="hu.blackbelt.judo.meta.esm.designer.feature.feature.group" version="0.0.0"/>
       </location>
@@ -34,7 +35,7 @@
 	  </location>
 
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <repository location="https://nexus.judo.technology/repository/p2/judo-platform-eclipse/1.0.0.20200113_014642_cb2f28a_develop"/>
+		  <repository location="https://nexus.judo.technology/repository/p2/judo-platform-eclipse/1.0.0.20200113_024504_d20b55a_develop"/>
 		  <unit id="hu.blackbelt.judo.platform.eclipse.feature.feature.group" version="0.0.0"/>
 		  <unit id="hu.blackbelt.judo.platform.eclipse.feature.source.feature.group" version="0.0.0"/>
 		  <unit id="net.mihai-nita.ansicon.feature.group" version="0.0.0"/>
