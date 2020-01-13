@@ -200,8 +200,10 @@ Java and all Java-based trademarks are trademarks of Oracle Corporation in the U
    </plugins>
 
    <features>
+      <feature id="hu.blackbelt.judo.eclipse.jdk.zulu.feature" installMode="root"/>
       <feature id="hu.blackbelt.judo.eclipse.epp.package.designer.feature" installMode="root"/>
       <feature id="hu.blackbelt.judo.meta.esm.feature" installMode="root"/>
+      <feature id="hu.blackbelt.judo.meta.esm.designer.feature" installMode="root"/>
       <feature id="org.eclipse.e4.rcp" installMode="root"/>
       <feature id="org.eclipse.emf.common" installMode="root"/>
       <feature id="org.eclipse.emf.ecore" installMode="root"/>
@@ -209,6 +211,9 @@ Java and all Java-based trademarks are trademarks of Oracle Corporation in the U
       <feature id="org.eclipse.sirius.runtime.ide.ui" installMode="root"/>
       <feature id="org.eclipse.sirius.properties.feature" installMode="root"/>
       <feature id="org.eclipse.egit" installMode="root"/>
+      <feature id="hu.blackbelt.judo.platform.eclipse.feature" installMode="root"/>
+      <feature id="net.mihai-nita.ansicon" installMode="root"/>
+      <feature id="net.mihai-nita.externalfilter" installMode="root"/>
    </features>
 
    <configurations>

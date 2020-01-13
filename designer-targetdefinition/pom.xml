@@ -36,22 +36,41 @@
 		                <configuration>
 		                    <file>${project.basedir}/${project.artifactId}.target</file>
 		                    <replacements>		
-		                        <!-- Epsilon Runtime -->
-		                        <replacement>
-		                            <token>(hu.blackbelt.epsilon.runtime.feature.feature.group\"\ version\=\")(.*)(\"\/&gt;)</token>
-		                            <value>$1${epsilon-runtime-eclipse-version}"/&gt;</value>
+                                <!-- JDK -->
+                                <replacement>
+		                            <token>(judo-eclipse-zulu-jdk\/)(.*)(\"\/&gt;)</token>
+		                            <value>$1${judo-eclipse-zulu-jdk-version}"/&gt;</value>
 		                        </replacement>
+
+                                <!-- EPP Common -->
+								<replacement>
+		                            <token>(judo-epp-common\/)(.*)(\"\/&gt;)</token>
+		                            <value>$1${judo-epp-common-version}"/&gt;</value>
+		                        </replacement>
+
+                                <!-- Epsilon Runtime -->
 		                        <replacement>
 		                            <token>(epsilon-runtime-eclipse\/)(.*)(\"\/&gt;)</token>
 		                            <value>$1${epsilon-runtime-eclipse-version}"/&gt;</value>
-		                        </replacement>		
+		                        </replacement>
 
-								<!-- Tatami -->
+		                        <!-- Tatami -->
 								<replacement>
 									<token>(judo-tatami\/)(.*)(\"\/&gt;)</token>
 									<value>$1${judo-tatami-version}"/&gt;</value>
 								</replacement>
 
+		                        <!-- Judo Platform Eclipse -->
+								<replacement>
+									<token>(judo-platform-eclipse\/)(.*)(\"\/&gt;)</token>
+									<value>$1${judo-platform-eclipse-version}"/&gt;</value>
+								</replacement>
+								
+                                <!-- Because in ourt repository all versions are flattened, ever featur can be the last version -->
+                                <replacement>
+                                    <token>(feature.group\"\ version\=\")(.*)(\"\/&gt;)</token>
+                                    <value>$10.0.0"/&gt;</value>
+                                </replacement>
 		                    </replacements>
 		                    <regex>true</regex>
 		                </configuration>
