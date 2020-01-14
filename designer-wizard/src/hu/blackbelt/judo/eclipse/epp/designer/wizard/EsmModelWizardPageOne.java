@@ -51,18 +51,14 @@ public class EsmModelWizardPageOne extends WizardPage {
 	
 	private File settingFile;
 	
-	//private Composite myParent;
-
 	public EsmModelWizardPageOne() {
 		super("Create new Judo project");
 		setTitle("Create new Judo project");
 		setDescription("Name the new Judo project and select a template or create a new one.");
 	}
-
+	
 	@Override
 	public void createControl(Composite parent) {
-		//myParent = parent;
-		
 		container = new Composite(parent, SWT.NONE);
 
 		GridLayout layout = new GridLayout(2, false);
@@ -233,7 +229,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 			return false;
 		}
 		File model = new File(WORKSPACE_ROOT_LOCATION_STRING + path);
-		if(!dropDownMenu.getText().equals(NEW_TEMPLATE) && !model.exists()) {
+		if(!path.equals(NEW_TEMPLATE) && !model.exists()) {
 			setErrorMessage("Cannot find model");
 			setPageComplete(false);
 			return false;

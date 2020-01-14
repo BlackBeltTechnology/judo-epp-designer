@@ -45,7 +45,6 @@ public abstract class JudoProjectCreator {
 	 *         |---model1.model
 	 * ...
 	 */
-
 	
 	public static void createProject(final String projectName, final String template, final ArrayList<IFile> modelTemplates) 
 			throws Exception {

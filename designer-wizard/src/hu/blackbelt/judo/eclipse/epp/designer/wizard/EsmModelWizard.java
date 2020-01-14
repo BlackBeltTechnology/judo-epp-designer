@@ -8,8 +8,6 @@ import org.eclipse.jface.wizard.Wizard;
 import org.eclipse.swt.widgets.MessageBox;
 import org.eclipse.ui.INewWizard;
 import org.eclipse.ui.IWorkbench;
-import org.eclipse.ui.IWorkbenchWindow;
-import org.eclipse.ui.PlatformUI;
 
 public class EsmModelWizard extends Wizard implements INewWizard {
 	protected EsmModelWizardPageOne pageOne;
