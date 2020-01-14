@@ -28,8 +28,17 @@ build:
 
     - wercker/maven:
       goals: tycho-versions:update-eclipse-metadata
+      maven_opts: -Dtycho.mode=maven
       cache_repo: true
       settings: .maven.xml
+
+    - wercker/maven:
+      goals: validate
+      pom: ./designer-targetdefinition/pom.xml
+      profiles: update-target-versions
+      maven_opts: -Dtycho.mode=maven
+      settings: .maven.xml
+      cache_repo: true
 
     - wercker/maven:
       goals: clean deploy
@@ -44,6 +53,11 @@ build:
       maven_opts: -DdeployOnly -Dgithub_release=true -Dgithub.prerelease=true -Dgithub.commitish=${WERCKER_GIT_COMMIT}
       profiles: ${DEPLOY_PROFILES}
       cache_repo: true
+
+    - script:
+      name: Remove artifacts to avoid store maximum size error
+      code: |-
+          rm -rf ${WERCKER_ROOT}/designer-product/target/
 
 #  after-steps:
 #    - mbrevda/github-status:
@@ -129,8 +143,17 @@ release:
 
     - wercker/maven:
       goals: tycho-versions:update-eclipse-metadata
+      maven_opts: -Dtycho.mode=maven
       cache_repo: true
       settings: .maven.xml
+
+    - wercker/maven:
+      goals: validate
+      pom: ./designer-targetdefinition/pom.xml
+      profiles: update-target-versions
+      maven_opts: -Dtycho.mode=maven
+      settings: .maven.xml
+      cache_repo: true
 
     - wercker/maven:
       goals: clean deploy
@@ -214,3 +237,7 @@ release:
              git push origin --all
              git push origin --tags
 
+    - script:
+      name: Remove artifacts to avoid store maximum size error
+      code: |-
+          rm -rf ${WERCKER_ROOT}/designer-product/target/
