@@ -12,7 +12,6 @@ import static org.eclipse.emf.common.util.URI.createURI;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -20,8 +19,14 @@ import java.util.Iterator;
 import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IFolder;
 import org.eclipse.core.resources.IProject;
+import org.eclipse.core.resources.IResource;
+import org.eclipse.core.resources.ResourceAttributes;
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.NullProgressMonitor;
+import org.eclipse.emf.common.util.URI;
+import org.eclipse.sirius.business.api.session.Session;
+import org.eclipse.sirius.business.api.session.SessionManager;
+import org.eclipse.sirius.ui.business.api.session.UserSession;
 
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel.EsmValidationException;
@@ -112,7 +117,7 @@ public abstract class JudoProjectCreator {
 			 * Create file: projectName.aird
 			 */
 			airdFile = modelFolder.getFile(projectName + ".aird");
-			File temp = new File(projectName + randomUUID() + ".aird");
+			/*File temp = new File(projectName + randomUUID() + ".aird");
 			FileWriter out = new FileWriter(temp);
 			
 			out.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
@@ -134,7 +139,23 @@ public abstract class JudoProjectCreator {
 			out.close();
 			
 			airdFile.create(new FileInputStream(temp), true, null);
-			temp.delete();
+			temp.delete();*/
+			
+			airdFile.create(null, true, null);
+			URI sessionResourceURI = URI.createPlatformResourceURI(airdFile.getFullPath().toString(), true);
+			
+			//Exception thrown here TODO: debug
+			Session createdSession = SessionManager.INSTANCE.getSession(sessionResourceURI, null);
+			createdSession.open(null);
+			
+			UserSession userSession = UserSession.from(createdSession);
+			userSession.selectViewpoint("Design");
+			
+			/*
+			 * Sirius session doc
+			 * https://www.eclipse.org/sirius/doc/2.0.x/developer/Architecture.html
+			 */
+			
 		} catch (Exception e) {
 			project.delete(true, null);
 			project = null;
