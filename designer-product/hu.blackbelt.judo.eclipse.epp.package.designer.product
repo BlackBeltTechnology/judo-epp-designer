@@ -57,7 +57,7 @@ openFile
       <linux icon="icons/judo-icon256.xpm"/>
       <macosx icon="icons/judo-icon256.icns"/>
       <win useIco="true">
-         <ico path="launch/judo-icon.ico"/>
+         <ico path="icons/judo-icon.ico"/>
          <bmp/>
       </win>
    </launcher>
