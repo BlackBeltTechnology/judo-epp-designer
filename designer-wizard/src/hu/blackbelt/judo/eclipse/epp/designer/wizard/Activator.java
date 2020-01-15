@@ -19,6 +19,10 @@ public class Activator extends AbstractUIPlugin {
 	 */
 	public Activator() {
 	}
+	
+	public static Activator getPlugin() {
+		return plugin;
+	}
 
 	@Override
 	public void start(BundleContext context) throws Exception {

@@ -12,6 +12,7 @@ import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IResource;
 import org.eclipse.core.runtime.CoreException;
+import org.eclipse.core.runtime.IPath;
 import org.eclipse.jface.wizard.WizardPage;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.events.KeyEvent;
@@ -49,6 +50,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 
 	private ArrayList<IFile> modelTemplates;
 	
+	public static final IPath PLUGIN_DIRECTORY = Activator.getDefault().getStateLocation();
 	private File settingFile;
 	
 	public EsmModelWizardPageOne() {
@@ -111,7 +113,6 @@ public class EsmModelWizardPageOne extends WizardPage {
 		dropDownMenu.addKeyListener(new KeyListener() {
 			@Override
 			public void keyPressed(KeyEvent e) {
-				// TODO Auto-generated method stub
 			}
 			
 			@Override
@@ -161,14 +162,10 @@ public class EsmModelWizardPageOne extends WizardPage {
 			
 			@Override
 			public void mouseDown(MouseEvent e) {
-				// TODO Auto-generated method stub
-				
 			}
 			
 			@Override
 			public void mouseDoubleClick(MouseEvent e) {
-				// TODO Auto-generated method stub
-				
 			}
 		});
 		
@@ -268,7 +265,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 	
 	private void configureDefaultTemplate(Composite parent) {
 		// connect settingfile
-		settingFile = new File(WORKSPACE_ROOT_LOCATION_STRING, ".setting");
+		settingFile = new File(PLUGIN_DIRECTORY.toFile(), ".setting");
 
 		if (settingFile.exists()) {
 			// if it exists then read template from it
@@ -284,9 +281,11 @@ public class EsmModelWizardPageOne extends WizardPage {
 								: temp.split(":")[1].trim();
 						if(!searchModel(DEFAULT_TEMPLATE)) {
 							DEFAULT_TEMPLATE = NEW_TEMPLATE;
-							MessageBox msg = new MessageBox(parent.getShell(), WARNING);
+							//TODO add to log
+							/*MessageBox msg = new MessageBox(parent.getShell(), WARNING);
 							msg.setMessage("Model given in setting file cannot be found");
-							msg.open();
+							msg.open();*/
+							
 							setErrorMessage(null);
 						}
 					} else {
@@ -300,9 +299,10 @@ public class EsmModelWizardPageOne extends WizardPage {
 					throw new Exception("setting file is corrupted");
 				}
 			} catch (Exception e) {
-				MessageBox msg = new MessageBox(parent.getShell(), WARNING);
+				//TODO add to log
+				/*MessageBox msg = new MessageBox(parent.getShell(), WARNING);
 				msg.setMessage("Unable to read setting file for templates: " + e.getMessage());
-				msg.open();
+				msg.open();*/
 				DEFAULT_TEMPLATE = NEW_TEMPLATE;
 			} finally {
 				if (sc != null) {
@@ -315,7 +315,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 			createSettingFile(parent);
 		}
 	}
-	
+
 	private void createSettingFile(Composite parent) {
 		try {
 			if(settingFile.exists()) {
