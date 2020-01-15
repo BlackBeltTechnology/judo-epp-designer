@@ -1,5 +1,7 @@
 package hu.blackbelt.judo.eclipse.epp.designer.wizard;
 
+import org.eclipse.e4.core.services.log.Logger;
+import org.eclipse.ui.PlatformUI;
 import org.eclipse.ui.plugin.AbstractUIPlugin;
 import org.osgi.framework.BundleContext;
 
@@ -14,10 +16,13 @@ public class Activator extends AbstractUIPlugin {
 	// The shared instance
 	private static Activator plugin;
 	
+	public static Logger log;
+	
 	/**
 	 * The constructor
 	 */
 	public Activator() {
+		
 	}
 	
 	public static Activator getPlugin() {
@@ -28,6 +33,7 @@ public class Activator extends AbstractUIPlugin {
 	public void start(BundleContext context) throws Exception {
 		super.start(context);
 		plugin = this;
+		log = PlatformUI.getWorkbench().getService(Logger.class);
 	}
 
 	@Override

@@ -67,8 +67,13 @@ public class JudoProjectCreator {
 
 			if (createNew) {
 				// create model
-				esmModel = buildEsmModel().uri(createURI(tempModel.toURI().toString())).name(projectName).build();
-				esmModel.addContent(newModelBuilder().withName(projectName).build());
+				esmModel = buildEsmModel()
+						.uri(createURI(tempModel.toURI().toString()))
+						.name(projectName)
+						.build();
+				esmModel.addContent(newModelBuilder()
+							.withName(projectName)
+							.build());
 			} else {
 				// load model
 				IFile selectedModelFile = null, current;
@@ -84,8 +89,11 @@ public class JudoProjectCreator {
 				if (!l) {
 					throw new FileNotFoundException();
 				}
-				esmModel = loadEsmModel(esmLoadArgumentsBuilder().uri(createURI(tempModel.toURI().toString()))
-						.file(selectedModelFile.getLocation().toFile()).name(projectName).build());
+				esmModel = loadEsmModel(esmLoadArgumentsBuilder()
+						.uri(createURI(tempModel.toURI().toString()))
+						.file(selectedModelFile.getLocation().toFile())
+						.name(projectName)
+						.build());
 			}
 
 			esmModel.saveEsmModel();
@@ -96,6 +104,7 @@ public class JudoProjectCreator {
 			 * Create file: projectName.aird
 			 */
 			createAird(wizardContainer, project);
+			//TODO attach model to representation file
 			
 		} catch (Exception e) {
 			project.delete(true, null);

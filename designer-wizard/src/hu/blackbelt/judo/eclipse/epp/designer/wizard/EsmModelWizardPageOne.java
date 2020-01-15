@@ -1,5 +1,6 @@
 package hu.blackbelt.judo.eclipse.epp.designer.wizard;
 
+import static hu.blackbelt.judo.eclipse.epp.designer.wizard.Activator.log;
 import static org.eclipse.core.resources.ResourcesPlugin.getWorkspace;
 
 import java.io.File;
@@ -153,10 +154,8 @@ public class EsmModelWizardPageOne extends WizardPage {
 						}
 					}
 				} catch (CoreException error) {
-					MessageBox msg = new MessageBox(parent.getShell(), ERROR);
-					msg.setMessage("An error occured during checking templates in the workspace directory: "
+					log.error("An error occured during checking templates in the workspace directory: " 
 							+ error.getMessage());
-					msg.open();
 				}
 			}
 			
@@ -194,6 +193,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 	//    HELPER METHODS    //
 	//////////////////////////
 	
+	@Deprecated //TODO refactor
 	private void collectTemplates(Composite parent) {
 		modelTemplates = new ArrayList<IFile>();
 		modelTemplates.clear();
@@ -213,10 +213,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 			}
 			//collect default templates from elsewhere too
 		} catch (CoreException e) {
-			MessageBox msg = new MessageBox(parent.getShell(), ERROR);
-			msg.setMessage("An error occured during collecting templates in the workspace directory: "
-					+ e.getMessage());
-			msg.open();
+			log.error("Unable to collect templates: " + e.getMessage());
 		}
 	}
 	
@@ -281,11 +278,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 								: temp.split(":")[1].trim();
 						if(!searchModel(DEFAULT_TEMPLATE)) {
 							DEFAULT_TEMPLATE = NEW_TEMPLATE;
-							//TODO add to log
-							/*MessageBox msg = new MessageBox(parent.getShell(), WARNING);
-							msg.setMessage("Model given in setting file cannot be found");
-							msg.open();*/
-							
+							log.warn("Model given in setting file cannot be found");
 							setErrorMessage(null);
 						}
 					} else {
@@ -299,10 +292,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 					throw new Exception("setting file is corrupted");
 				}
 			} catch (Exception e) {
-				//TODO add to log
-				/*MessageBox msg = new MessageBox(parent.getShell(), WARNING);
-				msg.setMessage("Unable to read setting file for templates: " + e.getMessage());
-				msg.open();*/
+				log.error("Unable to read setting file for templates: " + e.getMessage());
 				DEFAULT_TEMPLATE = NEW_TEMPLATE;
 			} finally {
 				if (sc != null) {
@@ -322,6 +312,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 				settingFile.delete();
 			}
 			settingFile.createNewFile();
+			log.info(settingFile.getAbsolutePath());
 			FileWriter fw = new FileWriter(settingFile);
 
 			fw.append(PROPERTY_NAME + "default\n");
@@ -330,9 +321,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 
 			fw.close();
 		} catch (IOException e) {
-			MessageBox msg = new MessageBox(parent.getShell(), WARNING);
-			msg.setMessage("Unable to create setting file for templates: " + e.getMessage());
-			msg.open();
+			log.warn("Unable to create setting file for templates: " + e.getMessage());
 		} finally {
 			DEFAULT_TEMPLATE = NEW_TEMPLATE;
 		}
