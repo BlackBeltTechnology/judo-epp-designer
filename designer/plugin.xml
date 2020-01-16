@@ -86,17 +86,87 @@
 	</perspectiveExtension>
 	</extension>
 
-<extension
-      point="org.eclipse.ui.activities">
-    <activity
-         id="new.general.project.disable"
-         name="Disable New General Project">
-   </activity>
-   <activityPatternBinding
-         activityId="new.general.project.disable"
-         isEqualityPattern="true"
-         pattern="org.eclipse.ui.ide/org.eclipse.ui.wizards.new.project">
-   </activityPatternBinding>
-</extension>
+       <extension point="org.eclipse.ui.activities">
+           <activity id="hu.blackbelt.judo.designer.acvities.disable.extensions" name="Hidden activities">
+              <enabledWhen>
+                 <with variable="true">
+                    <equals value="false">
+                    </equals>
+                 </with>
+              </enabledWhen>
 
+           </activity>
+
+		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/com.genuitec.*"/>
+		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/com.onpositive.*"/>
+
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.jdt.ui.*"/>v
+		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.ant.*"/>
+		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.buildship.*"/>
+		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.eclemma.*"/>
+		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.egit.*"/>
+		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.epsilon.*"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.ui.resourcePerspective"/>
+		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.m2e.*"/>
+		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.oomph.*"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.jdt.ui.java/org.eclipse.jdt.debug.ui.java"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.jdt.junit.*"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.jdt.ui.wizards.*"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.jdt.debug.ui.snippetEditor.*"/>
+
+		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.search.*"/>
+		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.editors.*"/>
+		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.externaltools.*"/>
+<!--		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.sirius.*"/> -->
+		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.pde.*"/>
+		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.mylyn.*"/>
+		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.run.*"/>
+	        <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.ide/org.eclipse.ui.wizards.new.project"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.ide/org.eclipse.ui.wizards.new.file"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.ide/org.eclipse.ui.wizards.new.folder"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.editors/org.eclipse.ui.editors.wizards.UntitledTextFileWizard"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.team.*"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.ui.edit.text.gotoNextAnnotation"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.ui.edit.text.gotoPreviousAnnotation"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.ui.edit.text.gotoLastEditPosition"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.search.TextSearchFile"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.search.OpenFileSearchPage"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.search.TextSearchProject"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.search.TextSearchWorkspace"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.search.TextSearchWorkingSet"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.search.internal.ui.text.TextSearchPage"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.ui.views.ResourceNavigator"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.ui.views.BookmarkView"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.ui.views.TaskList"/>
+<!--    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.ui.views.ProblemView"/> -->
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.ui.views.AllMarkersView"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.search.SearchResultView"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.search.ui.views.SearchView"/>
+<!--    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.ui.views.PropertySheet"/> -->
+<!--    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.ui.views.ContentOutline"/> -->
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.ui.navigator.ProjectExplorer"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.ui.DebugPerspective"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.ui.BreakpointView"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.ui.DebugView"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.ui.ExpressionView"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.ui.MemoryView"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.ui.ModuleView"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.ui.RegisterView"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.ui.VariableView"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.debug.*/org.eclipse.debug.*"/>    		
+<!--    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.ui.console.ConsoleView"/> -->
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.ui.internal.introview"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.wst.xml.ui.perspective"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.ui.preferencePages.Workspace"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.wst.xml.ui.preferences.xml"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.wst.xml.ui.internal.wizards.NewXMLWizard"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.wst.xml.ui.XMLExampleProjectCreationWizard"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.wst.css.ui.internal.wizard.NewCSSWizard"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.wst.html.ui.internal.wizard.NewHTMLWizard"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.jdt.ui.JavaPerspective"/>v
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.jdt.ui.JavaHierarchyPerspective"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.jdt.ui.JavaBrowsingPerspective"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.pde.ui.PDEPerspective"/>
+
+       </extension>
 </plugin>

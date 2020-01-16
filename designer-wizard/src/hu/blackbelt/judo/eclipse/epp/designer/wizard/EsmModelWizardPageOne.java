@@ -260,6 +260,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 		return toReturn;
 	}
 	
+	@Deprecated //TODO use built in preferences instead
 	private void configureDefaultTemplate(Composite parent) {
 		// connect settingfile
 		settingFile = new File(PLUGIN_DIRECTORY.toFile(), ".setting");
@@ -306,6 +307,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 		}
 	}
 
+	@Deprecated
 	private void createSettingFile(Composite parent) {
 		try {
 			if(settingFile.exists()) {

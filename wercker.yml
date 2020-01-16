@@ -5,6 +5,9 @@ ignore-file: .gitignore
 
 build:
   steps:	
+    - install-packages:
+        packages: nsis rpm
+        
     - blackbelttechnology/import-gpg-keys@1.0.4:
       secretkeys: $GPG_SECRET_KEYS 
       ownertrust: $GPG_OWNERTRUST
@@ -70,6 +73,9 @@ build:
 # Based on http://vincent.demeester.fr/posts/2012-07-23-maven-release-gitflow/
 release:
   steps:
+    - install-packages:
+        packages: nsis rpm
+        
     - blackbelttechnology/import-gpg-keys@1.0.4:
       secretkeys: $GPG_SECRET_KEYS 
       ownertrust: $GPG_OWNERTRUST
