@@ -41,7 +41,7 @@ public class EsmModelWizard extends Wizard implements INewWizard {
 	public boolean performFinish() {
 		try {
 			JudoProjectCreator jpc = new JudoProjectCreator();
-			jpc.createProject(this.getContainer(), pageOne.getProjectName(), pageOne.getTemplate(), pageOne.getModelTemplates());
+			jpc.createProject(this.getContainer(), pageOne.getProjectName(), pageOne.getSelectedModel());
 			/*IWorkbench workbench = PlatformUI.getWorkbench();
 			IWorkbenchWindow window = workbench.getActiveWorkbenchWindow();
 			workbench.showPerspective("hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judoperspective", window);*/

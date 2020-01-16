@@ -4,34 +4,40 @@ import static hu.blackbelt.judo.eclipse.epp.designer.wizard.Activator.log;
 import static org.eclipse.core.resources.ResourcesPlugin.getWorkspace;
 
 import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Scanner;
+import java.util.List;
 
-import org.eclipse.core.resources.IFile;
-import org.eclipse.core.resources.IProject;
-import org.eclipse.core.resources.IResource;
 import org.eclipse.core.runtime.CoreException;
+import org.eclipse.core.runtime.IConfigurationElement;
 import org.eclipse.core.runtime.IPath;
+import org.eclipse.core.runtime.Platform;
+import org.eclipse.core.runtime.preferences.InstanceScope;
+import org.eclipse.jface.viewers.ArrayContentProvider;
+import org.eclipse.jface.viewers.ComboViewer;
+import org.eclipse.jface.viewers.ISelectionChangedListener;
+import org.eclipse.jface.viewers.IStructuredSelection;
+import org.eclipse.jface.viewers.LabelProvider;
+import org.eclipse.jface.viewers.SelectionChangedEvent;
+import org.eclipse.jface.viewers.StructuredSelection;
 import org.eclipse.jface.wizard.WizardPage;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.events.KeyEvent;
 import org.eclipse.swt.events.KeyListener;
-import org.eclipse.swt.events.MouseEvent;
-import org.eclipse.swt.events.MouseListener;
 import org.eclipse.swt.graphics.Color;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
-import org.eclipse.swt.widgets.Combo;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Label;
-import org.eclipse.swt.widgets.MessageBox;
 import org.eclipse.swt.widgets.Text;
+import org.osgi.service.prefs.Preferences;
+
+import hu.blackbelt.judo.meta.esm.namespace.Model;
+import hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders;
 
 public class EsmModelWizardPageOne extends WizardPage {
 	public static final String WORKSPACE_ROOT_LOCATION_STRING = getWorkspace().getRoot().getLocation().toString();
+
 	public static final String REGEX = "^[a-zA-Z](_?[0-9a-zA-Z])*$";
 	public static final String REGEX_DESCRIPTION = 
 			"Name's length must be at least 1 character and can contain: "
@@ -39,21 +45,16 @@ public class EsmModelWizardPageOne extends WizardPage {
 			+ ", digits (0-9) (but cannot start with digit)"
 			+ ", underscore (_) (only one between any two character).";
 
-	private static String DEFAULT_TEMPLATE;
-	public static final String NEW_TEMPLATE = "New empty project";
 	public static final String DEFAULT_PROJECT_NAME = "Judo_Default_Project";
 
-	private static final String PROPERTY_NAME = "Template-location:";
-	
 	private Composite container;
 	private Text projectNameText;
-	private Combo dropDownMenu;
-
-	private ArrayList<IFile> modelTemplates;
-	
+	private ComboViewer dropDownMenu;
+		
 	public static final IPath PLUGIN_DIRECTORY = Activator.getDefault().getStateLocation();
-	private File settingFile;
-	
+
+	private Model selectedModel;
+
 	public EsmModelWizardPageOne() {
 		super("Create new Judo project");
 		setTitle("Create new Judo project");
@@ -105,131 +106,94 @@ public class EsmModelWizardPageOne extends WizardPage {
 		 *                   |---------------------------------------|
 		 */
 		Label dropDownMenuLabel = new Label(container, SWT.NONE);
-		dropDownMenu = new Combo(container, SWT.DROP_DOWN);
-		dropDownMenu.setLayoutData(gd);
-
+		
+		//dropDownMenu = new Combo(container, SWT.DROP_DOWN);
+		dropDownMenu = new ComboViewer(container, SWT.READ_ONLY);
+		dropDownMenu.getCombo().setLayoutData(gd);
+		dropDownMenu.setContentProvider(ArrayContentProvider.getInstance());
+		dropDownMenu.setLabelProvider(new LabelProvider() {
+		    @Override
+		    public String getText(Object element) {
+		        if (element instanceof Model) {
+		        	try {
+		        		return ((Model) element).getName();
+		        	} catch (Exception e) {
+		        		return "Could not determinate name";
+		        	}
+		        }
+		        return super.getText(element);
+		    }
+		});
+		
 		dropDownMenuLabel.setText("Project template: ");
-		configureDefaultTemplate(parent);
 		
-		dropDownMenu.addKeyListener(new KeyListener() {
-			@Override
-			public void keyPressed(KeyEvent e) {
-			}
-			
-			@Override
-				public void keyReleased(KeyEvent e) {
-				if (searchModel(dropDownMenu.getText())) {
-					dropDownMenu.setForeground(null);
-					setPageComplete(true);
-					setErrorMessage(null);
-				} else {
-					dropDownMenu.setForeground(new Color(Display.getCurrent(), 255, 0, 0));
-				}
-			}
+		List<Model> selectable = collectTemplates();
+		dropDownMenu.setInput(selectable);
+		
+		
+		dropDownMenu.addSelectionChangedListener(new ISelectionChangedListener() {
+		    @Override
+		    public void selectionChanged(SelectionChangedEvent event) {
+		        IStructuredSelection selection = (IStructuredSelection) event
+		            .getSelection();
+		        selectedModel = (Model) selection.getFirstElement();
+		        
+				setPageComplete(true);		        
+		    }
 		});
-		
-		dropDownMenu.addMouseListener(new MouseListener() {
-			
-			@Override
-			public void mouseUp(MouseEvent e) {
-				if(dropDownMenu.getText().equals(NEW_TEMPLATE)) {
-					setErrorMessage(null);
-					dropDownMenu.setForeground(null);
-					setPageComplete(true);
-					return;
-				}
-				try {
-					for (IProject projects : getWorkspace().getRoot().getProjects()) {
-						for (IResource resource : projects.getFolder("model").members()) {
-							if (resource instanceof IFile) {
-								IFile file = (IFile) resource;
 
-								if (file.getFullPath().toString().equals(dropDownMenu.getText())) {
-									setErrorMessage(null);
-									dropDownMenu.setForeground(null);
-									setPageComplete(true);
-									return;
-								}
-							}
-						}
-					}
-				} catch (CoreException error) {
-					log.error("An error occured during checking templates in the workspace directory: " 
-							+ error.getMessage());
-				}
-			}
-			
-			@Override
-			public void mouseDown(MouseEvent e) {
-			}
-			
-			@Override
-			public void mouseDoubleClick(MouseEvent e) {
-			}
-		});
 		
-		dropDownMenu.add(NEW_TEMPLATE);
-		collectTemplates(parent);
-		dropDownMenu.setText(DEFAULT_TEMPLATE);
-
+		// Configuring the selected model template
+		for (Model model : selectable) {
+			if (Activator.getDefaultTemplateName().equals(model.getName())) {
+				dropDownMenu.setSelection(new StructuredSelection(model));				
+			}
+		}
+		
 		setControl(container);
-		setPageComplete(true);
 		
-	}
-
-	public String getTemplate() {
-		return dropDownMenu.getText();
 	}
 
 	public String getProjectName() {
 		return projectNameText.getText();
 	}
-
-	public ArrayList<IFile> getModelTemplates() {
-		return modelTemplates;
+	
+	public Model getSelectedModel() {
+		return selectedModel;
 	}
 
 	//////////////////////////
 	//    HELPER METHODS    //
 	//////////////////////////
 	
-	@Deprecated //TODO refactor
-	private void collectTemplates(Composite parent) {
-		modelTemplates = new ArrayList<IFile>();
-		modelTemplates.clear();
-		try {
-			for (IProject projects : getWorkspace().getRoot().getProjects()) {
-				for (IResource resource : projects.getFolder("model").members()) {
-					if (resource instanceof IFile) {
-						IFile file = (IFile) resource;
-						String name = file.getName();
-
-						if (name.contains(".model") && name.split("\\.")[0].matches(REGEX)) {
-							dropDownMenu.add(file.getFullPath().toString());
-							modelTemplates.add(file);
-						}
-					}
+	private List<Model> collectTemplates() {
+		
+		List<Model> selectable = new ArrayList<>();
+		
+		Model emptyModel = NamespaceBuilders.newModelBuilder().withName(Activator.NEW_TEMPLATE).build();
+		
+		selectable.add(emptyModel);
+		
+		// The following will read all existing extensions for the defined ID
+		IConfigurationElement[] configELements = Platform.getExtensionRegistry()
+				.getConfigurationElementsFor("hu.blackbelt.judo.eclipse.designer.newmodelwizard");
+		
+		
+		for (IConfigurationElement configurationElement : configELements) {
+			try {
+				final Object modelProviderObj = configurationElement.createExecutableExtension("modelProvider");
+				if (modelProviderObj instanceof EsmTemplateModelProvider) {
+					EsmTemplateModelProvider emEsmTemplateModelProvider = (EsmTemplateModelProvider) modelProviderObj;
+					selectable.add(emEsmTemplateModelProvider.getProvidedModel());
 				}
+			} catch (CoreException e) {
+				log.error("Unable to collect extension point template", e);
 			}
-			//collect default templates from elsewhere too
-		} catch (CoreException e) {
-			log.error("Unable to collect templates: " + e.getMessage());
-		}
+		}	
+		
+		return selectable;
 	}
 	
-	private boolean searchModel(final String path) {
-		if(path.isEmpty()) {
-			setErrorMessage("Project template cannot be empty");
-			return false;
-		}
-		File model = new File(WORKSPACE_ROOT_LOCATION_STRING + path);
-		if(!path.equals(NEW_TEMPLATE) && !model.exists()) {
-			setErrorMessage("Cannot find model");
-			setPageComplete(false);
-			return false;
-		}
-		return true;
-	}
 
 	private boolean projectNameCheck(final String name) {
 		setPageComplete(false);
@@ -259,74 +223,5 @@ public class EsmModelWizardPageOne extends WizardPage {
 		}
 		return toReturn;
 	}
-	
-	@Deprecated //TODO use built in preferences instead
-	private void configureDefaultTemplate(Composite parent) {
-		// connect settingfile
-		settingFile = new File(PLUGIN_DIRECTORY.toFile(), ".setting");
-
-		if (settingFile.exists()) {
-			// if it exists then read template from it
-			Scanner sc = null;
-			try {
-				sc = new Scanner(settingFile);
-				if (sc.hasNextLine()) {
-					// read template location
-					String temp = sc.nextLine();
-					if (temp.contains(PROPERTY_NAME)) {
-						// create new if it's "default", try to use template otherwise
-						DEFAULT_TEMPLATE = temp.split(":")[1].trim().equals("default") ? NEW_TEMPLATE
-								: temp.split(":")[1].trim();
-						if(!searchModel(DEFAULT_TEMPLATE)) {
-							DEFAULT_TEMPLATE = NEW_TEMPLATE;
-							log.warn("Model given in setting file cannot be found");
-							setErrorMessage(null);
-						}
-					} else {
-						//in case any disturbance create new setting file
-						createSettingFile(parent);
-						throw new Exception("missing template location from the 1st line");
-					}
-				} else {
-					//in case any disturbance create new setting file
-					createSettingFile(parent);
-					throw new Exception("setting file is corrupted");
-				}
-			} catch (Exception e) {
-				log.error("Unable to read setting file for templates: " + e.getMessage());
-				DEFAULT_TEMPLATE = NEW_TEMPLATE;
-			} finally {
-				if (sc != null) {
-					sc.close();
-				}
-			}
-		} else {
-			// if it doens't exist create one (should happen only first run after build, or
-			// if it's broken
-			createSettingFile(parent);
-		}
-	}
-
-	@Deprecated
-	private void createSettingFile(Composite parent) {
-		try {
-			if(settingFile.exists()) {
-				settingFile.delete();
-			}
-			settingFile.createNewFile();
-			log.info(settingFile.getAbsolutePath());
-			FileWriter fw = new FileWriter(settingFile);
-
-			fw.append(PROPERTY_NAME + "default\n");
-			fw.append("ex: /projectName/model/projectmodel.model (relative path from workspace)\n");
-			fw.append("Modify this for your own risks.\n");
-
-			fw.close();
-		} catch (IOException e) {
-			log.warn("Unable to create setting file for templates: " + e.getMessage());
-		} finally {
-			DEFAULT_TEMPLATE = NEW_TEMPLATE;
-		}
-	}
-	
+		
 }

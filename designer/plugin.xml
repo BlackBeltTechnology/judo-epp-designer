@@ -118,6 +118,8 @@
 		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.editors.*"/>
 		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.externaltools.*"/>
 <!--		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.sirius.*"/> -->
+			<activityPatternBinding  activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.sirius.ui.modelingproject.wizard"/>
+			<activityPatternBinding  activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.sirius.ui.session.creation"/>
 		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.pde.*"/>
 		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.mylyn.*"/>
 		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.run.*"/>

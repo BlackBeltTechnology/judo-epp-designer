@@ -1,9 +1,11 @@
 package hu.blackbelt.judo.eclipse.epp.designer.wizard;
 
+import org.eclipse.core.runtime.preferences.InstanceScope;
 import org.eclipse.e4.core.services.log.Logger;
 import org.eclipse.ui.PlatformUI;
 import org.eclipse.ui.plugin.AbstractUIPlugin;
 import org.osgi.framework.BundleContext;
+import org.osgi.service.prefs.Preferences;
 
 /**
  * The activator class controls the plug-in life cycle
@@ -12,6 +14,7 @@ public class Activator extends AbstractUIPlugin {
 
 	// The plug-in ID
 	public static final String PLUGIN_ID = "hu.blackbelt.judo.eclipse.epp.package.designer.wizard"; //$NON-NLS-1$
+	public static final String NEW_TEMPLATE = "New empty project";
 
 	// The shared instance
 	private static Activator plugin;
@@ -49,6 +52,13 @@ public class Activator extends AbstractUIPlugin {
 	 */
 	public static Activator getDefault() {
 		return plugin;
+	}
+	
+	
+	public static String getDefaultTemplateName() {
+		// read values from the instance scope 
+		return InstanceScope.INSTANCE.getNode(PLUGIN_ID).get("defaultModelTemplate", NEW_TEMPLATE);
+
 	}
 
 }

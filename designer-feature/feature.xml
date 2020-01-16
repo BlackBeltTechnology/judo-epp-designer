@@ -58,4 +58,18 @@
          install-size="0"
          version="0.0.0"/>
 
+   <plugin
+         id="hu.blackbelt.judo.eclipse.epp.package.designer.templatemodel.default"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+   <plugin
+         id="hu.blackbelt.judo.eclipse.epp.package.designer.wizard"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
 </feature>
