@@ -51,7 +51,7 @@
         <judo-epp-common-version>4.14.0.20200112_194337_2182356_develop</judo-epp-common-version>
         <epsilon-runtime-eclipse-version>1.2.0.20200112_022936_df2f83b_develop</epsilon-runtime-eclipse-version>
         <judo-tatami-version>1.0.0.20200113_150528_1b4d90c_develop</judo-tatami-version>
-        <judo-platform-eclipse-version>1.0.0.20200113_024504_d20b55a_develop</judo-platform-eclipse-version>
+        <judo-platform-eclipse-version>1.0.0.20200114_092948_fa31595_develop</judo-platform-eclipse-version>
     </properties>
     <prerequisites>
         <maven>3.5.0</maven>
@@ -419,13 +419,14 @@
                             <repositoryId>${project-repositoryId}</repositoryId>
                             <description>
                                 **Branch:** ${env.WERCKER_GIT_BRANCH}
-                                **P2 Update Site:** ${JUDONG_P2_DOWNSTREAM}${project-shortname}/${project.version}
-                                **Maven repository:** ${JUDONG_MAVEN_UPSTREAM_SNAPSHOT}/#browse/browse:maven-judo-release:hu%2Fblackbelt%2Feclipse%2F${project-shortname}
+                                **P2 Update Site:** ${env.JUDONG_P2_DOWNSTREAM}${project-shortname}/${project.version}
+                                **Maven repository:** ${env.JUDONG_MAVEN_UPSTREAM_SNAPSHOT}/#browse/browse:maven-judo-release:hu%2Fblackbelt%2Feclipse%2F${project-shortname}
                                 **Wercker:** https://app.wercker.com/${project-repositoryId}/runs/build/${env.WERCKER_RUN_ID}
                                 **Download:**
-                                ***MacOS***: ${JUDONG_P2_DOWNSTREAM}${project-shortname}${project.version}/judo-designer_${project.version}-macosx.cocoa.x86_64.tar.gz
-                                ***Linux***: ${JUDONG_P2_DOWNSTREAM}${project-shortname}${project.version}/judo-designer_${project.version}-linux.gtk.x86_64.tar.gz
-                                ***Windows***: ${JUDONG_P2_DOWNSTREAM}${project-shortname}${project.version}/judo-designer_${project.version}-win32.win32.x86_64.zip
+                                ***MacOS***: ${env.JUDONG_P2_DOWNSTREAM}${project-shortname}/${project.version}/judo-designer_${project.version}-macosx.cocoa.x86_64.tar.gz
+                                    ***Linux***: ${env.JUDONG_P2_DOWNSTREAM}${project-shortname}/${project.version}/judo-designer_${project.version}-linux.gtk.x86_64.tar.gz
+                                ***Windows ZIP***: ${env.JUDONG_P2_DOWNSTREAM}${project-shortname}/${project.version}/judo-designer_${project.version}-win32.win32.x86_64.zip
+                                ***Windows Installer***: ${env.JUDONG_P2_DOWNSTREAM}${project-shortname}/${project.version}/judo-designer_${project.version}-win32.win32.x86_64.exe
                             </description>
                             <releaseName>${project.version}</releaseName>
                             <prerelease>true</prerelease>
@@ -438,6 +439,9 @@
                                     <includes>
                                         <include>*.tar.gz</include>
                                         <include>*.zip</include>
+                                        <include>*.exe</include>
+                                        <include>*.deb</include>
+                                        <include>**/*.rpm</include>
                                     </includes>
                                 </fileSet>
                             </fileSets>

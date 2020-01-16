@@ -2,73 +2,269 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-  <modelVersion>4.0.0</modelVersion>
+    <modelVersion>4.0.0</modelVersion>
 
-  <parent>
-    <groupId>hu.blackbelt.judo.eclipse.epp</groupId>
-    <artifactId>hu.blackbelt.judo.eclipse.epp.designer</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
-    <relativePath>../</relativePath>
-  </parent>
+    <parent>
+        <groupId>hu.blackbelt.judo.eclipse.epp</groupId>
+        <artifactId>hu.blackbelt.judo.eclipse.epp.designer</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+        <relativePath>../</relativePath>
+    </parent>
+    <artifactId>hu.blackbelt.judo.eclipse.epp.package.designer.product</artifactId>
+    <packaging>eclipse-repository</packaging>
+    <properties>
+        <applicationShortName>judo-designer</applicationShortName>
+        <applicationLongName>Judo Designer</applicationLongName>
+        <rpm.baseVersion>${parsedVersion.majorVersion}.${parsedVersion.minorVersion}.${parsedVersion.incrementalVersion}</rpm.baseVersion>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+    <build>
+        <plugins>
+            
+            <plugin>
+                <groupId>org.eclipse.tycho</groupId>
+                <artifactId>tycho-p2-repository-plugin</artifactId>
+                <version>${tycho-version}</version>
+                <configuration>
+                    <includeAllDependencies>true</includeAllDependencies>
+                    <repositoryName>${applicationLongName} Build ${project.version}</repositoryName>
+                </configuration>
+            </plugin>
+            
+            <plugin>
+                <groupId>org.eclipse.tycho</groupId>
+                <artifactId>tycho-p2-director-plugin</artifactId>
+                <version>${tycho-version}</version>
+                <executions>
+                    <execution>
+                        <id>materialize-products</id>
+                        <goals>
+                            <goal>materialize-products</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>archive-products</id>
+                        <phase>integration-test</phase>
+                        <goals>
+                            <goal>archive-products</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <profile>DefaultProfile</profile>
+                    <formats>
+                        <linux>tar.gz</linux>
+                        <macosx>tar.gz</macosx>
+                        <win32>zip</win32>
+                    </formats>
+                    <products>
+                        <product>
+                            <id>hu.blackbelt.judo.eclipse.epp.package.designer.product</id>
+                            <rootFolders>
+                                <macosx>JudoDesigner.app</macosx>
+                            </rootFolders>
+                            <archiveFileName>${applicationShortName}_${project.version}</archiveFileName>
+                        </product>
+                    </products>
+                </configuration>
+            </plugin>
 
-  <artifactId>hu.blackbelt.judo.eclipse.epp.package.designer.product</artifactId>
-  <packaging>eclipse-repository</packaging>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.3</version>
+                <configuration>
+                    <source>1.8</source>
+                    <target>1.8</target>
+                </configuration>
+            </plugin>
 
-  <build>
-      <plugins>
-          
-          <plugin>
-	         <groupId>org.eclipse.tycho</groupId>
-	         <artifactId>tycho-p2-repository-plugin</artifactId>
-	         <version>${tycho-version}</version>
-	         <configuration>
-	            <includeAllDependencies>true</includeAllDependencies>
-	            <repositoryName>Judo Designer Build ${project.version}</repositoryName>
-	         </configuration>
-	      </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>1.9.1</version>
+                <executions>
+                    <execution>
+                        <id>parse-version</id>
+                        <goals>
+                            <goal>parse-version</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
 
-          <plugin>
-              <groupId>org.apache.maven.plugins</groupId>
-              <artifactId>maven-antrun-plugin</artifactId>
-          </plugin>
-
-          <plugin>
-              <groupId>org.eclipse.tycho</groupId>
-              <artifactId>tycho-p2-director-plugin</artifactId>
-              <version>${tycho-version}</version>
-              <executions>
-                  <execution>
-                      <id>materialize-products</id>
-                      <goals>
-                          <goal>materialize-products</goal>
-                      </goals>
-                  </execution>
-                  <execution>
-                      <id>archive-products</id>
-                      <phase>integration-test</phase>
-                      <goals>
-                          <goal>archive-products</goal>
-                      </goals>
-                  </execution>
-              </executions>
-              <configuration>
-				  <profile>DefaultProfile</profile>
-                  <formats>
-                      <linux>tar.gz</linux>
-                      <macosx>tar.gz</macosx>
-                      <win32>zip</win32>
-                  </formats>
-                  <products>
-                      <product>
-                          <id>hu.blackbelt.judo.eclipse.epp.package.designer.product</id>
-                          <rootFolders>
-                              <macosx>JudoDesigner.app</macosx>
-                          </rootFolders>
-                          <archiveFileName>judo-designer_${project.version}</archiveFileName>
-                      </product>
-                  </products>
-              </configuration>
-          </plugin>
-      </plugins>
-  </build>
+        </plugins>
+    </build>
+    <profiles>
+        <profile>
+            <id>build-windows-installer</id>
+            <build>
+                <plugins>
+                    
+                    <!-- post-processing -->
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-antrun-plugin</artifactId>
+                        <version>1.8</version>
+                        <executions>
+                            <execution>
+                                <id>product-post-processing</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>run</goal>
+                                </goals>
+                                <configuration>
+                                    
+                                    <!-- TODO support environment other than Windows 64 bit -->
+                                    <target name="post-processing">
+                                        <sequential xmlns:unless="ant:unless" unless:set="skip.nsis">
+                                            
+                                            <!-- make Windows installer via NSIS -->
+                                            <length property="install.size.bytes">
+                                                <fileset dir="${project.build.directory}/products/${project.artifactId}/win32/win32/x86_64"/>
+                                            </length>
+                                            <script language="javascript"><![CDATA[
+                                                var sizeInBytes = project.getProperty('install.size.bytes');
+                                                project.setNewProperty('install.size.kb',
+                                                Math.round(sizeInBytes / 1024));
+                                            ]]></script>
+                                            
+                                            <copy file="${project.basedir}/install.nsi"
+                                            todir="${project.build.directory}/products"/>
+                                            <condition property="is.windows">
+                                                <os family="windows"/>
+                                            </condition>
+                                            <!--
+                                            <move todir="${project.build.directory}/_">
+                                                <fileset dir="${project.build.directory}/products/${project.artifactId}/win32/win32/x86_64"/>
+                                            </move> -->
+                                            
+                                            <exec unless:set="is.windows"
+                                                executable="makensis"
+                                                dir="${project.build.directory}/products"
+                                                failonerror="no" taskname="NSIS">
+                                                <arg value="-DAPPNAME=${applicationLongName}"/>
+                                                <arg value="-DAPPEXE=${applicationShortName}.exe"/>
+                                                <arg value="-DAPPINI=${applicationShortName}.ini"/>
+                                                <arg value="-DFOLDER_NAME=${applicationShortName}"/>
+                                                <arg value="-DPUBLISHER=BlackBelt Technology"/>
+                                                <arg value="-DCONTEXT_MENU=Open in ${applicationLongName}"/>
+                                                <arg value="-DINPUT_DIR=${project.build.directory}/products/${project.artifactId}/win32/win32/x86_64"/>
+                                                <arg value="-DDATE=${version}"/>
+                                                <arg value="-V4"/>
+                                                <arg value="-DINSTALLSIZE=${install.size.kb}"/>
+                                                <arg line="-X&quot;SetCompressor /SOLID lzma&quot;"/>
+                                                <arg line="-V4"/>
+                                                <arg line="install.nsi"/>
+                                            </exec>
+                                            
+                                        </sequential>
+                                        
+                                    </target>
+                                    
+                                </configuration>
+                            </execution>
+                        </executions>
+                        
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <profile>
+            <id>build-deb-installer</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <artifactId>jdeb</artifactId>
+                        <groupId>org.vafer</groupId>
+                        <version>1.8</version>
+                        <executions>
+                            <execution>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>jdeb</goal>
+                                </goals>
+                                <configuration>
+                                    <deb>${project.build.directory}/products/${applicationShortName}_${project.version}-linux.gtk.x86_64_all.deb</deb>
+                                    <dataSet>
+                                        <data>
+                                            <src>${project.build.directory}/products/${applicationShortName}_${project.version}-linux.gtk.x86_64.tar.gz</src>
+                                            <type>archive</type>
+                                            <mapper>
+                                                <type>perm</type>
+                                                <prefix>/usr/lib/${applicationShortName}</prefix>
+                                            </mapper>
+                                        </data>
+                                    </dataSet>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        
+        <profile>
+            <id>build-rpm-installer</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>rpm-maven-plugin</artifactId>
+                        <version>2.1.4</version>
+                        
+                        <configuration>
+                            <license>EPL</license>
+                            <distribution>${applicationLongName}</distribution>
+                            <summary>Judo Low code platform</summary>
+                            <url>http://blackbelt.hu</url>
+                            <group>Software/Development</group>
+                            
+                            <defaultUsername>root</defaultUsername>
+                            <defaultGroupname>root</defaultGroupname>
+                            
+                            <projversion>${rpm.baseVersion}</projversion>
+                            <!--<release>${rpm.baseRelease}.%{?dist}</release> -->
+                            <defineStatements>
+                                <defineStatement>_unpackaged_files_terminate_build 0</defineStatement>
+                                <defineStatement>_binaries_in_noarch_packages_terminate_build 0</defineStatement>
+                            </defineStatements>
+                            <needarch>x86_64</needarch>
+                            <keyname></keyname>
+                            
+                        </configuration>
+                        
+                        <executions>
+                            
+                            <execution>
+                                <id>attach-rpm-general</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>attached-rpm</goal>
+                                </goals>
+                                <configuration>
+                                    <workarea>${project.build.directory}/products/product-rpm</workarea>
+                                    <conflicts>
+                                        <conflict>${applicationShortName}</conflict>
+                                    </conflicts>
+                                    <mappings>
+                                        <mapping>
+                                            <directory>/usr/lib/${applicationShortName}</directory>
+                                            <sources>
+                                                <source>
+                                                    <location>${project.build.directory}/products/${project.artifactId}/linux/gtk/x86_64</location>
+                                                </source>
+                                            </sources>
+                                        </mapping>
+                                    </mappings>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+    
 </project>

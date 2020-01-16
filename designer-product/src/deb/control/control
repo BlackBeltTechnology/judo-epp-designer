@@ -1,0 +1,8 @@
+Package: judo-designer
+Version: [[version]]
+Section: development
+Priority: optional
+Architecture: all
+Maintainer: BlackBelt Technology <info@blackbelt.hu>
+Description: Judo Designer
+Distribution: Designer
