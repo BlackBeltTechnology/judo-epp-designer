@@ -5,13 +5,26 @@ import static org.eclipse.core.resources.ResourcesPlugin.getWorkspace;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
 
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IConfigurationElement;
 import org.eclipse.core.runtime.IPath;
 import org.eclipse.core.runtime.Platform;
 import org.eclipse.core.runtime.preferences.InstanceScope;
+import org.eclipse.emf.common.notify.Notifier;
+import org.eclipse.emf.common.util.URI;
+import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.resource.Resource;
+import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.eclipse.jface.viewers.ArrayContentProvider;
 import org.eclipse.jface.viewers.ComboViewer;
 import org.eclipse.jface.viewers.ISelectionChangedListener;
@@ -20,6 +33,9 @@ import org.eclipse.jface.viewers.LabelProvider;
 import org.eclipse.jface.viewers.SelectionChangedEvent;
 import org.eclipse.jface.viewers.StructuredSelection;
 import org.eclipse.jface.wizard.WizardPage;
+import org.eclipse.sirius.business.api.modelingproject.ModelingProject;
+import org.eclipse.sirius.business.api.session.Session;
+import org.eclipse.sirius.business.api.session.SessionManager;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.events.KeyEvent;
 import org.eclipse.swt.events.KeyListener;
@@ -191,6 +207,8 @@ public class EsmModelWizardPageOne extends WizardPage {
 			}
 		}	
 		
+		// selectable.addAll(getAllOpenedEsmModel());
+		
 		return selectable;
 	}
 	
@@ -223,5 +241,31 @@ public class EsmModelWizardPageOne extends WizardPage {
 		}
 		return toReturn;
 	}
-		
+
+	
+	/*
+	 * Iterate all modeling viewport to get all of the models.
+	 */
+	/*
+	private Collection<Model> getAllOpenedEsmModel() {
+		Set<Model> models = new  HashSet<Model>();
+        for (Session session : Collections.unmodifiableCollection(SessionManager.INSTANCE.getSessions())) {
+        	for (Resource resource : session.getAllSessionResources()) {
+        		models.addAll((Collection<? extends Model>) getEsmModelStream(resource).collect(Collectors.toSet()));
+        		Iterator<EObject> iter = resource.getAllContents();
+        		while (iter.hasNext()) {
+        			EObject obj = iter.next();
+        		}
+        	}        	
+        }
+        return models.stream().map(e -> EcoreUtil.copy(e)).collect(Collectors.toSet());
+ 	}
+	
+	@SuppressWarnings({"WeakerAccess", "NullableProblems", "unchecked"})
+	public <T> Stream<T> getEsmModelStream(Resource resource) {
+	    final Iterable<EObject> contents = resource::getAllContents;
+	    return StreamSupport.stream(contents.spliterator(), false)
+	            .filter(e -> Model.class.isAssignableFrom(e.getClass())).map(e -> (T) e);
+	} */
+
 }
