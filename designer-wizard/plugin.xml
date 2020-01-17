@@ -11,7 +11,7 @@
       <wizard
             category="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judoCategory"
             class="hu.blackbelt.judo.eclipse.epp.designer.wizard.EsmModelWizard"
-            icon="icon/judo-icon.ico"
+            icon="icon/judo-icon32.png"
             id="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judowizard"
             name="New Judo Project">
       </wizard>

@@ -15,4 +15,5 @@ Bundle-RequiredExecutionEnvironment: JavaSE-1.8
 Automatic-Module-Name: hu.blackbelt.judo.eclipse.epp.package.designer.wizard
 Bundle-ActivationPolicy: lazy
 Export-Package: hu.blackbelt.judo.eclipse.epp.designer.wizard
-Import-Package: org.eclipse.equinox.p2.repository
+Import-Package: org.eclipse.emf.transaction,
+ org.eclipse.equinox.p2.repository
