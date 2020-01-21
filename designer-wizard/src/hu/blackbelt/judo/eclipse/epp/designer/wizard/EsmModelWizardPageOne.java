@@ -5,26 +5,12 @@ import static org.eclipse.core.resources.ResourcesPlugin.getWorkspace;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
-import java.util.stream.StreamSupport;
 
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IConfigurationElement;
 import org.eclipse.core.runtime.IPath;
 import org.eclipse.core.runtime.Platform;
-import org.eclipse.core.runtime.preferences.InstanceScope;
-import org.eclipse.emf.common.notify.Notifier;
-import org.eclipse.emf.common.util.URI;
-import org.eclipse.emf.ecore.EObject;
-import org.eclipse.emf.ecore.resource.Resource;
-import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.eclipse.jface.viewers.ArrayContentProvider;
 import org.eclipse.jface.viewers.ComboViewer;
 import org.eclipse.jface.viewers.ISelectionChangedListener;
@@ -33,9 +19,6 @@ import org.eclipse.jface.viewers.LabelProvider;
 import org.eclipse.jface.viewers.SelectionChangedEvent;
 import org.eclipse.jface.viewers.StructuredSelection;
 import org.eclipse.jface.wizard.WizardPage;
-import org.eclipse.sirius.business.api.modelingproject.ModelingProject;
-import org.eclipse.sirius.business.api.session.Session;
-import org.eclipse.sirius.business.api.session.SessionManager;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.events.KeyEvent;
 import org.eclipse.swt.events.KeyListener;
@@ -46,10 +29,8 @@ import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Label;
 import org.eclipse.swt.widgets.Text;
-import org.osgi.service.prefs.Preferences;
 
 import hu.blackbelt.judo.meta.esm.namespace.Model;
-import hu.blackbelt.judo.meta.esm.namespace.util.builder.NamespaceBuilders;
 
 public class EsmModelWizardPageOne extends WizardPage {
 	public static final String WORKSPACE_ROOT_LOCATION_STRING = getWorkspace().getRoot().getLocation().toString();
@@ -122,6 +103,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 		 *                   |---------------------------------------|
 		 */
 		Label dropDownMenuLabel = new Label(container, SWT.NONE);
+		dropDownMenuLabel.setText("Project template: ");
 		
 		//dropDownMenu = new Combo(container, SWT.DROP_DOWN);
 		dropDownMenu = new ComboViewer(container, SWT.READ_ONLY);
@@ -141,11 +123,9 @@ public class EsmModelWizardPageOne extends WizardPage {
 		    }
 		});
 		
-		dropDownMenuLabel.setText("Project template: ");
 		
 		List<Model> selectable = collectTemplates();
 		dropDownMenu.setInput(selectable);
-		
 		
 		dropDownMenu.addSelectionChangedListener(new ISelectionChangedListener() {
 		    @Override
@@ -162,7 +142,8 @@ public class EsmModelWizardPageOne extends WizardPage {
 		// Configuring the selected model template
 		for (Model model : selectable) {
 			if (Activator.getDefaultTemplateName().equals(model.getName())) {
-				dropDownMenu.setSelection(new StructuredSelection(model));				
+				dropDownMenu.setSelection(new StructuredSelection(model));		
+				break;
 			}
 		}
 		
@@ -182,13 +163,10 @@ public class EsmModelWizardPageOne extends WizardPage {
 	//    HELPER METHODS    //
 	//////////////////////////
 	
+	@SuppressWarnings("restriction")
 	private List<Model> collectTemplates() {
 		
 		List<Model> selectable = new ArrayList<>();
-		
-		Model emptyModel = NamespaceBuilders.newModelBuilder().withName(Activator.NEW_TEMPLATE).build();
-		
-		selectable.add(emptyModel);
 		
 		// The following will read all existing extensions for the defined ID
 		IConfigurationElement[] configELements = Platform.getExtensionRegistry()
@@ -197,6 +175,8 @@ public class EsmModelWizardPageOne extends WizardPage {
 		
 		for (IConfigurationElement configurationElement : configELements) {
 			try {
+				//final String modelProviderObj = configurationElement.getAttribute("rank");
+
 				final Object modelProviderObj = configurationElement.createExecutableExtension("modelProvider");
 				if (modelProviderObj instanceof EsmTemplateModelProvider) {
 					EsmTemplateModelProvider emEsmTemplateModelProvider = (EsmTemplateModelProvider) modelProviderObj;
@@ -241,31 +221,5 @@ public class EsmModelWizardPageOne extends WizardPage {
 		}
 		return toReturn;
 	}
-
-	
-	/*
-	 * Iterate all modeling viewport to get all of the models.
-	 */
-	/*
-	private Collection<Model> getAllOpenedEsmModel() {
-		Set<Model> models = new  HashSet<Model>();
-        for (Session session : Collections.unmodifiableCollection(SessionManager.INSTANCE.getSessions())) {
-        	for (Resource resource : session.getAllSessionResources()) {
-        		models.addAll((Collection<? extends Model>) getEsmModelStream(resource).collect(Collectors.toSet()));
-        		Iterator<EObject> iter = resource.getAllContents();
-        		while (iter.hasNext()) {
-        			EObject obj = iter.next();
-        		}
-        	}        	
-        }
-        return models.stream().map(e -> EcoreUtil.copy(e)).collect(Collectors.toSet());
- 	}
-	
-	@SuppressWarnings({"WeakerAccess", "NullableProblems", "unchecked"})
-	public <T> Stream<T> getEsmModelStream(Resource resource) {
-	    final Iterable<EObject> contents = resource::getAllContents;
-	    return StreamSupport.stream(contents.spliterator(), false)
-	            .filter(e -> Model.class.isAssignableFrom(e.getClass())).map(e -> (T) e);
-	} */
 
 }

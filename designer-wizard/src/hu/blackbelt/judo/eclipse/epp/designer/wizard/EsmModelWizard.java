@@ -7,16 +7,11 @@ import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 
 import org.eclipse.core.runtime.CoreException;
-import org.eclipse.core.runtime.IPath;
 import org.eclipse.core.runtime.IProgressMonitor;
-import org.eclipse.core.runtime.IStatus;
-import org.eclipse.core.runtime.Status;
 import org.eclipse.jface.operation.IRunnableWithProgress;
 import org.eclipse.jface.viewers.IStructuredSelection;
 import org.eclipse.jface.wizard.IWizardContainer;
 import org.eclipse.jface.wizard.Wizard;
-import org.eclipse.sirius.ui.tools.api.project.ModelingProjectManager;
-import org.eclipse.sirius.viewpoint.provider.SiriusEditPlugin;
 import org.eclipse.swt.widgets.MessageBox;
 import org.eclipse.ui.INewWizard;
 import org.eclipse.ui.IWorkbench;
@@ -46,61 +41,22 @@ public class EsmModelWizard extends Wizard implements INewWizard {
 		pageOne = new EsmModelWizardPageOne();
 		addPage(pageOne);
 	}
-
 	
-    /**
-     * Creates the project, all the directories and files and open the .odesign.
-     *
-     * @return true if successful
-     */
-	/*
-    @Override
-    public boolean performFinish() {
-        boolean finished = true;
-        try {
-            final String projectName = newProjectPage.getProjectName();
-            final IPath locationPath = newProjectPage.getLocationPath();
-            getContainer().run(true, false, new IRunnableWithProgress() {
-
-                @Override
-                public void run(IProgressMonitor monitor) throws InvocationTargetException, InterruptedException {
-                    try {
-                        ModelingProjectManager.INSTANCE.createNewModelingProject(projectName, locationPath, true, monitor);
-                    } catch (final CoreException e) {
-                        throw new InvocationTargetException(e);
-                    }
-                }
-            });
-        } catch (InvocationTargetException e) {
-            final IStatus status = new Status(IStatus.ERROR, SiriusEditPlugin.ID, IStatus.ERROR, e.getMessage(), e);
-            SiriusEditPlugin.getPlugin().getLog().log(status);
-            finished = false;
-        } catch (InterruptedException e) {
-            final IStatus status = new Status(IStatus.ERROR, SiriusEditPlugin.ID, IStatus.ERROR, e.getMessage(), e);
-            SiriusEditPlugin.getPlugin().getLog().log(status);
-            finished = false;
-        }
-        return finished;
-    } */
-
-	
+	@SuppressWarnings("restriction")
 	@Override
 	public boolean performFinish() {
 			String projectName = pageOne.getProjectName();
 			Model selecredModel = pageOne.getSelectedModel();
 			IWizardContainer container = getContainer();
-		
+
 			try {
 				getContainer().run(true, true, new IRunnableWithProgress() {
-				      public void run(IProgressMonitor monitor) {
-
+					public void run(IProgressMonitor monitor) {
 				    	  try {
 				    		  JudoProjectCreator jpc = new JudoProjectCreator();
 				    		  jpc.createProject(container, projectName, selecredModel, monitor);
 				    	  } catch (Exception e) {
-
 							Activator.log.error(e, "Error on project create (creator): ");
-				    		  
 							MessageBox msg = new MessageBox(getShell(), ERROR);
 							
 							if (e instanceof CoreException) {
@@ -117,7 +73,6 @@ public class EsmModelWizard extends Wizard implements INewWizard {
 							
 							msg.open();
 						}
-
 				      }
 				   });
 			} catch (InvocationTargetException | InterruptedException e) {
@@ -125,11 +80,8 @@ public class EsmModelWizard extends Wizard implements INewWizard {
 				MessageBox msg = new MessageBox(getShell(), ERROR);
 				msg.setMessage("Get exception: " + e.getMessage());
 				msg.open();
-
 			}
-			/*IWorkbench workbench = PlatformUI.getWorkbench();
-			IWorkbenchWindow window = workbench.getActiveWorkbenchWindow();
-			workbench.showPerspective("hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judoperspective", window);*/
+			
 		return true;
 	}
 	

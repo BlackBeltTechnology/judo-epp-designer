@@ -4,7 +4,6 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IFolder;
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IResource;
@@ -40,8 +39,6 @@ public class JudoProjectCreator {
 
 	private IProject project;
 	private IFolder modelFolder;
-	private IFile modelFile;
-	private Session representation;
 
 	public void createProject(IWizardContainer wizardContainer, final String projectName, final Model templateModel, IProgressMonitor monitor) throws Exception {
 
@@ -102,11 +99,13 @@ public class JudoProjectCreator {
 
 			ViewpointSelection.Callback callback = new ViewpointSelectionCallbackWithConfimation();
 			 
-			@SuppressWarnings("restriction")
 			RecordingCommand command = new ChangeViewpointSelectionCommand(
 					session,
 					callback,
-					viewpoints, new HashSet<Viewpoint>(), true, monitor);
+					viewpoints,
+					new HashSet<Viewpoint>(), 
+					true, 
+					monitor);
 			TransactionalEditingDomain domain = session.getTransactionalEditingDomain();
 			domain.getCommandStack().execute(command);
 

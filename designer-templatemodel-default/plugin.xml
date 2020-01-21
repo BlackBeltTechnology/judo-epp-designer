@@ -4,6 +4,6 @@
    <extension
          point="hu.blackbelt.judo.eclipse.designer.newmodelwizard">
 			<esmTemplateModel
-         modelProvider="hu.blackbelt.judo.eclipse.epp.designer.templatemodel.defaulttemplatemodel.DefaultEsmTemplateModelProvider"/>
+         modelProvider="hu.blackbelt.judo.eclipse.epp.designer.templatemodel.defaulttemplatemodel.DefaultEsmTemplateModelProvider" rank="2"/>
    </extension>
 </plugin>

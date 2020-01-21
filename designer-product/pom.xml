@@ -4,6 +4,8 @@
     xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <name>JUDO :: EPP :: PACKAGE :: DESIGNER :: PRODUCT</name>
+
     <parent>
         <groupId>hu.blackbelt.judo.eclipse.epp</groupId>
         <artifactId>hu.blackbelt.judo.eclipse.epp.designer</artifactId>
