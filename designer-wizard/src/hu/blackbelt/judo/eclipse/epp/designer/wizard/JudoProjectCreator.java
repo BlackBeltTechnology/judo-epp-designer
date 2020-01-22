@@ -40,7 +40,13 @@ public class JudoProjectCreator {
 	private IProject project;
 	private IFolder modelFolder;
 
-	public void createProject(IWizardContainer wizardContainer, final String projectName, final Model templateModel, IProgressMonitor monitor) throws Exception {
+	//public void createProject(IWizardContainer wizardContainer, final String projectName, final Model templateModel, IProgressMonitor monitor) throws Exception {
+	public void createProject(
+			final IWizardContainer wizardContainer,
+			final String projectName, 
+			final Model templateModel, 
+			final Boolean demoAccessPoint, 
+			final IProgressMonitor monitor) throws Exception {
 
 		try {
 			/*
@@ -65,6 +71,7 @@ public class JudoProjectCreator {
 					 .uri(modelUri)
 					 .build();			
 
+			
 			Model newTemplateModel = EcoreUtil.copy(templateModel);			
 			newTemplateModel.setName(projectName);
 
@@ -139,15 +146,21 @@ public class JudoProjectCreator {
 			/*
 			 * Open editor
 			 */
-			Collection<DRepresentation> representations = viewpointDialectManager.getRepresentations(description, session);
-			DRepresentation myDiagramRepresentation = representations.iterator().next();
-
+			
+			/*Collection<DRepresentation> representations = viewpointDialectManager.getRepresentations(description, session);
+			DRepresentation myDiagramRepresentation = representations.iterator().next();*/
+			DRepresentation myDiagramRepresentation = viewpointDialectManager.getRepresentations(description, session).iterator().next();
 			DialectUIManager dialectUIManager = DialectUIManager.INSTANCE;
 				dialectUIManager.openEditor(
 						session,
 						myDiagramRepresentation,
 						monitor);
 
+			if(demoAccessPoint) {
+				//TODO turn demoAccesspoint flag to true
+				Activator.log.error("Cannot turn demoAccessPoint flag to true yet");
+			}
+				
 			/*
 			 * save session and refresh workspace
 			 */

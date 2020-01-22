@@ -46,15 +46,21 @@ public class EsmModelWizard extends Wizard implements INewWizard {
 	@Override
 	public boolean performFinish() {
 			String projectName = pageOne.getProjectName();
-			Model selecredModel = pageOne.getSelectedModel();
+			Model selectedModel = pageOne.getSelectedModel();
 			IWizardContainer container = getContainer();
+			Boolean demoAccessPoint = pageOne.getDemoAccessPoint();
 
 			try {
 				getContainer().run(true, true, new IRunnableWithProgress() {
 					public void run(IProgressMonitor monitor) {
 				    	  try {
 				    		  JudoProjectCreator jpc = new JudoProjectCreator();
-				    		  jpc.createProject(container, projectName, selecredModel, monitor);
+				    		  jpc.createProject(
+				    				  container, 
+				    				  projectName,
+				    				  selectedModel,
+				    				  demoAccessPoint,
+				    				  monitor);
 				    	  } catch (Exception e) {
 							Activator.log.error(e, "Error on project create (creator): ");
 							MessageBox msg = new MessageBox(getShell(), ERROR);

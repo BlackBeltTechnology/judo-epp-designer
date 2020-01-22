@@ -10,7 +10,6 @@ import java.util.List;
 
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IConfigurationElement;
-import org.eclipse.core.runtime.IPath;
 import org.eclipse.core.runtime.Platform;
 import org.eclipse.jface.viewers.ArrayContentProvider;
 import org.eclipse.jface.viewers.ComboViewer;
@@ -23,9 +22,12 @@ import org.eclipse.jface.wizard.WizardPage;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.events.KeyEvent;
 import org.eclipse.swt.events.KeyListener;
+import org.eclipse.swt.events.MouseEvent;
+import org.eclipse.swt.events.MouseListener;
 import org.eclipse.swt.graphics.Color;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
+import org.eclipse.swt.widgets.Button;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Label;
@@ -48,8 +50,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 	private Composite container;
 	private Text projectNameText;
 	private ComboViewer dropDownMenu;
-		
-	public static final IPath PLUGIN_DIRECTORY = Activator.getDefault().getStateLocation();
+	private Boolean demoAccessPoint;
 
 	private Model selectedModel;
 
@@ -76,6 +77,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 		projectNameLabel.setText("Project name: ");
 
 		projectNameText = new Text(container, SWT.BORDER | SWT.SINGLE);
+		projectNameText.setLayoutData(gd);
 		projectNameText.setText(generateDefaultName());
 		projectNameText.selectAll();
 		projectNameText.setFocus();
@@ -96,7 +98,6 @@ public class EsmModelWizardPageOne extends WizardPage {
 			}
 		});
 
-		projectNameText.setLayoutData(gd);
 
 		/*
 		 *                   |---------------------------------------| 
@@ -106,7 +107,6 @@ public class EsmModelWizardPageOne extends WizardPage {
 		Label dropDownMenuLabel = new Label(container, SWT.NONE);
 		dropDownMenuLabel.setText("Project template: ");
 		
-		//dropDownMenu = new Combo(container, SWT.DROP_DOWN);
 		dropDownMenu = new ComboViewer(container, SWT.READ_ONLY);
 		dropDownMenu.getCombo().setLayoutData(gd);
 		dropDownMenu.setContentProvider(ArrayContentProvider.getInstance());
@@ -151,23 +151,51 @@ public class EsmModelWizardPageOne extends WizardPage {
 		
 		// Configuring the selected model template
 		for (ModelProviderStructure mps : selectable) {
-			//if (Activator.getDefaultTemplateName().equals(model.getName())) {
 			if(Activator.getDefaultTemplateName().equals(mps.getModel().getName())) {
 				dropDownMenu.setSelection(new StructuredSelection(mps));		
 				break;
 			}
 		}
+
+		
+		/*
+		 * 					--
+		 * demoAccessPoint |  |
+		 * 					--
+		 */
+		//kinda lame solution -> need some improvement
+		Label checkBoxLabel = new Label(container, SWT.NONE);
+		checkBoxLabel.setText("demoAccessPoint");
+		
+		Button checkbox = new Button(container, SWT.CHECK);
+		checkbox.setText("");
+		demoAccessPoint = false;
+		checkbox.addMouseListener(new MouseListener() {
+			@Override
+			public void mouseUp(MouseEvent e) {
+				demoAccessPoint = !demoAccessPoint;
+			}
+			
+			@Override
+			public void mouseDown(MouseEvent e) { }
+			@Override
+			public void mouseDoubleClick(MouseEvent e) { }
+		});
 		
 		setControl(container);
 		
 	}
-
+	
 	public String getProjectName() {
 		return projectNameText.getText();
 	}
 	
 	public Model getSelectedModel() {
 		return selectedModel;
+	}
+	
+	public Boolean getDemoAccessPoint() {
+		return demoAccessPoint;
 	}
 
 	//////////////////////////
