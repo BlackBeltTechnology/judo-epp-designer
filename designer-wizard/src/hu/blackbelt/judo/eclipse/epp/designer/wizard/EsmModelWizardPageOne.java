@@ -141,6 +141,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 		
 		// Configuring the selected model template
 		for (Model model : selectable) {
+			//if (Activator.getDefaultTemplateName().equals(model.getName())) {
 			if (Activator.getDefaultTemplateName().equals(model.getName())) {
 				dropDownMenu.setSelection(new StructuredSelection(model));		
 				break;

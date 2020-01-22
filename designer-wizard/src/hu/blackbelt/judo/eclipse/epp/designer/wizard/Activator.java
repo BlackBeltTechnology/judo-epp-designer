@@ -1,6 +1,6 @@
 package hu.blackbelt.judo.eclipse.epp.designer.wizard;
 
-import org.eclipse.core.runtime.preferences.InstanceScope;
+import org.eclipse.core.runtime.preferences.DefaultScope;
 import org.eclipse.e4.core.services.log.Logger;
 import org.eclipse.ui.PlatformUI;
 import org.eclipse.ui.plugin.AbstractUIPlugin;
@@ -13,8 +13,8 @@ import org.osgi.framework.BundleContext;
 public class Activator extends AbstractUIPlugin {
 
 	// The plug-in ID
-	public static final String BASE_PLUGIN_ID = "hu.blackbelt.judo.eclipse.epp.package.designer";
 	public static final String PLUGIN_ID = "hu.blackbelt.judo.eclipse.epp.package.designer.wizard"; //$NON-NLS-1$
+	public static final String PROPERTY_NAME = "defaultModelTemplate";
 	public static final String NEW_TEMPLATE = "New Empty Esm Model";
 
 	// The shared instance
@@ -57,7 +57,7 @@ public class Activator extends AbstractUIPlugin {
 	
 	
 	public static String getDefaultTemplateName() {
-		// read values from the instance scope 
-		return InstanceScope.INSTANCE.getNode(PLUGIN_ID).get("defaultModelTemplate", NEW_TEMPLATE);
+		// read values from the instance scope
+		return DefaultScope.INSTANCE.getNode(PLUGIN_ID).get(PROPERTY_NAME, NEW_TEMPLATE);
 	}
 }

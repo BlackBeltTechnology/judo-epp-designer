@@ -125,8 +125,12 @@ public class JudoProjectCreator {
 			RepresentationDescription description = descriptions.iterator().next();
 
 			DialectManager viewpointDialectManager = DialectManager.INSTANCE;
-			Command createViewCommand = new CreateRepresentationCommand(session,
-					  description, rootObject, projectName, monitor);
+			Command createViewCommand = new CreateRepresentationCommand(
+					session,
+					description,
+					rootObject,
+					projectName, 
+					monitor);
 			 
 			session.getTransactionalEditingDomain().getCommandStack().execute(createViewCommand);
 
@@ -139,8 +143,10 @@ public class JudoProjectCreator {
 			DRepresentation myDiagramRepresentation = representations.iterator().next();
 
 			DialectUIManager dialectUIManager = DialectUIManager.INSTANCE;
-				dialectUIManager.openEditor(session,
-					myDiagramRepresentation, monitor);
+				dialectUIManager.openEditor(
+						session,
+						myDiagramRepresentation,
+						monitor);
 
 			/*
 			 * save session and refresh workspace
