@@ -5,6 +5,7 @@ import static org.eclipse.core.resources.ResourcesPlugin.getWorkspace;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import org.eclipse.core.runtime.CoreException;
@@ -112,9 +113,9 @@ public class EsmModelWizardPageOne extends WizardPage {
 		dropDownMenu.setLabelProvider(new LabelProvider() {
 		    @Override
 		    public String getText(Object element) {
-		        if (element instanceof Model) {
+		        if (element instanceof ModelProviderStructure) {
 		        	try {
-		        		return ((Model) element).getName();
+		        		return ((ModelProviderStructure) element).getModel().getName();
 		        	} catch (Exception e) {
 		        		return "Could not determinate name";
 		        	}
@@ -124,15 +125,24 @@ public class EsmModelWizardPageOne extends WizardPage {
 		});
 		
 		
-		List<Model> selectable = collectTemplates();
+		List<ModelProviderStructure> selectable = collectTemplates();
+		selectable.sort(new Comparator<ModelProviderStructure>() {
+			@Override
+			public int compare(ModelProviderStructure o1, ModelProviderStructure o2) {
+				if(o1.getRank() < o2.getRank())
+					return -1;
+				if(o1.getRank() > o2.getRank())
+					return 1;
+				return 0;
+			}
+		});
 		dropDownMenu.setInput(selectable);
 		
 		dropDownMenu.addSelectionChangedListener(new ISelectionChangedListener() {
 		    @Override
 		    public void selectionChanged(SelectionChangedEvent event) {
-		        IStructuredSelection selection = (IStructuredSelection) event
-		            .getSelection();
-		        selectedModel = (Model) selection.getFirstElement();
+		        IStructuredSelection selection = (IStructuredSelection) event.getSelection();
+		        selectedModel = ((ModelProviderStructure) selection.getFirstElement()).getModel();
 		        
 				setPageComplete(true);		        
 		    }
@@ -140,10 +150,10 @@ public class EsmModelWizardPageOne extends WizardPage {
 
 		
 		// Configuring the selected model template
-		for (Model model : selectable) {
+		for (ModelProviderStructure mps : selectable) {
 			//if (Activator.getDefaultTemplateName().equals(model.getName())) {
-			if (Activator.getDefaultTemplateName().equals(model.getName())) {
-				dropDownMenu.setSelection(new StructuredSelection(model));		
+			if(Activator.getDefaultTemplateName().equals(mps.getModel().getName())) {
+				dropDownMenu.setSelection(new StructuredSelection(mps));		
 				break;
 			}
 		}
@@ -165,9 +175,10 @@ public class EsmModelWizardPageOne extends WizardPage {
 	//////////////////////////
 	
 	@SuppressWarnings("restriction")
-	private List<Model> collectTemplates() {
+	private List<ModelProviderStructure> collectTemplates() {
 		
-		List<Model> selectable = new ArrayList<>();
+		List<ModelProviderStructure> selectable = new ArrayList<>();
+		selectable.clear();
 		
 		// The following will read all existing extensions for the defined ID
 		IConfigurationElement[] configELements = Platform.getExtensionRegistry()
@@ -181,7 +192,8 @@ public class EsmModelWizardPageOne extends WizardPage {
 				final Object modelProviderObj = configurationElement.createExecutableExtension("modelProvider");
 				if (modelProviderObj instanceof EsmTemplateModelProvider) {
 					EsmTemplateModelProvider emEsmTemplateModelProvider = (EsmTemplateModelProvider) modelProviderObj;
-					selectable.add(emEsmTemplateModelProvider.getProvidedModel());
+					final String rank = configurationElement.getAttribute("rank");
+					selectable.add(new ModelProviderStructure(emEsmTemplateModelProvider.getProvidedModel(), rank));
 				}
 			} catch (CoreException e) {
 				log.error("Unable to collect extension point template", e);
