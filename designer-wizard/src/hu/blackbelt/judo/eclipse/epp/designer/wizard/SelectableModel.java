@@ -2,13 +2,13 @@ package hu.blackbelt.judo.eclipse.epp.designer.wizard;
 
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 
-public class ModelProviderStructure {
+public class SelectableModel implements Comparable<SelectableModel> {
 	
 	private Model model;
 	private int rank;
 	
 	@SuppressWarnings("restriction")
-	public ModelProviderStructure(Model model, String rank) {
+	public SelectableModel(Model model, String rank) {
 		this.model = model;
 		try {
 			this.rank = Integer.decode(rank);
@@ -24,5 +24,14 @@ public class ModelProviderStructure {
 	public int getRank() {
 		return rank;
 	}
-	
+
+	@Override
+	public int compareTo(SelectableModel o) {
+		if(getRank() < o.getRank())
+			return -1;
+		if(getRank() > o.getRank())
+			return 1;
+		return 0;
+	}
+
 }

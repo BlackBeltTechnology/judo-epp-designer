@@ -74,8 +74,10 @@ public class JudoProjectCreator {
 			
 			Model newTemplateModel = EcoreUtil.copy(templateModel);			
 			newTemplateModel.setName(projectName);
+			newTemplateModel.setDemoAccessPoint(demoAccessPoint);
 
 			esmModel.addContent(newTemplateModel);
+			
 			esmModel.saveEsm();
 			
 			/************************************/
@@ -156,11 +158,6 @@ public class JudoProjectCreator {
 						myDiagramRepresentation,
 						monitor);
 
-			if(demoAccessPoint) {
-				//TODO turn demoAccesspoint flag to true
-				Activator.log.error("Cannot turn demoAccessPoint flag to true yet");
-			}
-				
 			/*
 			 * save session and refresh workspace
 			 */
