@@ -6,7 +6,6 @@ import static org.eclipse.core.resources.ResourcesPlugin.getWorkspace;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
 
 import org.eclipse.core.runtime.CoreException;
@@ -50,7 +49,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 
 	private Composite container;
 	private Text projectNameText;
-	private ComboViewer dropDownMenu;
+	private ComboViewer projectTemplateCombo;
 	private Boolean demoAccessPoint;
 
 	private Model selectedModel;
@@ -64,26 +63,29 @@ public class EsmModelWizardPageOne extends WizardPage {
 	@Override
 	public void createControl(Composite parent) {
 		container = new Composite(parent, SWT.NONE);
+		container.setLayout(new GridLayout(1, false));
 
-		GridLayout layout = new GridLayout(2, false);
-		GridData gd = new GridData(GridData.FILL_HORIZONTAL);
-		container.setLayout(layout);
-
+		
 		/*
 		 *               |--------------------| 
 		 * Project name: | projectName        | 
 		 *               |--------------------|
 		 */
-		Label projectNameLabel = new Label(container, SWT.NONE);
-		projectNameLabel.setText("Project name: ");
+		Composite projectNameComposite = new Composite(container, SWT.NONE);
+		projectNameComposite.setLayout(new GridLayout(2, false));
+		projectNameComposite.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
+		
 
-		projectNameText = new Text(container, SWT.BORDER | SWT.SINGLE);
-		projectNameText.setLayoutData(gd);
+		Label projectNameLabel = new Label(projectNameComposite, SWT.NONE);
+		projectNameLabel.setLayoutData(new GridData(SWT.RIGHT, SWT.CENTER, false, false, 1, 1));
+		projectNameLabel.setText("Project name:");
+
+		projectNameText = new Text(projectNameComposite, SWT.BORDER);
+		projectNameText.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
 		projectNameText.setText(generateDefaultName());
 		projectNameText.selectAll();
 		projectNameText.setFocus();
 		projectNameText.setToolTipText(REGEX_DESCRIPTION);
-
 		projectNameText.addKeyListener(new KeyListener() {
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -93,25 +95,32 @@ public class EsmModelWizardPageOne extends WizardPage {
 			public void keyReleased(KeyEvent e) {
 				if (projectNameCheck(projectNameText.getText())) {
 					projectNameText.setForeground(null);
+					setPageComplete(true);
 				} else {
 					projectNameText.setForeground(new Color(Display.getCurrent(), 255, 0, 0));
+					setPageComplete(false);
 				}
 			}
 		});
 
-
+		
 		/*
 		 *                   |---------------------------------------| 
 		 * Project template: | /projectName/model/projectName.model  |
 		 *                   |---------------------------------------|
 		 */
-		Label dropDownMenuLabel = new Label(container, SWT.NONE);
-		dropDownMenuLabel.setText("Project template: ");
-		
-		dropDownMenu = new ComboViewer(container, SWT.READ_ONLY);
-		dropDownMenu.getCombo().setLayoutData(gd);
-		dropDownMenu.setContentProvider(ArrayContentProvider.getInstance());
-		dropDownMenu.setLabelProvider(new LabelProvider() {
+		Composite projectTempateComposite = new Composite(container, SWT.NONE);
+		projectTempateComposite.setLayout(new GridLayout(2, false));
+		projectTempateComposite.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
+
+		Label projectTemplateLabel = new Label(projectTempateComposite, SWT.NONE);
+		projectTemplateLabel.setLayoutData(new GridData(SWT.RIGHT, SWT.CENTER, false, false, 1, 1));
+		projectTemplateLabel.setText("Project template:");
+
+		projectTemplateCombo = new ComboViewer(projectTempateComposite, SWT.NONE | SWT.READ_ONLY);
+		projectTemplateCombo.getCombo().setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
+		projectTemplateCombo.setContentProvider(ArrayContentProvider.getInstance());
+		projectTemplateCombo.setLabelProvider(new LabelProvider() {
 		    @Override
 		    public String getText(Object element) {
 		        if (element instanceof SelectableModel) {
@@ -128,9 +137,9 @@ public class EsmModelWizardPageOne extends WizardPage {
 		
 		List<SelectableModel> selectable = collectTemplates();
 		Collections.sort(selectable);
-		dropDownMenu.setInput(selectable);
+		projectTemplateCombo.setInput(selectable);
 		
-		dropDownMenu.addSelectionChangedListener(new ISelectionChangedListener() {
+		projectTemplateCombo.addSelectionChangedListener(new ISelectionChangedListener() {
 		    @Override
 		    public void selectionChanged(SelectionChangedEvent event) {
 		        IStructuredSelection selection = (IStructuredSelection) event.getSelection();
@@ -144,7 +153,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 		// Configuring the selected model template
 		for (SelectableModel mps : selectable) {
 			if(Activator.getDefaultTemplateName().equals(mps.getModel().getName())) {
-				dropDownMenu.setSelection(new StructuredSelection(mps));		
+				projectTemplateCombo.setSelection(new StructuredSelection(mps));		
 				break;
 			}
 		}
@@ -155,14 +164,14 @@ public class EsmModelWizardPageOne extends WizardPage {
 		 * demoAccessPoint |  |
 		 * 					--
 		 */
-		//kinda lame solution -> need some improvement
-		Label checkBoxLabel = new Label(container, SWT.NONE);
-		checkBoxLabel.setText("demoAccessPoint");
-		
-		Button checkbox = new Button(container, SWT.CHECK);
-		checkbox.setText("");
+		Composite demoAccessPointComposite = new Composite(container, SWT.NONE);
+		demoAccessPointComposite.setLayout(new GridLayout(1, false));
+		demoAccessPointComposite.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
+
+		Button demoAccessPointCheckbox = new Button(demoAccessPointComposite, SWT.CHECK);
+		demoAccessPointCheckbox.setText("include demoAccessPoint");
 		demoAccessPoint = false;
-		checkbox.addMouseListener(new MouseListener() {
+		demoAccessPointCheckbox.addMouseListener(new MouseListener() {
 			@Override
 			public void mouseUp(MouseEvent e) {
 				demoAccessPoint = !demoAccessPoint;
@@ -175,7 +184,6 @@ public class EsmModelWizardPageOne extends WizardPage {
 		});
 		
 		setControl(container);
-		
 	}
 	
 	public String getProjectName() {
@@ -227,7 +235,6 @@ public class EsmModelWizardPageOne extends WizardPage {
 	
 
 	private boolean projectNameCheck(final String name) {
-		setPageComplete(false);
 		if (name.isEmpty()) {
 			setErrorMessage("Project name can't be empty");
 			return false;
@@ -242,7 +249,6 @@ public class EsmModelWizardPageOne extends WizardPage {
 			return false;
 		}
 		setErrorMessage(null);
-		setPageComplete(true);
 		return true;
 	}
 
