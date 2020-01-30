@@ -24,7 +24,7 @@
 	  </location>
 
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-      	  <repository location="https://nexus.judo.technology/repository/p2/judo-tatami/1.0.0.20200128_122402_57bd83c_develop"/>
+      	  <repository location="https://nexus.judo.technology/repository/p2/judo-tatami/1.0.0.20200129_232344_61d5c04_1_0_beta1"/>
 		  <unit id="hu.blackbelt.judo.meta.esm.feature.feature.group" version="0.0.0"/>
 		  <unit id="hu.blackbelt.judo.meta.esm.designer.feature.feature.group" version="0.0.0"/>
       </location>
@@ -35,7 +35,7 @@
 	  </location>
 
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <repository location="https://nexus.judo.technology/repository/p2/judo-platform-eclipse/1.0.0.20200114_092948_fa31595_develop"/>
+		  <repository location="https://nexus.judo.technology/repository/p2/judo-platform-eclipse/1.0.0.20200130_010500_40b471e_1_0_beta1"/>
 		  <unit id="hu.blackbelt.judo.platform.eclipse.feature.feature.group" version="0.0.0"/>
 		  <unit id="hu.blackbelt.judo.platform.eclipse.feature.source.feature.group" version="0.0.0"/>
 		  <unit id="net.mihai-nita.ansicon.feature.group" version="0.0.0"/>
