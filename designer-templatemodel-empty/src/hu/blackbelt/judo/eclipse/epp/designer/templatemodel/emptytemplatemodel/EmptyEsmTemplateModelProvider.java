@@ -24,7 +24,7 @@ public class EmptyEsmTemplateModelProvider extends Plugin implements EsmTemplate
 					.inputStream(getBundle().getEntry("model/EmptyModel.model").openStream()));
 			
 			return esmModelResourceSupport.getStreamOfEsmNamespaceModel().findFirst().orElse(
-						NamespaceBuilders.newModelBuilder().withName("Could not determinate model from DefaultModel").build());
+						NamespaceBuilders.newModelBuilder().withName("Could not determinate model from EmptyModel").build());
 		} catch (IOException e) {
 			Platform.getLog(getBundle()).log(new Status(Status.ERROR, getBundle().getSymbolicName(), "Could not load empty model", e));
 		} catch (hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport.EsmValidationException e) {
