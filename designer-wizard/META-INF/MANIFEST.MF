@@ -11,7 +11,8 @@ Require-Bundle: hu.blackbelt.judo.meta.esm.model,
  org.eclipse.emf.transaction,
  org.eclipse.sirius,
  org.eclipse.sirius.ui,
- org.eclipse.ui
+ org.eclipse.ui,
+ org.eclipse.ui.navigator
 Bundle-RequiredExecutionEnvironment: JavaSE-1.8
 Automatic-Module-Name: hu.blackbelt.judo.eclipse.epp.package.designer.wizard
 Bundle-ActivationPolicy: lazy
