@@ -25,7 +25,7 @@
     <relativePath>../</relativePath>
   </parent>
 
-  <name>JUDO :: EPP :: PACKAGE :: DESIGNER</name>
+  <name>Judo :: Epp :: Package :: Designer</name>
 
   <artifactId>hu.blackbelt.judo.eclipse.epp.package.designer</artifactId>
   <packaging>eclipse-plugin</packaging>

@@ -12,7 +12,7 @@
     <relativePath>../</relativePath>
   </parent>
 
-  <name>JUDO :: EPP :: PACKAGE :: DESIGNER :: Empty model template</name>
+  <name>Judo :: Epp :: Package :: Designer :: Empty model template</name>
 
   <artifactId>hu.blackbelt.judo.eclipse.epp.package.designer.templatemodel.empty</artifactId>
   <packaging>eclipse-plugin</packaging>
