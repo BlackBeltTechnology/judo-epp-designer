@@ -4,16 +4,15 @@ Bundle-Name: Wizard
 Bundle-SymbolicName: hu.blackbelt.judo.eclipse.epp.package.designer.wizard;singleton:=true
 Bundle-Version: 1.0.0.qualifier
 Bundle-Activator: hu.blackbelt.judo.eclipse.epp.designer.wizard.Activator
-Require-Bundle: org.eclipse.ui,
+Require-Bundle: hu.blackbelt.judo.meta.esm.model,
  org.eclipse.core.runtime,
  org.eclipse.core.resources,
+ org.eclipse.e4.core.services,
+ org.eclipse.emf.transaction,
  org.eclipse.sirius,
  org.eclipse.sirius.ui,
- hu.blackbelt.judo.meta.esm.model,
- org.eclipse.e4.core.services
+ org.eclipse.ui
 Bundle-RequiredExecutionEnvironment: JavaSE-1.8
 Automatic-Module-Name: hu.blackbelt.judo.eclipse.epp.package.designer.wizard
 Bundle-ActivationPolicy: lazy
 Export-Package: hu.blackbelt.judo.eclipse.epp.designer.wizard
-Import-Package: org.eclipse.emf.transaction,
- org.eclipse.equinox.p2.repository
