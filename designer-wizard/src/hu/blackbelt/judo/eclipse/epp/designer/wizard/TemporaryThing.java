@@ -8,6 +8,7 @@ import org.eclipse.swt.widgets.Combo;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Label;
 import org.eclipse.swt.widgets.Text;
+import org.eclipse.wb.swt.SWTResourceManager;
 
 public class TemporaryThing extends Composite {
 
@@ -18,37 +19,34 @@ public class TemporaryThing extends Composite {
 	 */
 	public TemporaryThing(Composite parent) {
 		super(parent, SWT.BORDER);
-		setLayout(new GridLayout(1, false));
+		setLayout(new GridLayout(2, false));
 		
-		Composite projectNameComposite = new Composite(this, SWT.NONE);
-		projectNameComposite.setLayout(new GridLayout(2, false));
-		projectNameComposite.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
-		
-		Label projectNameLabel = new Label(projectNameComposite, SWT.NONE);
-		projectNameLabel.setLayoutData(new GridData(SWT.RIGHT, SWT.CENTER, false, false, 1, 1));
+		Label projectNameLabel = new Label(this, SWT.NONE);
 		projectNameLabel.setText("Project name:");
 		
-		Text projectNameText = new Text(projectNameComposite, SWT.BORDER);
-		projectNameText.setText("Judo_Default_Project");
+		Text projectNameText = new Text(this, SWT.BORDER);
+		projectNameText.setText("Default_Judo_Project");
 		projectNameText.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
 		
-		Composite projectTempateComposite = new Composite(this, SWT.NONE);
-		projectTempateComposite.setLayout(new GridLayout(2, false));
-		projectTempateComposite.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
-		
-		Label projectTemplateLabel = new Label(projectTempateComposite, SWT.NONE);
-		projectTemplateLabel.setLayoutData(new GridData(SWT.RIGHT, SWT.CENTER, false, false, 1, 1));
+		Label projectTemplateLabel = new Label(this, SWT.NONE);
 		projectTemplateLabel.setText("Project template:");
 		
-		Combo projectTemplateCombo = new Combo(projectTempateComposite, SWT.NONE);
-		projectTemplateCombo.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
+		Combo projectTemplateDropDown = new Combo(this, SWT.READ_ONLY);
+		projectTemplateDropDown.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
+		new Label(this, SWT.NONE);
 		
-		Composite demoAccessPointComposite = new Composite(this, SWT.NONE);
-		demoAccessPointComposite.setLayout(new GridLayout(1, false));
-		demoAccessPointComposite.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
+		Label projectTemplateDescription = new Label(this, SWT.NONE);
+		projectTemplateDescription.setFont(SWTResourceManager.getFont("Ubuntu", 9, SWT.ITALIC));
+		projectTemplateDescription.setText("<add some description here>");
+		new Label(this, SWT.NONE);
 		
-		Button demoAccessPointCheckbox = new Button(demoAccessPointComposite, SWT.CHECK);
-		demoAccessPointCheckbox.setText("include demoAccessPoint");
+		Button demoAccessPointCheckBox = new Button(this, SWT.CHECK);
+		demoAccessPointCheckBox.setText("include demoAccessPoint");
+		new Label(this, SWT.NONE);
+		
+		Label demoAccessPointDescription = new Label(this, SWT.NONE);
+		demoAccessPointDescription.setText("<add some description here>");
+		demoAccessPointDescription.setFont(SWTResourceManager.getFont("Ubuntu", 9, SWT.ITALIC));
 
 	}
 
