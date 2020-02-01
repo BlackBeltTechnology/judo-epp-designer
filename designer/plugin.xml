@@ -14,7 +14,7 @@
          </property>
          <property
                name="aboutText"
-               value="Specified in the plugin.xml of the branding plugin.">
+               value="JUDO Designer">
          </property>
          <property
                name="startupForegroundColor"
@@ -30,7 +30,7 @@
          </property>
          <property
                name="aboutImage"
-               value="eclipse_lg.png">
+               value="images/about.png">
          </property>
 <!--         <property
                name="windowImages"
@@ -118,9 +118,12 @@
 		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.editors.*"/>
 		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.externaltools.*"/>
 <!--		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.sirius.*"/> -->
+			<activityPatternBinding  activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.sirius.ui.modelingproject.wizard"/>
+			<activityPatternBinding  activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.sirius.ui.session.creation"/>
 		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.pde.*"/>
 		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.mylyn.*"/>
 		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.run.*"/>
+<!--    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.ui.newWizard"/> -->
 	        <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.ide/org.eclipse.ui.wizards.new.project"/>
     		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.ide/org.eclipse.ui.wizards.new.file"/>
     		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.ide/org.eclipse.ui.wizards.new.folder"/>

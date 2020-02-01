@@ -2,7 +2,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     
-    <name>Judo Eclipse Packaging Project (EPP) designer parent</name>
+    <name>Judo :: Epp :: Designer</name>
     
     <groupId>hu.blackbelt.judo.eclipse.epp</groupId>
     <artifactId>hu.blackbelt.judo.eclipse.epp.designer</artifactId>
@@ -50,7 +50,7 @@
         <judo-eclipse-zulu-jdk-version>8.0.232.20200113_150333_e63bb6b_develop</judo-eclipse-zulu-jdk-version>
         <judo-epp-common-version>4.14.0.20200112_194337_2182356_develop</judo-epp-common-version>
         <epsilon-runtime-eclipse-version>1.2.0.20200112_022936_df2f83b_develop</epsilon-runtime-eclipse-version>
-        <judo-tatami-version>1.0.0.20200113_150528_1b4d90c_develop</judo-tatami-version>
+        <judo-tatami-version>1.0.0.20200128_122402_57bd83c_develop</judo-tatami-version>
         <judo-platform-eclipse-version>1.0.0.20200114_092948_fa31595_develop</judo-platform-eclipse-version>
     </properties>
     <prerequisites>
@@ -303,6 +303,9 @@
                 <module>designer</module>
                 <module>designer-feature</module>
                 <module>designer-product</module>
+                <module>designer-wizard</module>
+                <module>designer-templatemodel-default</module>
+                <module>designer-templatemodel-empty</module>
             </modules>
         </profile>
         
@@ -480,7 +483,7 @@
                                 <configuration>
                                     <serverId>judong-nexus-distribution</serverId>
                                     <fromDir>${basedir}/designer-product/target/products</fromDir>
-                                    <includes>*.tar.gz,*.zip</includes>
+                                    <includes>*.tar.gz,*.zip,*.exe,*.deb,*.rpm</includes>
                                     <url>dav:${env.JUDONG_P2_UPSTREAM}</url>
                                     <toDir>${project-shortname}/${project.version}</toDir>
                                 </configuration>
