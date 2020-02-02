@@ -4,7 +4,7 @@
     xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <name>JUDO :: EPP :: PACKAGE :: DESIGNER :: PRODUCT</name>
+    <name>Judo :: Epp :: Package :: Designer :: Product</name>
 
     <parent>
         <groupId>hu.blackbelt.judo.eclipse.epp</groupId>
@@ -152,7 +152,7 @@
                                                 <arg value="-DPUBLISHER=BlackBelt Technology"/>
                                                 <arg value="-DCONTEXT_MENU=Open in ${applicationLongName}"/>
                                                 <arg value="-DINPUT_DIR=${project.build.directory}/products/${project.artifactId}/win32/win32/x86_64"/>
-                                                <arg value="-DDATE=${version}"/>
+                                                <arg value="-DDATE=${project.version}"/>
                                                 <arg value="-V4"/>
                                                 <arg value="-DINSTALLSIZE=${install.size.kb}"/>
                                                 <arg line="-X&quot;SetCompressor /SOLID lzma&quot;"/>

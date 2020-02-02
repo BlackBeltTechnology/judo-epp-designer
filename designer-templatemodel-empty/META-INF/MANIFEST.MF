@@ -12,7 +12,7 @@ Require-Bundle: org.eclipse.ui,
  org.eclipse.e4.core.services,
  hu.blackbelt.judo.eclipse.epp.package.designer.wizard;bundle-version="1.0.0"
 Bundle-RequiredExecutionEnvironment: JavaSE-1.8
-Automatic-Module-Name: hu.blackbelt.judo.eclipse.epp.package.designer.wizard.templatemodel.default
+Automatic-Module-Name: hu.blackbelt.judo.eclipse.epp.package.designer.wizard.templatemodel.empty
 Bundle-ActivationPolicy: lazy
 Export-Package: hu.blackbelt.judo.eclipse.epp.designer.templatemodel.emptytemplatemodel
 Import-Package: org.eclipse.equinox.p2.repository

@@ -32,6 +32,7 @@ import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Label;
 import org.eclipse.swt.widgets.Text;
+import org.eclipse.wb.swt.SWTResourceManager;
 
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 
@@ -63,7 +64,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 	@Override
 	public void createControl(Composite parent) {
 		container = new Composite(parent, SWT.NONE);
-		container.setLayout(new GridLayout(1, false));
+		container.setLayout(new GridLayout(2, false));
 
 		
 		/*
@@ -71,16 +72,10 @@ public class EsmModelWizardPageOne extends WizardPage {
 		 * Project name: | projectName        | 
 		 *               |--------------------|
 		 */
-		Composite projectNameComposite = new Composite(container, SWT.NONE);
-		projectNameComposite.setLayout(new GridLayout(2, false));
-		projectNameComposite.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
-		
-
-		Label projectNameLabel = new Label(projectNameComposite, SWT.NONE);
-		projectNameLabel.setLayoutData(new GridData(SWT.RIGHT, SWT.CENTER, false, false, 1, 1));
+		Label projectNameLabel = new Label(container, SWT.NONE);
 		projectNameLabel.setText("Project name:");
-
-		projectNameText = new Text(projectNameComposite, SWT.BORDER);
+		
+		projectNameText = new Text(container, SWT.BORDER);
 		projectNameText.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
 		projectNameText.setText(generateDefaultName());
 		projectNameText.selectAll();
@@ -109,16 +104,17 @@ public class EsmModelWizardPageOne extends WizardPage {
 		 * Project template: | /projectName/model/projectName.model  |
 		 *                   |---------------------------------------|
 		 */
-		Composite projectTempateComposite = new Composite(container, SWT.NONE);
-		projectTempateComposite.setLayout(new GridLayout(2, false));
-		projectTempateComposite.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
-
-		Label projectTemplateLabel = new Label(projectTempateComposite, SWT.NONE);
-		projectTemplateLabel.setLayoutData(new GridData(SWT.RIGHT, SWT.CENTER, false, false, 1, 1));
+		Label projectTemplateLabel = new Label(container, SWT.NONE);
 		projectTemplateLabel.setText("Project template:");
-
-		projectTemplateCombo = new ComboViewer(projectTempateComposite, SWT.NONE | SWT.READ_ONLY);
+		
+		projectTemplateCombo = new ComboViewer(container, SWT.READ_ONLY);
 		projectTemplateCombo.getCombo().setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
+		new Label(container, SWT.NONE);
+		
+		Label projectTemplateDescription = new Label(container, SWT.NONE);
+		new Label(container, SWT.NONE);
+		projectTemplateDescription.setFont(SWTResourceManager.getFont("Ubuntu", 9, SWT.ITALIC));
+		projectTemplateDescription.setText("<add some description here>");
 		projectTemplateCombo.setContentProvider(ArrayContentProvider.getInstance());
 		projectTemplateCombo.setLabelProvider(new LabelProvider() {
 		    @Override
@@ -164,14 +160,15 @@ public class EsmModelWizardPageOne extends WizardPage {
 		 * demoAccessPoint |  |
 		 * 					--
 		 */
-		Composite demoAccessPointComposite = new Composite(container, SWT.NONE);
-		demoAccessPointComposite.setLayout(new GridLayout(1, false));
-		demoAccessPointComposite.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
-
-		Button demoAccessPointCheckbox = new Button(demoAccessPointComposite, SWT.CHECK);
-		demoAccessPointCheckbox.setText("include demoAccessPoint");
+		Button demoAccessPointCheckBox = new Button(container, SWT.CHECK);
+		new Label(container, SWT.NONE);
+		demoAccessPointCheckBox.setText("include demoAccessPoint");
+		
+		Label demoAccessPointDescription = new Label(container, SWT.NONE);
+		demoAccessPointDescription.setText("<add some description here>");
+		demoAccessPointDescription.setFont(SWTResourceManager.getFont("Ubuntu", 9, SWT.ITALIC));
 		demoAccessPoint = false;
-		demoAccessPointCheckbox.addMouseListener(new MouseListener() {
+		demoAccessPointCheckBox.addMouseListener(new MouseListener() {
 			@Override
 			public void mouseUp(MouseEvent e) {
 				demoAccessPoint = !demoAccessPoint;

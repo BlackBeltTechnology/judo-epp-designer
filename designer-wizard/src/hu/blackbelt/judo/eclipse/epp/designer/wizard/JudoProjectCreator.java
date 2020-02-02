@@ -148,9 +148,6 @@ public class JudoProjectCreator {
 			/*
 			 * Open editor
 			 */
-			
-			/*Collection<DRepresentation> representations = viewpointDialectManager.getRepresentations(description, session);
-			DRepresentation myDiagramRepresentation = representations.iterator().next();*/
 			DRepresentation myDiagramRepresentation = viewpointDialectManager.getRepresentations(description, session).iterator().next();
 			DialectUIManager dialectUIManager = DialectUIManager.INSTANCE;
 				dialectUIManager.openEditor(
@@ -163,7 +160,7 @@ public class JudoProjectCreator {
 			 */
 			session.save(monitor);
 			project.refreshLocal(IResource.DEPTH_INFINITE, monitor);
-
+			
 		} catch (Exception e) {
 			project.delete(true, null);
 			project = null;
