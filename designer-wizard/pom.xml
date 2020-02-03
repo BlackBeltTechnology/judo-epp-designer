@@ -12,7 +12,7 @@
     <relativePath>../</relativePath>
   </parent>
 
-  <name>JUDO :: EPP :: PACKAGE :: DESIGNER :: WIZARD</name>
+  <name>Judo :: Epp :: Package :: Designer :: Wizard</name>
 
   <artifactId>hu.blackbelt.judo.eclipse.epp.package.designer.wizard</artifactId>
   <packaging>eclipse-plugin</packaging>
