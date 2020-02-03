@@ -195,11 +195,6 @@ re-export of encryption software, to see if this is permitted.
 Java and all Java-based trademarks are trademarks of Oracle Corporation in the United States, other countries, or both.
          </text>
    </license>
-   
-   <property
-      name="preferenceCustomization"
-      value="plugin_customization.ini"/>
-   
 
    <plugins>
    </plugins>
@@ -215,6 +210,12 @@ Java and all Java-based trademarks are trademarks of Oracle Corporation in the U
       <feature id="hu.blackbelt.judo.platform.eclipse.feature" installMode="root"/>
       <feature id="net.mihai-nita.ansicon" installMode="root"/>
       <feature id="org.eclipse.jdt" installMode="root"/>
+      <feature id="hu.blackbelt.judo.jql.ide.eclipse.feature" installMode="root"/>
+      <feature id="hu.blackbelt.judo.meta.jql.feature" installMode="root"/>
+      <feature id="hu.blackbelt.judo.jcl.ide.eclipse.feature" installMode="root"/>
+      <feature id="hu.blackbelt.judo.meta.jcl.feature" installMode="root"/>
+      <feature id="hu.blackbelt.judo.meta.expression.feature" installMode="root"/>
+      <feature id="hu.blackbelt.judo.meta.measure.feature" installMode="root"/>
    </features>
 
    <configurations>
