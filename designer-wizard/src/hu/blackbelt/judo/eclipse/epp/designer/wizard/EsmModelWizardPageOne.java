@@ -22,8 +22,6 @@ import org.eclipse.jface.wizard.WizardPage;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.events.KeyEvent;
 import org.eclipse.swt.events.KeyListener;
-import org.eclipse.swt.events.MouseEvent;
-import org.eclipse.swt.events.MouseListener;
 import org.eclipse.swt.graphics.Color;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
@@ -51,7 +49,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 	private Composite container;
 	private Text projectNameText;
 	private ComboViewer projectTemplateCombo;
-	private Boolean demoAccessPoint;
+	private Button accessPointCheckBox;
 
 	private Model selectedModel;
 
@@ -78,23 +76,15 @@ public class EsmModelWizardPageOne extends WizardPage {
 		projectNameText = new Text(container, SWT.BORDER);
 		projectNameText.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
 		projectNameText.setText(generateDefaultName());
-		projectNameText.selectAll();
-		projectNameText.setFocus();
 		projectNameText.setToolTipText(REGEX_DESCRIPTION);
 		projectNameText.addKeyListener(new KeyListener() {
 			@Override
-			public void keyPressed(KeyEvent e) {
-			}
-
+			public void keyPressed(KeyEvent e) { }
 			@Override
 			public void keyReleased(KeyEvent e) {
-				if (projectNameCheck(projectNameText.getText())) {
-					projectNameText.setForeground(null);
-					setPageComplete(true);
-				} else {
-					projectNameText.setForeground(new Color(Display.getCurrent(), 255, 0, 0));
-					setPageComplete(false);
-				}
+				boolean validName = projectNameCheck(projectNameText.getText());
+				projectNameText.setForeground(validName ? null : new Color(Display.getCurrent(), 255, 0, 0));
+				setPageComplete(validName);
 			}
 		});
 
@@ -114,7 +104,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 		Label projectTemplateDescription = new Label(container, SWT.NONE);
 		new Label(container, SWT.NONE);
 		projectTemplateDescription.setFont(SWTResourceManager.getFont("Ubuntu", 9, SWT.ITALIC));
-		projectTemplateDescription.setText("<add some description here>");
+		projectTemplateDescription.setText("Select the base model with fundamental elements.");
 		projectTemplateCombo.setContentProvider(ArrayContentProvider.getInstance());
 		projectTemplateCombo.setLabelProvider(new LabelProvider() {
 		    @Override
@@ -160,28 +150,22 @@ public class EsmModelWizardPageOne extends WizardPage {
 		 * demoAccessPoint |  |
 		 * 					--
 		 */
-		Button demoAccessPointCheckBox = new Button(container, SWT.CHECK);
 		new Label(container, SWT.NONE);
-		demoAccessPointCheckBox.setText("include demoAccessPoint");
+		new Label(container, SWT.NONE);
+		accessPointCheckBox = new Button(container, SWT.CHECK);
+		new Label(container, SWT.NONE);
+		accessPointCheckBox.setText("Include access point");
 		
-		Label demoAccessPointDescription = new Label(container, SWT.NONE);
-		demoAccessPointDescription.setText("<add some description here>");
-		demoAccessPointDescription.setFont(SWTResourceManager.getFont("Ubuntu", 9, SWT.ITALIC));
-		demoAccessPoint = false;
-		demoAccessPointCheckBox.addMouseListener(new MouseListener() {
-			@Override
-			public void mouseUp(MouseEvent e) {
-				demoAccessPoint = !demoAccessPoint;
-			}
-			
-			@Override
-			public void mouseDown(MouseEvent e) { }
-			@Override
-			public void mouseDoubleClick(MouseEvent e) { }
-		});
+		Label accessPointDescription = new Label(container, SWT.NONE);
+		accessPointDescription.setText("Automatically generate endpoints for modelled entites.");
+		accessPointDescription.setFont(SWTResourceManager.getFont("Ubuntu", 9, SWT.ITALIC));
 		
 		setControl(container);
 	}
+	
+	///////////////
+	//  GETTERS  //
+	///////////////
 	
 	public String getProjectName() {
 		return projectNameText.getText();
@@ -191,8 +175,8 @@ public class EsmModelWizardPageOne extends WizardPage {
 		return selectedModel;
 	}
 	
-	public Boolean getDemoAccessPoint() {
-		return demoAccessPoint;
+	public Boolean getAccessPoint() {
+		return accessPointCheckBox.getSelection();
 	}
 
 	//////////////////////////
@@ -212,8 +196,6 @@ public class EsmModelWizardPageOne extends WizardPage {
 		
 		for (IConfigurationElement configurationElement : configELements) {
 			try {
-				//final String modelProviderObj = configurationElement.getAttribute("rank");
-
 				final Object modelProviderObj = configurationElement.createExecutableExtension("modelProvider");
 				if (modelProviderObj instanceof EsmTemplateModelProvider) {
 					EsmTemplateModelProvider emEsmTemplateModelProvider = (EsmTemplateModelProvider) modelProviderObj;
@@ -224,8 +206,6 @@ public class EsmModelWizardPageOne extends WizardPage {
 				log.error("Unable to collect extension point template", e);
 			}
 		}	
-		
-		// selectable.addAll(getAllOpenedEsmModel());
 		
 		return selectable;
 	}
