@@ -48,7 +48,7 @@ public class EsmModelWizard extends Wizard implements INewWizard {
 			String projectName = pageOne.getProjectName();
 			Model selectedModel = pageOne.getSelectedModel();
 			IWizardContainer container = getContainer();
-			Boolean demoAccessPoint = pageOne.getDemoAccessPoint();
+			Boolean demoAccessPoint = pageOne.getAccessPoint();
 
 			try {
 				getContainer().run(true, true, new IRunnableWithProgress() {
