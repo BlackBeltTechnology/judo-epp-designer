@@ -157,7 +157,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 		accessPointCheckBox.setText("Include access point");
 		
 		Label accessPointDescription = new Label(container, SWT.NONE);
-		accessPointDescription.setText("Automatically generate endpoints for modelled entites.");
+		accessPointDescription.setText("Automatically generate endpoints for modelled entities.");
 		accessPointDescription.setFont(SWTResourceManager.getFont("Ubuntu", 9, SWT.ITALIC));
 		
 		setControl(container);
