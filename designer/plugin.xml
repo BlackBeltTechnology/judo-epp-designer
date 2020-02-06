@@ -114,6 +114,9 @@
     		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.jdt.junit.*"/>
     		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.jdt.ui.wizards.*"/>
     		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.jdt.debug.ui.snippetEditor.*"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.epsilon.emf.dt.*"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.emf.codegen.ecore.*"/>
+    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.emf.ecore.presentation.*"/>
 
 		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.search.*"/>
 		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.editors.*"/>
@@ -124,7 +127,7 @@
 		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.pde.*"/>
 		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.mylyn.*"/>
 		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.run.*"/>
-<!--    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.ui.newWizard"/> -->
+<!--    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.ui.newWizards"/> -->
 	        <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.ide/org.eclipse.ui.wizards.new.project"/>
     		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.ide/org.eclipse.ui.wizards.new.file"/>
     		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.ide/org.eclipse.ui.wizards.new.folder"/>

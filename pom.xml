@@ -1,3 +1,4 @@
+<?xml version='1.0' encoding='UTF-8'?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     
@@ -49,8 +50,8 @@
         <judo-eclipse-zulu-jdk-version>8.0.242.20200204_152252_3c4305d_1_0_beta1</judo-eclipse-zulu-jdk-version>
         <judo-epp-common-version>4.14.0.20200201_030820_2182356_1_0_beta1</judo-epp-common-version>
         <epsilon-runtime-eclipse-version>1.2.0</epsilon-runtime-eclipse-version>
-        <judo-tatami-version>1.0.0.20200205_012832_fb2a799_1_0_beta1</judo-tatami-version>
-        <judo-platform-eclipse-version>1.0.0.20200204_161108_281bae8_1_0_beta1</judo-platform-eclipse-version>
+        <judo-tatami-version>1.0.0.20200205_090211_1f6dfd3_1_0_beta1</judo-tatami-version>
+        <judo-platform-eclipse-version>1.0.0.20200205_022514_48579bc_1_0_beta1</judo-platform-eclipse-version>
     </properties>
     <prerequisites>
         <maven>3.5.0</maven>
@@ -85,23 +86,6 @@
                             <version>${project.version}</version>
                         </artifact>
                     </target>
-                     <environments>
-                        <environment>
-                            <os>linux</os>
-                            <ws>gtk</ws>
-                            <arch>x86_64</arch>
-                        </environment>
-                        <environment>
-                            <os>win32</os>
-                            <ws>win32</ws>
-                            <arch>x86_64</arch>
-                        </environment>
-                        <environment>
-                            <os>macosx</os>
-                            <ws>cocoa</ws>
-                            <arch>x86_64</arch>
-                        </environment>
-                    </environments>
                 </configuration>
             </plugin>
             
@@ -492,5 +476,136 @@
                 </plugins>
             </build>
         </profile>
+
+
+        <profile>
+          <id>mac</id>
+          <activation>
+            <os>
+              <family>mac</family>
+            </os>
+          </activation>
+          <build>
+              <pluginManagement>
+                  <plugins>
+                      <plugin>
+                          <groupId>org.eclipse.tycho</groupId>
+                          <artifactId>target-platform-configuration</artifactId>
+                          <configuration>
+                               <environments>
+                                  <environment>
+                                      <os>macosx</os>
+                                      <ws>cocoa</ws>
+                                      <arch>x86_64</arch>
+                                  </environment>
+                              </environments>
+                          </configuration>
+                      </plugin>
+
+                  </plugins>
+              </pluginManagement>
+          </build>
+        </profile>
+        <profile>
+          <id>unix</id>
+          <activation>
+            <os>
+              <family>unix</family>
+              <name>Linux</name>
+            </os>
+          </activation>
+          <build>
+              <pluginManagement>
+                  <plugins>
+                      <plugin>
+                          <groupId>org.eclipse.tycho</groupId>
+                          <artifactId>target-platform-configuration</artifactId>
+                          <configuration>
+                               <environments>
+                                  <environment>
+                                      <os>linux</os>
+                                      <ws>gtk</ws>
+                                      <arch>x86_64</arch>
+                                  </environment>
+                              </environments>
+                          </configuration>
+                      </plugin>
+
+                  </plugins>
+              </pluginManagement>
+          </build>
+
+        </profile>
+        <profile>
+          <id>windows</id>
+          <activation>
+            <os>
+              <family>windows</family>
+            </os>
+          </activation>
+          <build>
+              <pluginManagement>
+                  <plugins>
+                      <plugin>
+                          <groupId>org.eclipse.tycho</groupId>
+                          <artifactId>target-platform-configuration</artifactId>
+                          <configuration>
+                               <environments>
+                                  <environment>
+                                      <os>win32</os>
+                                      <ws>win32</ws>
+                                      <arch>x86_64</arch>
+                                  </environment>
+                              </environments>
+                          </configuration>
+                      </plugin>
+                  </plugins>
+              </pluginManagement>
+          </build>
+        </profile>
+
+        <profile>
+          <id>target-co</id>
+          <activation>
+            <property>
+              <name>env.CI</name>
+              <value>true</value>
+            </property>
+          </activation>
+          <build>
+              <pluginManagement>
+                  <plugins>
+                      <plugin>
+                          <groupId>org.eclipse.tycho</groupId>
+                          <artifactId>target-platform-configuration</artifactId>
+                          <configuration>
+                               <environments>
+                                  <environment>
+                                      <os>linux</os>
+                                      <ws>gtk</ws>
+                                      <arch>x86_64</arch>
+                                  </environment>
+                                  <environment>
+                                      <os>win32</os>
+                                      <ws>win32</ws>
+                                      <arch>x86_64</arch>
+                                  </environment>
+                                  <environment>
+                                      <os>macosx</os>
+                                      <ws>cocoa</ws>
+                                      <arch>x86_64</arch>
+                                  </environment>
+                              </environments>
+                          </configuration>
+                      </plugin>
+
+                  </plugins>
+              </pluginManagement>
+          </build>
+
+        </profile>
+
+
+
     </profiles>
 </project>
