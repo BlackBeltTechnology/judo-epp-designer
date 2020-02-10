@@ -2,6 +2,9 @@
 <launchConfiguration type="org.eclipse.pde.ui.RuntimeWorkbench">
 <setAttribute key="additional_plugins">
 <setEntry value="org.antlr.runtime:3.2.0.v201101311130:default:true:default:default"/>
+<setEntry value="org.apache.batik.css:1.11.0.v20190515-0436:default:false:default:default"/>
+<setEntry value="org.apache.batik.util:1.11.0.v20190515-0436:default:false:default:default"/>
+<setEntry value="org.eclipse.e4.ui.css.core:0.12.900.v20191106-1716:default:false:default:default"/>
 </setAttribute>
 <booleanAttribute key="append.args" value="true"/>
 <booleanAttribute key="askclear" value="true"/>
@@ -25,6 +28,7 @@
 <stringAttribute key="pde.version" value="3.3"/>
 <stringAttribute key="product" value="org.eclipse.platform.ide"/>
 <setAttribute key="selected_features">
+<setEntry value="hu.blackbelt.epsilon.runtime.feature:default"/>
 <setEntry value="hu.blackbelt.judo.eclipse.epp.package.designer.feature:default"/>
 <setEntry value="hu.blackbelt.judo.jcl.ide.eclipse.feature:default"/>
 <setEntry value="hu.blackbelt.judo.jql.ide.eclipse.feature:default"/>
@@ -38,30 +42,48 @@
 <setEntry value="net.mihai-nita.ansicon:default"/>
 <setEntry value="org.eclipse.draw2d:default"/>
 <setEntry value="org.eclipse.e4.rcp:default"/>
-<setEntry value="org.eclipse.ecf.core.feature:default"/>
-<setEntry value="org.eclipse.ecf.core.ssl.feature:default"/>
-<setEntry value="org.eclipse.ecf.filetransfer.feature:default"/>
-<setEntry value="org.eclipse.ecf.filetransfer.httpclient45.feature:default"/>
-<setEntry value="org.eclipse.ecf.filetransfer.ssl.feature:default"/>
 <setEntry value="org.eclipse.egit:default"/>
+<setEntry value="org.eclipse.emf.codegen.ecore.ui:default"/>
+<setEntry value="org.eclipse.emf.codegen.ecore:default"/>
+<setEntry value="org.eclipse.emf.codegen.ui:default"/>
+<setEntry value="org.eclipse.emf.codegen:default"/>
+<setEntry value="org.eclipse.emf.common.ui:default"/>
 <setEntry value="org.eclipse.emf.common:default"/>
+<setEntry value="org.eclipse.emf.converter:default"/>
+<setEntry value="org.eclipse.emf.databinding.edit:default"/>
+<setEntry value="org.eclipse.emf.databinding:default"/>
 <setEntry value="org.eclipse.emf.ecore.edit:default"/>
+<setEntry value="org.eclipse.emf.ecore.editor:default"/>
 <setEntry value="org.eclipse.emf.ecore:default"/>
+<setEntry value="org.eclipse.emf.edit.ui:default"/>
 <setEntry value="org.eclipse.emf.edit:default"/>
+<setEntry value="org.eclipse.emf.mapping.ecore.editor:default"/>
+<setEntry value="org.eclipse.emf.mapping.ecore:default"/>
+<setEntry value="org.eclipse.emf.mapping.ui:default"/>
+<setEntry value="org.eclipse.emf.mapping:default"/>
 <setEntry value="org.eclipse.emf.transaction:default"/>
 <setEntry value="org.eclipse.emf.validation:default"/>
 <setEntry value="org.eclipse.emf.workspace:default"/>
-<setEntry value="org.eclipse.equinox.p2.core.feature:default"/>
-<setEntry value="org.eclipse.equinox.p2.extras.feature:default"/>
-<setEntry value="org.eclipse.equinox.p2.rcp.feature:default"/>
-<setEntry value="org.eclipse.equinox.p2.user.ui:default"/>
+<setEntry value="org.eclipse.emf:default"/>
+<setEntry value="org.eclipse.epsilon.core.dependencies.feature:default"/>
+<setEntry value="org.eclipse.epsilon.core.feature:default"/>
+<setEntry value="org.eclipse.epsilon.emc.spreadsheets.dependencies.feature:default"/>
+<setEntry value="org.eclipse.epsilon.emc.spreadsheets.excel.dependencies.feature:default"/>
+<setEntry value="org.eclipse.epsilon.emc.spreadsheets.excel.feature:default"/>
+<setEntry value="org.eclipse.epsilon.emc.spreadsheets.feature:default"/>
+<setEntry value="org.eclipse.epsilon.emc.spreadsheets.google.dependencies.feature:default"/>
+<setEntry value="org.eclipse.epsilon.emc.spreadsheets.google.feature:default"/>
+<setEntry value="org.eclipse.epsilon.emf.feature:default"/>
+<setEntry value="org.eclipse.epsilon.evl.emf.validation.feature:default"/>
+<setEntry value="org.eclipse.epsilon.ewl.emf.feature:default"/>
+<setEntry value="org.eclipse.epsilon.ewl.gmf.feature:default"/>
+<setEntry value="org.eclipse.epsilon.hutn.dependencies.feature:default"/>
+<setEntry value="org.eclipse.epsilon.hutn.feature:default"/>
 <setEntry value="org.eclipse.gef:default"/>
 <setEntry value="org.eclipse.gmf.runtime.notation:default"/>
 <setEntry value="org.eclipse.gmf.runtime.thirdparty:default"/>
 <setEntry value="org.eclipse.gmf:default"/>
-<setEntry value="org.eclipse.help:default"/>
 <setEntry value="org.eclipse.jdt:default"/>
-<setEntry value="org.eclipse.jgit.http.apache:default"/>
 <setEntry value="org.eclipse.jgit.ssh.apache:default"/>
 <setEntry value="org.eclipse.jgit:default"/>
 <setEntry value="org.eclipse.pde:default"/>
@@ -69,7 +91,10 @@
 <setEntry value="org.eclipse.rcp:default"/>
 <setEntry value="org.eclipse.sirius.properties.feature:default"/>
 <setEntry value="org.eclipse.sirius.runtime.ide.ui:default"/>
+<setEntry value="org.eclipse.sirius.runtime.ide.xtext:default"/>
 <setEntry value="org.eclipse.sirius.runtime:default"/>
+<setEntry value="org.eclipse.xtext.runtime:default"/>
+<setEntry value="org.eclipse.xtext.ui:default"/>
 </setAttribute>
 <booleanAttribute key="show_selected_only" value="false"/>
 <stringAttribute key="templateConfig" value="${target_home}/configuration/config.ini"/>

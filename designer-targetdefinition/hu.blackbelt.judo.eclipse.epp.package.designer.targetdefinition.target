@@ -12,6 +12,9 @@
 		  <repository location="https://nexus.judo.technology/repository/p2/judo-epp-common/4.14.0.20200201_030820_2182356_1_0_beta1"/>
 		  <unit id="org.eclipse.equinox.executable.feature.group" version="0.0.0"/>
 		  <unit id="org.eclipse.sirius.properties.feature.feature.group" version="0.0.0"/>
+		  <unit id="org.eclipse.sirius.runtime.ide.xtext.feature.group" version="0.0.0"/>
+		  <unit id="org.eclipse.xtext.runtime.feature.group" version="0.0.0"/>
+		  <unit id="org.eclipse.xtext.ui.feature.group" version="0.0.0"/>
 		  <unit id="org.eclipse.sdk.feature.group" version="0.0.0"/>
 		  <unit id="org.eclipse.license.feature.group" version="0.0.0"/>
 		  <unit id="org.eclipse.egit.feature.group" version="0.0.0"/>
