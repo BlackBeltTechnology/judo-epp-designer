@@ -40,9 +40,9 @@
 <setEntry value="hu.blackbelt.judo.meta.measure.feature:default"/>
 <setEntry value="hu.blackbelt.judo.platform.eclipse.feature:default"/>
 <setEntry value="net.mihai-nita.ansicon:default"/>
+<setEntry value="net.mihai-nita.externalfilter:default"/>
 <setEntry value="org.eclipse.draw2d:default"/>
 <setEntry value="org.eclipse.e4.rcp:default"/>
-<setEntry value="org.eclipse.egit:default"/>
 <setEntry value="org.eclipse.emf.codegen.ecore.ui:default"/>
 <setEntry value="org.eclipse.emf.codegen.ecore:default"/>
 <setEntry value="org.eclipse.emf.codegen.ui:default"/>
@@ -84,8 +84,6 @@
 <setEntry value="org.eclipse.gmf.runtime.thirdparty:default"/>
 <setEntry value="org.eclipse.gmf:default"/>
 <setEntry value="org.eclipse.jdt:default"/>
-<setEntry value="org.eclipse.jgit.ssh.apache:default"/>
-<setEntry value="org.eclipse.jgit:default"/>
 <setEntry value="org.eclipse.pde:default"/>
 <setEntry value="org.eclipse.platform:default"/>
 <setEntry value="org.eclipse.rcp:default"/>
