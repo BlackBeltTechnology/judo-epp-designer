@@ -51,6 +51,7 @@
         <epsilon-runtime-eclipse-version>1.2.0</epsilon-runtime-eclipse-version>
         <judo-tatami-version>1.0.0.20200305_130111_b2b45e6c_develop</judo-tatami-version>
         <judo-platform-eclipse-version>1.0.0.20200305_134340_895ade6_develop</judo-platform-eclipse-version>
+        <judo-meta-esm-version>1.1.0.20200305_151508_b5877a7_develop</judo-meta-esm-version>
     </properties>
     <prerequisites>
         <maven>3.5.0</maven>

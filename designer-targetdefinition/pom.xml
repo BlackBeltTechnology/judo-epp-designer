@@ -60,6 +60,12 @@
 									<value>$1${judo-tatami-version}"/&gt;</value>
 								</replacement>
 
+		                        <!-- ESM -->
+		                        <replacement>
+		                            <token>(judo-meta-esm\/)(.*)(\"\/&gt;)</token>
+		                            <value>$1${judo-meta-esm-version}"/&gt;</value>
+		                        </replacement>
+
 		                        <!-- Judo Platform Eclipse -->
 								<replacement>
 									<token>(judo-platform-eclipse\/)(.*)(\"\/&gt;)</token>
