@@ -55,8 +55,6 @@
 		  <repository location="https://nexus.judo.technology/repository/p2/judo-platform-eclipse/1.0.0.20200312_103941_09db18b_develop"/>
 		  <unit id="hu.blackbelt.judo.platform.eclipse.feature.feature.group" version="0.0.0"/>
 		  <unit id="hu.blackbelt.judo.platform.eclipse.feature.source.feature.group" version="0.0.0"/>
-		  <unit id="net.mihai-nita.ansicon.feature.group" version="0.0.0"/>
-		  <unit id="net.mihai-nita.externalfilter.feature.group" version="0.0.0"/>
 	  </location>
 
   </locations>
