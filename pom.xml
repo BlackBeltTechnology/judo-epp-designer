@@ -46,12 +46,12 @@
         <project-shortname>judo-epp-designer</project-shortname>
         <project-repositoryId>BlackBeltTechnology/judo-epp-designer</project-repositoryId>
 
-        <judo-eclipse-zulu-jdk-version>8.0.242.20200311_162529_34e7bb4_develop</judo-eclipse-zulu-jdk-version>
-        <judo-epp-common-version>4.14.0.20200312_092635_8fcf7f4_develop</judo-epp-common-version>
-        <epsilon-runtime-eclipse-version>1.2.1.20200312_082528_9c54b14_develop</epsilon-runtime-eclipse-version>
-        <judo-tatami-version>1.0.0.20200312_100151_b78a2582_develop</judo-tatami-version>
-        <judo-platform-eclipse-version>1.0.0.20200312_103941_09db18b_develop</judo-platform-eclipse-version>
-        <judo-meta-esm-version>1.1.0.20200312_083204_9f96fcb_develop</judo-meta-esm-version>
+        <judo-eclipse-zulu-jdk-version>8.0.242</judo-eclipse-zulu-jdk-version>
+        <judo-epp-common-version>4.14.0.20200201_030820_2182356_1_0_beta1</judo-epp-common-version>
+        <epsilon-runtime-eclipse-version>1.2.2</epsilon-runtime-eclipse-version>
+        <judo-tatami-version>1.0.0.20200317_000244_a38557c7_1_0_beta1</judo-tatami-version>
+        <judo-platform-eclipse-version>1.0.0.20200317_003636_e14787e_1_0_beta1</judo-platform-eclipse-version>
+        <judo-meta-esm-version>1.1.0.20200316_225155_5448ffe_1_0_beta1</judo-meta-esm-version>
     </properties>
     <prerequisites>
         <maven>3.5.0</maven>
