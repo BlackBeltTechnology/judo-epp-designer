@@ -9,7 +9,8 @@
 	  </location>
 
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <repository location="https://nexus.judo.technology/repository/p2/judo-epp-common/4.14.0.20200312_092635_8fcf7f4_develop"/>
+<!--		  <repository location="file:/Project/judo-ng/eclipse/judo-epp-common/common-site/target/repository/"/> -->
+		  <repository location="https://nexus.judo.technology/repository/p2/judo-epp-common/4.14.0.20200319_144930_bb746f9_develop"/>
 		  <unit id="org.eclipse.equinox.executable.feature.group" version="0.0.0"/>
 		  <unit id="org.eclipse.sirius.properties.feature.feature.group" version="0.0.0"/>
 		  <unit id="org.eclipse.sirius.runtime.ide.xtext.feature.group" version="0.0.0"/>
@@ -29,32 +30,30 @@
 		  <unit id="net.mihai-nita.externalfilter.feature.group" version="0.0.0"/>
 	  </location>
 
-	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-      	  <repository location="https://nexus.judo.technology/repository/p2/judo-tatami/1.0.0.20200316_210817_f8e1cec5_develop"/>
-		  <unit id="hu.blackbelt.judo.meta.esm.feature.feature.group" version="0.0.0"/>
-		  <unit id="hu.blackbelt.judo.jcl.ide.eclipse.feature.feature.group" version="0.0.0"/>
-		  <unit id="hu.blackbelt.judo.jql.ide.eclipse.feature.feature.group" version="0.0.0"/>
-		  <unit id="hu.blackbelt.judo.meta.expression.feature.feature.group" version="0.0.0"/>
-		  <unit id="hu.blackbelt.judo.meta.jcl.feature.feature.group" version="0.0.0"/>
-		  <unit id="hu.blackbelt.judo.meta.jql.feature.feature.group" version="0.0.0"/>
-		  <unit id="hu.blackbelt.judo.meta.measure.feature.feature.group" version="0.0.0"/>
-	  </location>
-
       <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
   		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-esm/1.1.0.20200316_200953_3d2f84e_develop"/>
           <unit id="hu.blackbelt.judo.meta.esm.designer.feature.feature.group" version="0.0.0"/>
       </location>
 
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <repository location="https://nexus.judo.technology/repository/p2/epsilon-runtime-eclipse/1.2.2"/>
+<!--		  <repository location="file:/Project/judo-ng/eclipse/judo-platform-eclipse/site/target/repository/"/> -->
+		  <repository location="https://nexus.judo.technology/repository/p2/judo-platform-eclipse/1.0.0.20200319_163751_c6c5a3e_develop"/>
 		  <unit id="hu.blackbelt.epsilon.runtime.feature.feature.group" version="0.0.0"/>
-	  </location>
-
-	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <!-- <repository location="file:/Project/judo-ng/eclipse/judo-platform-eclipse/1.0.0.20200316_214348_f404b4e_develop"/> -->
-		  <repository location="https://nexus.judo.technology/repository/p2/judo-platform-eclipse/1.0.0.20200316_214348_f404b4e_develop"/>
 		  <unit id="hu.blackbelt.judo.platform.eclipse.feature.feature.group" version="0.0.0"/>
 		  <unit id="hu.blackbelt.judo.platform.eclipse.feature.source.feature.group" version="0.0.0"/>
+		  <unit id="hu.blackbelt.judo.meta.esm.feature.feature.group" version="0.0.0"/>
+		  <unit id="hu.blackbelt.judo.jcl.ide.eclipse.feature.feature.group" version="0.0.0"/>
+		  <unit id="hu.blackbelt.judo.jql.ide.eclipse.feature.feature.group" version="0.0.0"/>
+		  <unit id="hu.blackbelt.judo.meta.expression.feature.feature.group" version="0.0.0"/>
+		  <unit id="hu.blackbelt.judo.meta.expression.builder.jql.feature.feature.group" version="0.0.0"/>
+		  <unit id="hu.blackbelt.judo.meta.expression.builder.jql.feature.feature.group" version="0.0.0"/>
+		  <unit id="hu.blackbelt.judo.meta.expression.adapter.esm.feature.feature.group" version="0.0.0"/>
+		  <unit id="hu.blackbelt.judo.meta.jcl.feature.feature.group" version="0.0.0"/>
+		  <unit id="hu.blackbelt.judo.meta.jql.feature.feature.group" version="0.0.0"/>
+		  <unit id="hu.blackbelt.judo.meta.jcl.ide.feature.feature.group" version="0.0.0"/>
+		  <unit id="hu.blackbelt.judo.meta.jql.ide.feature.feature.group" version="0.0.0"/>
+		  <unit id="hu.blackbelt.judo.meta.script.feature.feature.group" version="0.0.0"/>
+		  <unit id="hu.blackbelt.judo.meta.measure.feature.feature.group" version="0.0.0"/>
 	  </location>
 
   </locations>
