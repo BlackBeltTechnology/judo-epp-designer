@@ -58,9 +58,14 @@ build:
       cache_repo: true
 
     - script:
+      name: Store version
+      code: |-
+              echo "${VERSION_NUMBER}" > ${WERCKER_ROOT}/version
+
+    - script:
       name: Remove artifacts to avoid store maximum size error
       code: |-
-          rm -rf ${WERCKER_ROOT}/designer-product/target/
+              rm -rf ${WERCKER_ROOT}/designer-product/target/
 
 #  after-steps:
 #    - mbrevda/github-status:
@@ -244,6 +249,50 @@ release:
              git push origin --tags
 
     - script:
+      name: Store version
+      code: |-
+             echo "${VERSION_FROM_POM_BASE_VERSION}" > ${WERCKER_ROOT}/version
+
+
+    - script:
       name: Remove artifacts to avoid store maximum size error
       code: |-
-          rm -rf ${WERCKER_ROOT}/designer-product/target/
+             rm -rf ${WERCKER_ROOT}/designer-product/target/
+
+upload:
+  steps:
+
+    - script:
+      name: Load version number
+      code: |-
+             export VERSION=$(cat ${WERCKER_ROOT}/version)
+
+    - add-to-known_hosts:
+      hostname: $DOWNLOAD_SITE_HOST
+      fingerprint: $DOWNLOAD_SITE_FINGERPRINT
+
+    - script:
+      name: Save SSH key
+      code: |-
+             echo "${DOWNLOAD_SITE_KEY}" | base64 -d > $HOME/.ssh/id_rsa
+             chmod 600 $HOME/.ssh/id_rsa
+
+    - script:
+      name: Download binaries from P2
+      code: |-
+             mkdir ${WERCKER_ROOT}/dist
+             curl ${JUDONG_P2_DOWNSTREAM}/judo-epp-designer/$VERSION/judo-designer_${VERSION}-linux.gtk.x86_64.tar.gz    -o ${WERCKER_ROOT}/dist/judo-designer_${RELEASE_CHANEL}-linux.gtk.x86_64.tar.gz
+             curl ${JUDONG_P2_DOWNSTREAM}/judo-epp-designer/$VERSION/judo-designer_${VERSION}-linux.gtk.x86_64_all.deb   -o ${WERCKER_ROOT}/dist/judo-designer_${RELEASE_CHANEL}-linux.gtk.x86_64_all.deb
+             curl ${JUDONG_P2_DOWNSTREAM}/judo-epp-designer/$VERSION/judo-designer_${VERSION}-macosx.cocoa.x86_64.tar.gz -o ${WERCKER_ROOT}/dist/judo-designer_${RELEASE_CHANEL}-macosx.cocoa.x86_64.tar.gz
+             curl ${JUDONG_P2_DOWNSTREAM}/judo-epp-designer/$VERSION/judo-designer_${VERSION}-win32.win32.x86_64.exe     -o ${WERCKER_ROOT}/dist/judo-designer_${RELEASE_CHANEL}-win32.win32.x86_64.exe
+             curl ${JUDONG_P2_DOWNSTREAM}/judo-epp-designer/$VERSION/judo-designer_${VERSION}-win32.win32.x86_64.zip     -o ${WERCKER_ROOT}/dist/judo-designer_${RELEASE_CHANEL}-win32.win32.x86_64.zip
+
+    - script:
+      name: Upload binaries
+      code: |-
+             scp -r ${WERCKER_ROOT}/dist/* ${DOWNLOAD_SITE_USER}@${DOWNLOAD_SITE_HOST}:~/public_html/designer/${RELEASE_CHANEL}/
+
+    - script:
+      name: Remove artifacts to avoid store maximum size error
+      code: |-
+             rm -rf ${WERCKER_ROOT}/dist/
