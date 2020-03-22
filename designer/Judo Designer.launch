@@ -5,6 +5,7 @@
 <setEntry value="org.apache.batik.css:1.11.0.v20190515-0436:default:false:default:default"/>
 <setEntry value="org.apache.batik.util:1.11.0.v20190515-0436:default:false:default:default"/>
 <setEntry value="org.eclipse.e4.ui.css.core:0.12.900.v20191106-1716:default:false:default:default"/>
+<setEntry value="org.slf4j.api:1.7.2.v20121108-1250:default:true:default:default"/>
 </setAttribute>
 <booleanAttribute key="append.args" value="true"/>
 <booleanAttribute key="askclear" value="true"/>
@@ -17,6 +18,7 @@
 <booleanAttribute key="clearwslog" value="false"/>
 <stringAttribute key="configLocation" value="${workspace_loc}/.metadata/.plugins/org.eclipse.pde.core/Judo Designer"/>
 <booleanAttribute key="default" value="false"/>
+<setAttribute key="deselected_workspace_bundles"/>
 <stringAttribute key="featureDefaultLocation" value="workspace"/>
 <stringAttribute key="featurePluginResolution" value="workspace"/>
 <booleanAttribute key="includeOptional" value="true"/>
@@ -34,10 +36,15 @@
 <setEntry value="hu.blackbelt.judo.jql.ide.eclipse.feature:default"/>
 <setEntry value="hu.blackbelt.judo.meta.esm.designer.feature:default"/>
 <setEntry value="hu.blackbelt.judo.meta.esm.feature:default"/>
+<setEntry value="hu.blackbelt.judo.meta.expression.adapter.esm.feature:default"/>
+<setEntry value="hu.blackbelt.judo.meta.expression.builder.jql.feature:default"/>
 <setEntry value="hu.blackbelt.judo.meta.expression.feature:default"/>
 <setEntry value="hu.blackbelt.judo.meta.jcl.feature:default"/>
+<setEntry value="hu.blackbelt.judo.meta.jcl.ide.feature:default"/>
 <setEntry value="hu.blackbelt.judo.meta.jql.feature:default"/>
+<setEntry value="hu.blackbelt.judo.meta.jql.ide.feature:default"/>
 <setEntry value="hu.blackbelt.judo.meta.measure.feature:default"/>
+<setEntry value="hu.blackbelt.judo.meta.script.feature:default"/>
 <setEntry value="hu.blackbelt.judo.platform.eclipse.feature:default"/>
 <setEntry value="net.mihai-nita.ansicon:default"/>
 <setEntry value="net.mihai-nita.externalfilter:default"/>
@@ -93,6 +100,16 @@
 <setEntry value="org.eclipse.sirius.runtime:default"/>
 <setEntry value="org.eclipse.xtext.runtime:default"/>
 <setEntry value="org.eclipse.xtext.ui:default"/>
+</setAttribute>
+<setAttribute key="selected_target_bundles">
+<setEntry value="org.slf4j.api@default:default"/>
+</setAttribute>
+<setAttribute key="selected_workspace_bundles">
+<setEntry value="hu.blackbelt.judo.eclipse.epp.package.designer.templatemodel.default@default:default"/>
+<setEntry value="hu.blackbelt.judo.eclipse.epp.package.designer.templatemodel.empty@default:default"/>
+<setEntry value="hu.blackbelt.judo.eclipse.epp.package.designer.wizard@default:default"/>
+<setEntry value="hu.blackbelt.judo.eclipse.epp.package.designer@default:default"/>
+<setEntry value="hu.blackbelt.judo.platform.eclipse.runtime@default:default"/>
 </setAttribute>
 <booleanAttribute key="show_selected_only" value="false"/>
 <stringAttribute key="templateConfig" value="${target_home}/configuration/config.ini"/>
