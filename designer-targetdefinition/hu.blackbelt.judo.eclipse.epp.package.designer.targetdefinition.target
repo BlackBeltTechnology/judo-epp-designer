@@ -36,8 +36,8 @@
       </location>
 
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-<!--		  <repository location="file:/Project/judo-ng/eclipse/judo-platform-eclipse/1.0.0.20200329_053031_64ebf8c_1_0_beta1"/> -->
-		  <repository location="https://nexus.judo.technology/repository/p2/judo-platform-eclipse/1.0.0.20200329_053031_64ebf8c_1_0_beta1"/>
+<!--		  <repository location="file:/Project/judo-ng/eclipse/judo-platform-eclipse/1.0.0.20200329_064431_68674a5_1_0_beta1"/> -->
+		  <repository location="https://nexus.judo.technology/repository/p2/judo-platform-eclipse/1.0.0.20200329_064431_68674a5_1_0_beta1"/>
 		  <unit id="hu.blackbelt.epsilon.runtime.feature.feature.group" version="0.0.0"/>
 		  <unit id="hu.blackbelt.judo.platform.eclipse.feature.feature.group" version="0.0.0"/>
 		  <unit id="hu.blackbelt.judo.platform.eclipse.feature.source.feature.group" version="0.0.0"/>
