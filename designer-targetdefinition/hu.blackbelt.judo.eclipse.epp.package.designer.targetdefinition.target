@@ -31,6 +31,7 @@
 	  </location>
 
       <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
+<!--		  <repository location="file:/Users/robson/Project/judo-ng/models/judo-meta-esm/site/target/repository/"/> -->
   		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-esm/1.1.0.20200320_082437_c02dfda_develop"/>
           <unit id="hu.blackbelt.judo.meta.esm.designer.feature.feature.group" version="0.0.0"/>
       </location>
