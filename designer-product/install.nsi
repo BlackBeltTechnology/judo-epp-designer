@@ -23,7 +23,7 @@ Name "${APPNAME} ${DATE}"
 
 ChangeUI all "${NSISDIR}\Contrib\UIs\sdbarker_tiny.exe"
 
-Icon "${NSISDIR}\Contrib\Graphics\Icons\orange-install.ico"
+Icon "judo-icon.ico"
 # ShowInstDetails nevershow
 InstProgressFlags smooth
 
