@@ -47,7 +47,6 @@
 <setEntry value="hu.blackbelt.judo.meta.script.feature:default"/>
 <setEntry value="hu.blackbelt.judo.platform.eclipse.feature:default"/>
 <setEntry value="net.mihai-nita.ansicon:default"/>
-<setEntry value="net.mihai-nita.externalfilter:default"/>
 <setEntry value="org.eclipse.draw2d:default"/>
 <setEntry value="org.eclipse.e4.rcp:default"/>
 <setEntry value="org.eclipse.emf.codegen.ecore.ui:default"/>
