@@ -1,0 +1,15 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Judo Designer test
+Bundle-SymbolicName: hu.blackbelt.judo.eclipse.epp.designer.uitest;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Bundle-ActivationPolicy: lazy
+Bundle-Vendor: BlackBelt
+Bundle-RequiredExecutionEnvironment: JavaSE-1.8
+Require-Bundle: org.eclipse.swtbot.go,
+ org.eclipse.swtbot.junit4_x,
+ org.eclipse.swtbot.swt.finder,
+ org.eclipse.swtbot.go,
+ org.eclipse.swtbot.eclipse.gef.finder,
+ org.eclipse.jdt.junit4.runtime;bundle-version="1.1.1100"
+Automatic-Module-Name: hu.blackbelt.judo.eclipse.epp.designer.uitest
