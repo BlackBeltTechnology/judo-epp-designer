@@ -31,30 +31,19 @@ public class EntityCreationTest {
 		bot.viewByTitle("Package Explorer").show();
 		bot.perspectiveByLabel("Modeling").activate();
 		bot.menu("File").menu("New").menu("Modeling Project").click();
-		bot.sleep(5000);
 		bot.textWithLabel("&Project name:").setText("test");
 		bot.sleep(1000);
 		bot.button("Finish").click();
-		bot.sleep(500);
 		bot.viewByTitle("Model Explorer").show();
 		bot.tree().getTreeItem("test").contextMenu("New").menu("Other...").click();
-		bot.sleep(500);
 		bot.tree().getTreeItem("Other").expand().getNode("EMF Model").select();
-		bot.sleep(500);
 		bot.button("Next >").click();
-		bot.sleep(500);
 		bot.textWithLabel("&File name:").setText("TestModel.model");
-		bot.sleep(500);
 		bot.button("Browse...", 1).click();
-		bot.sleep(500);
 		bot.table().select("http://blackbelt.hu/judo/meta/esm");
-		bot.sleep(500);
 		bot.table().getTableItem("http://blackbelt.hu/judo/meta/esm").doubleClick();
-		bot.sleep(500);
 		bot.comboBox().setSelection("Model");
-		bot.sleep(1000);
 		bot.button("Finish").click();
-		bot.sleep(1000);
 		bot.viewByTitle("Model Explorer").show();
 		bot.tree().getTreeItem("test").expand().getNode("TestModel.model").expand().getNode("Model").select();
 		bot.tree().contextMenu("New Representation").menu("Other...").click();
@@ -64,7 +53,6 @@ public class EntityCreationTest {
 		bot.editorByTitle("new EntityType Diagram").show();
 		bot.viewByTitle("Properties").show();
 		bot.styledText(1).setText("TestModel");
-		bot.sleep(1000);
 		bot.editorByTitle("new EntityType Diagram").show();
 		SWTBotGefEditor editor = bot.gefEditor("new EntityType Diagram"); // editor must be already open
 		editor.activateTool("Entity");
