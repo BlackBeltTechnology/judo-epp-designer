@@ -23,6 +23,9 @@
             id="hu.blackbelt.judo.eclipse.epp.package.designer.wizard.judowizardfortoolbar"
             project="true"
             name="New Judo Project">
+            <description>
+                Create new Judo Project
+            </description>
       </wizard>
    </extension>
 
