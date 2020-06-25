@@ -1,18 +1,21 @@
 package hu.blackbelt.judo.eclipse.epp.designer.wizard;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileWriter;
+import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IFolder;
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IResource;
+import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.emf.common.command.Command;
 import org.eclipse.emf.common.util.URI;
@@ -39,159 +42,143 @@ import org.eclipse.sirius.viewpoint.description.Viewpoint;
 
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
+import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport.EsmValidationException;
 
 @SuppressWarnings("restriction")
 public class JudoProjectCreator {
 
 	private IProject project;
-	private IFolder modelFolder;
+	private IProgressMonitor progressMonitor;
+	private ProjectCreationData data;
 
-	public void createProject(
-			final IWizardContainer wizardContainer,
-			final String projectName, 
-			final Model templateModel, 
-			final Boolean demoAccessPoint, 
-			final String groupID,
-			final String artifactID,
-			final IProgressMonitor monitor) throws Exception {
+	public JudoProjectCreator(IWizardContainer container, IProgressMonitor progressMonitor, ProjectCreationData data) {
+		this.progressMonitor = progressMonitor;
+		this.data = data;
+	}
 
+	public void createProject() throws Exception {
 		try {
-			/*
-			 * Create project
-			 */
-			project = ModelingProjectManager.INSTANCE.createNewModelingProject(projectName, null, true, monitor);
-            ModelingProject nature = (ModelingProject) project.getNature(ModelingProject.NATURE_ID);
-			project.open(monitor);
-
-			/*
-			 * Create folder: /model
-			 */
-			modelFolder = project.getFolder("model");
-			modelFolder.create(true, true, monitor);
-
-			/*
-			 * Create file: projectName.model
-			 */	
-			URI modelUri = URI.createPlatformResourceURI(modelFolder.getFullPath().append(projectName + ".model").toString(), true);
-			
-			EsmModelResourceSupport esmModel = EsmModelResourceSupport.esmModelResourceSupportBuilder()
-					 .uri(modelUri)
-					 .build();			
-
-			
-			Model newTemplateModel = EcoreUtil.copy(templateModel);			
-			newTemplateModel.setName(projectName);
-			newTemplateModel.setDemoAccessPoint(demoAccessPoint);
-
-			esmModel.addContent(newTemplateModel);
-			
-			esmModel.saveEsm();
-			
-			/************************************/
-
-			/*
-			 * Get the project related URI
-			 */
-			Session session = nature.getSession();
-			
-			/*
-			 * Add resource to representation as semantic resource to session
-			 */
-			AddSemanticResourceCommand addCommandToSession = new AddSemanticResourceCommand(session, modelUri, monitor );
-			session.getTransactionalEditingDomain().getCommandStack().execute(addCommandToSession);
-			session.save(monitor);
-
-
-			/*
-			 * Find and add viewpoint
-			 */
-			Set<Viewpoint> availableViewpoints = ViewpointSelection.getViewpoints("model");
-			if(availableViewpoints.isEmpty())
-				throw new Exception("Could not found viewport for model file extension ");
-
-			Set<Viewpoint> viewpoints = new HashSet<Viewpoint>();
-			for(Viewpoint p : availableViewpoints)
-				viewpoints.add(SiriusResourceHelper.getCorrespondingViewpoint(session, p));
-
-			ViewpointSelection.Callback callback = new ViewpointSelectionCallbackWithConfimation();
-			 
-			RecordingCommand command = new ChangeViewpointSelectionCommand(
-					session,
-					callback,
-					viewpoints,
-					new HashSet<Viewpoint>(), 
-					true, 
-					monitor);
-			TransactionalEditingDomain domain = session.getTransactionalEditingDomain();
-			domain.getCommandStack().execute(command);
-
-			EObject rootObject = session.getSemanticResources().iterator().next().getContents().get(0);
-
-			/*
-			 * Create representation
-			 */
-			Collection<RepresentationDescription> descriptions = 
-					DialectManager.INSTANCE.getAvailableRepresentationDescriptions(session.getSelectedViewpoints(false),  
-							rootObject );
-			
-			if(descriptions.isEmpty())
-				throw new Exception("Could not found representation description for object: " + rootObject);
-			
-			// TODO: Select by name
-			RepresentationDescription description = descriptions.iterator().next();
-
-			DialectManager viewpointDialectManager = DialectManager.INSTANCE;
-			Command createViewCommand = new CreateRepresentationCommand(
-					session,
-					description,
-					rootObject,
-					projectName, 
-					monitor);
-			 
-			session.getTransactionalEditingDomain().getCommandStack().execute(createViewCommand);
-
-			SessionManager.INSTANCE.notifyRepresentationCreated(session);
-			
-			/*
-			 * Add pom.xml 
-			 */
-			if(groupID != null && artifactID != null) {
-				
-				// Note: this is just a demo to see if it's working
-				IFile pomxml = project.getFile("pom.xml"); // init eclipse file
-				File pomxmlfile = new File("pom.temp"); // prep file
-				
-				FileWriter fileWriter = new FileWriter(pomxmlfile);
-				fileWriter.append(String.format(""
-						+ "<groupID>%s</groupID>\n"
-						+ "<artifactID>%s</artifactID>", 
-						groupID, artifactID));
-				fileWriter.close();
-				
-				pomxml.create(new FileInputStream(pomxmlfile), true, monitor); // create eclipse file with prep file's content
-				pomxmlfile.delete(); // delete temp prep file
-			}
-
-			/*
-			 * Open editor
-			 */
-			DRepresentation myDiagramRepresentation = viewpointDialectManager.getRepresentations(description, session).iterator().next();
-			DialectUIManager dialectUIManager = DialectUIManager.INSTANCE;
-				dialectUIManager.openEditor(
-						session,
-						myDiagramRepresentation,
-						monitor);
-
-			/*
-			 * save session and refresh workspace
-			 */
-			session.save(monitor);
-			project.refreshLocal(IResource.DEPTH_INFINITE, monitor);
-			
+			Session session = createModelingProject();
+			IFolder folder = createFolder();
+			createPom();
+			URI modelUri = createEsmModelFile(folder);
+			addResourceToRepresentation(modelUri, session);
+			findAndAddViewpoint(session);
+			RepresentationDescription description = createRepresentation(session);
+			openEditor(session, description);
+			saveSessionAndRefresh(session);
 		} catch (Exception e) {
 			project.delete(true, null);
 			project = null;
 			throw e;
 		}
-	}	
+	}
+
+	private void saveSessionAndRefresh(Session session) throws CoreException {
+		session.save(progressMonitor);
+		project.refreshLocal(IResource.DEPTH_INFINITE, progressMonitor);
+	}
+
+	private void openEditor(Session session, RepresentationDescription description) {
+		DialectManager viewpointDialectManager = DialectManager.INSTANCE;
+		DRepresentation myDiagramRepresentation = viewpointDialectManager.getRepresentations(description, session)
+				.iterator().next();
+		DialectUIManager dialectUIManager = DialectUIManager.INSTANCE;
+		dialectUIManager.openEditor(session, myDiagramRepresentation, progressMonitor);
+	}
+
+	private RepresentationDescription createRepresentation(Session session) throws Exception {
+		EObject rootObject = session.getSemanticResources().iterator().next().getContents().get(0);
+		Collection<RepresentationDescription> descriptions = DialectManager.INSTANCE
+				.getAvailableRepresentationDescriptions(session.getSelectedViewpoints(false), rootObject);
+		if (descriptions.isEmpty()) {
+			throw new Exception("Could not found representation description for object: " + rootObject);
+		}
+
+		// TODO: Select by name
+		RepresentationDescription description = descriptions.iterator().next();
+
+		Command createViewCommand = new CreateRepresentationCommand(session, description, rootObject,
+				data.getProjectName(), progressMonitor);
+
+		session.getTransactionalEditingDomain().getCommandStack().execute(createViewCommand);
+
+		SessionManager.INSTANCE.notifyRepresentationCreated(session);
+		return description;
+	}
+
+	private void findAndAddViewpoint(Session session) throws Exception {
+		Set<Viewpoint> availableViewpoints = ViewpointSelection.getViewpoints("model");
+		if (availableViewpoints.isEmpty()) {
+			throw new Exception("Could not found viewport for model file extension ");
+		}
+		Set<Viewpoint> viewpoints = new HashSet<Viewpoint>();
+		for (Viewpoint p : availableViewpoints) {
+			viewpoints.add(SiriusResourceHelper.getCorrespondingViewpoint(session, p));
+		}
+
+		ViewpointSelection.Callback callback = new ViewpointSelectionCallbackWithConfimation();
+		RecordingCommand command = new ChangeViewpointSelectionCommand(session, callback, viewpoints,
+				new HashSet<Viewpoint>(), true, progressMonitor);
+		TransactionalEditingDomain domain = session.getTransactionalEditingDomain();
+		domain.getCommandStack().execute(command);
+	}
+
+	private void addResourceToRepresentation(URI modelUri, Session session) {
+		AddSemanticResourceCommand addCommandToSession = new AddSemanticResourceCommand(session, modelUri,
+				progressMonitor);
+		session.getTransactionalEditingDomain().getCommandStack().execute(addCommandToSession);
+		session.save(progressMonitor);
+	}
+
+	private IFolder createFolder() throws CoreException {
+		IFolder folder = project.getFolder("model");
+		folder.create(true, true, progressMonitor);
+		return folder;
+	}
+
+	private Session createModelingProject() throws CoreException {
+		project = ModelingProjectManager.INSTANCE.createNewModelingProject(data.getProjectName(), null, true,
+				progressMonitor);
+		ModelingProject nature = (ModelingProject) project.getNature(ModelingProject.NATURE_ID);
+		project.open(progressMonitor);
+		return nature.getSession();
+	}
+
+	private URI createEsmModelFile(IFolder modelFolder) throws IOException, EsmValidationException {
+		URI modelUri = URI.createPlatformResourceURI(
+				modelFolder.getFullPath().append(modelFileName()).toString(), true);
+
+		EsmModelResourceSupport esmModel = EsmModelResourceSupport.esmModelResourceSupportBuilder().uri(modelUri)
+				.build();
+
+		Model newModel = EcoreUtil.copy(data.getTemplateModel());
+		newModel.setName(data.getProjectName());
+		newModel.setDemoAccessPoint(data.getDemoAccessPoint());
+
+		esmModel.addContent(newModel);
+
+		esmModel.saveEsm();
+		return modelUri;
+	}
+
+	private String modelFileName() {
+		return data.getProjectName() + ".model";
+	}
+
+	private void createPom()
+			throws IOException, CoreException, FileNotFoundException {
+		if (data.getGroupId() != null && data.getArtifactId() != null) {
+			InputStream templateStream = getClass().getResourceAsStream("/pom-template/pom.xml.template");
+			String templateString = new BufferedReader(new InputStreamReader(templateStream)).lines().collect(Collectors.joining(System.lineSeparator()));
+			templateString = templateString.replaceAll("__groupId__", data.getGroupId());
+			templateString = templateString.replaceAll("__artifactId__", data.getArtifactId());
+			templateString = templateString.replaceAll("__version__", "1.0.0-SNAPSHOT");
+			templateString = templateString.replaceAll("__modelFile__", "model/"+modelFileName());
+			templateString = templateString.replaceAll("__modelName__", data.getProjectName());
+
+			IFile generatedFile = project.getFile("pom.xml");
+			generatedFile.create(new ByteArrayInputStream(templateString.getBytes()), true, progressMonitor); 			
+		}
+	}
 }
