@@ -1,9 +1,15 @@
 package hu.blackbelt.judo.eclipse.epp.designer.wizard;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
 
+import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IFolder;
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IResource;
@@ -40,12 +46,13 @@ public class JudoProjectCreator {
 	private IProject project;
 	private IFolder modelFolder;
 
-	//public void createProject(IWizardContainer wizardContainer, final String projectName, final Model templateModel, IProgressMonitor monitor) throws Exception {
 	public void createProject(
 			final IWizardContainer wizardContainer,
 			final String projectName, 
 			final Model templateModel, 
 			final Boolean demoAccessPoint, 
+			final String groupID,
+			final String artifactID,
 			final IProgressMonitor monitor) throws Exception {
 
 		try {
@@ -144,6 +151,26 @@ public class JudoProjectCreator {
 			session.getTransactionalEditingDomain().getCommandStack().execute(createViewCommand);
 
 			SessionManager.INSTANCE.notifyRepresentationCreated(session);
+			
+			/*
+			 * Add pom.xml 
+			 */
+			if(groupID != null && artifactID != null) {
+				
+				// Note: this is just a demo to see if it's working
+				IFile pomxml = project.getFile("pom.xml"); // init eclipse file
+				File pomxmlfile = new File("pom.temp"); // prep file
+				
+				FileWriter fileWriter = new FileWriter(pomxmlfile);
+				fileWriter.append(String.format(""
+						+ "<groupID>%s</groupID>\n"
+						+ "<artifactID>%s</artifactID>", 
+						groupID, artifactID));
+				fileWriter.close();
+				
+				pomxml.create(new FileInputStream(pomxmlfile), true, monitor); // create eclipse file with prep file's content
+				pomxmlfile.delete(); // delete temp prep file
+			}
 
 			/*
 			 * Open editor

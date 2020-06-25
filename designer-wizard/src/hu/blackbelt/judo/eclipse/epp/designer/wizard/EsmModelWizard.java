@@ -45,10 +45,12 @@ public class EsmModelWizard extends Wizard implements INewWizard {
 	@SuppressWarnings("restriction")
 	@Override
 	public boolean performFinish() {
-			String projectName = pageOne.getProjectName();
-			Model selectedModel = pageOne.getSelectedModel();
-			IWizardContainer container = getContainer();
-			Boolean demoAccessPoint = pageOne.getAccessPoint();
+			final String projectName = pageOne.getProjectName();
+			final Model selectedModel = pageOne.getSelectedModel();
+			final IWizardContainer container = getContainer();
+			final Boolean demoAccessPoint = pageOne.getAccessPoint();
+			final String groupID = pageOne.getGroupdID();
+			final String artifactID = pageOne.getArtifactID();
 
 			try {
 				getContainer().run(true, true, new IRunnableWithProgress() {
@@ -60,6 +62,8 @@ public class EsmModelWizard extends Wizard implements INewWizard {
 				    				  projectName,
 				    				  selectedModel,
 				    				  demoAccessPoint,
+				    				  groupID,
+				    				  artifactID,
 				    				  monitor);
 				    	  } catch (Exception e) {
 							Activator.log.error(e, "Error on project create (creator): ");
