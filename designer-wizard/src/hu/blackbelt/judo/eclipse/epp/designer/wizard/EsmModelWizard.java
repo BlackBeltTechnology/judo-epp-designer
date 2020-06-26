@@ -50,7 +50,6 @@ public class EsmModelWizard extends Wizard implements INewWizard {
 		IWizardContainer container = getContainer();
 		Boolean demoAccessPoint = pageOne.getAccessPoint();
 		String groupId = pageOne.getGroupdID();
-		String artifactId = pageOne.getArtifactID();
 
 		try {
 			getContainer().run(true, true, new IRunnableWithProgress() {
@@ -58,7 +57,7 @@ public class EsmModelWizard extends Wizard implements INewWizard {
 					try {
 						ProjectCreationData data = new ProjectCreationData.Builder().withProjectName(projectName)
 								.withTemplateModel(selectedModel).withDemoAccessPoint(demoAccessPoint)
-								.withGroupId(groupId).withArtifactId(artifactId).build();
+								.withGroupId(groupId).withArtifactId(projectName).build();
 						JudoProjectCreator jpc = new JudoProjectCreator(container, monitor, data);
 						jpc.createProject();
 					} catch (Exception e) {

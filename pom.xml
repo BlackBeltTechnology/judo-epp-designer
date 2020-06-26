@@ -50,6 +50,7 @@
         <judo-epp-common-version>4.14.0.20200319_144930_bb746f9_develop</judo-epp-common-version>
         <judo-platform-eclipse-version>1.0.0.20200619_224528_6ca0a91_develop</judo-platform-eclipse-version>
         <judo-meta-esm-version>1.1.0.20200619_155210_ec4f76d_develop</judo-meta-esm-version>
+        <judo-tatami-version>1.1.0.20200616_094727_d561e145_develop</judo-tatami-version>
     </properties>
     <prerequisites>
         <maven>3.5.0</maven>

@@ -52,9 +52,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 	private Text projectNameText;
 	private ComboViewer projectTemplateCombo;
 	private Button accessPointCheckBox;
-	private Button addPomXmlCheckBox;
 	private Text groupIDText;
-	private Text artifactIDText;
 
 	private Model selectedModel;
 
@@ -140,18 +138,6 @@ public class EsmModelWizardPageOne extends WizardPage {
 		}
 
 		/*
-		 * 				--
-		 * add pom.xml |  |
-		 * 				--
-		 */
-		new Label(container, SWT.NONE);
-		new Label(container, SWT.NONE);
-		new Label(container, SWT.NONE);
-		addPomXmlCheckBox = new Button(container, SWT.CHECK);
-		addPomXmlCheckBox.setText("Add pom.xml");
-		addPomXmlCheckBox.setSelection(false);
-		
-		/*
 		 *           |--------------------| 
 		 * Group ID: | group ID           | 
 		 *           |--------------------|
@@ -160,10 +146,10 @@ public class EsmModelWizardPageOne extends WizardPage {
 		groupIDLabel.setText("Group ID:");
 		
 		groupIDText = new Text(container, SWT.BORDER);
-		groupIDText.setEnabled(false);
+		groupIDText.setEnabled(true);
 		groupIDText.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
 		groupIDText.setText("com.example");
-		//groupIDText.setToolTipText(TODO);
+		groupIDText.setToolTipText("Group ID of the Maven artifacts generated from the model.");
 		groupIDText.addKeyListener(new KeyListener() {
 			@Override
 			public void keyPressed(KeyEvent e) { }
@@ -174,31 +160,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 				setPageComplete(validGroupId);
 			}
 		});
-		
-		/*
-		 *              |--------------------| 
-		 * Artifact ID: | artifact ID        | 
-		 *              |--------------------|
-		 */
-		Label artifactIDLabel = new Label(container, SWT.NONE);
-		artifactIDLabel.setText("Artifact ID:");
-		
-		artifactIDText = new Text(container, SWT.BORDER);
-		artifactIDText.setEnabled(false);
-		artifactIDText.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
-		artifactIDText.setText(projectNameText.getText());
-		//artifactIDText.setToolTipText(TODO);
-		artifactIDText.addKeyListener(new KeyListener() {
-			@Override
-			public void keyPressed(KeyEvent e) { }
-			@Override
-			public void keyReleased(KeyEvent e) {
-				boolean validGroupId = validateModelName(artifactIDText.getText());
-				artifactIDText.setForeground(validGroupId ? null : new Color(Display.getCurrent(), 255, 0, 0));
-				setPageComplete(validGroupId);
-			}
-		});
-		
+			
 		projectNameText.addKeyListener(new KeyListener() {
 			@Override
 			public void keyPressed(KeyEvent e) { }
@@ -206,25 +168,9 @@ public class EsmModelWizardPageOne extends WizardPage {
 			public void keyReleased(KeyEvent e) {
 				boolean validName = validateModelName(projectNameText.getText());
 				projectNameText.setForeground(validName ? null : new Color(Display.getCurrent(), 255, 0, 0));
-				if(validName)
-					artifactIDText.setText(projectNameText.getText());
 				setPageComplete(validName);
 			}
 		});
-				
-		addPomXmlCheckBox.addSelectionListener(new SelectionListener() {	
-			@Override
-			public void widgetSelected(SelectionEvent e) {
-				groupIDLabel.setEnabled(addPomXmlCheckBox.getSelection());
-				groupIDText.setEnabled(addPomXmlCheckBox.getSelection());
-				artifactIDLabel.setEnabled(addPomXmlCheckBox.getSelection());
-				artifactIDText.setEnabled(addPomXmlCheckBox.getSelection());
-			}
-			
-			@Override
-			public void widgetDefaultSelected(SelectionEvent e) { }
-		});
-		
 				
 		/*
 		 * 					--
@@ -263,13 +209,9 @@ public class EsmModelWizardPageOne extends WizardPage {
 	}
 	
 	public String getGroupdID() {
-		return addPomXmlCheckBox.getSelection() ? groupIDText.getText() : null;
+		return groupIDText.getText();
 	}
 	
-	public String getArtifactID() {
-		return addPomXmlCheckBox.getSelection() ? artifactIDText.getText() : null;
-	}
-
 	//////////////////////////
 	//    HELPER METHODS    //
 	//////////////////////////

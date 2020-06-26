@@ -7,9 +7,9 @@
     <version>__version__</version>
 
     <properties>
-        <judo-tatami-version>1.1.0-SNAPSHOT</judo-tatami-version>
         <modelFile>__modelFile__</modelFile>
         <modelName>__modelName__</modelName>
+        <judo-tatami-version>${judo-tatami-version}</judo-tatami-version>
     </properties>
 
     <build>
@@ -25,7 +25,7 @@
                             <goal>copy-resources</goal>
                         </goals>
                         <configuration>
-                            <outputDirectory>${basedir}/target/classes</outputDirectory>
+                            <outputDirectory>\${basedir}/target/classes</outputDirectory>
                             <resources>
                                 <resource>
                                     <directory>model</directory>
@@ -50,9 +50,9 @@
                         <configuration>
                             <mainClass>hu.blackbelt.judo.tatami.esm2psm.Esm2PsmWork</mainClass>
                             <arguments>
-                                <argument>${modelFile}</argument>
-                                <argument>${modelName}</argument>
-                                <argument>${basedir}/target/classes/${modelName}-psm.model</argument>
+                                <argument>\${modelFile}</argument>
+                                <argument>\${modelName}</argument>
+                                <argument>\${basedir}/target/classes/\${modelName}-psm.model</argument>
                             </arguments>
                             <includeProjectDependencies>true</includeProjectDependencies>
                             <includePluginDependencies>true</includePluginDependencies>
@@ -64,7 +64,7 @@
                     <dependency>
                         <groupId>hu.blackbelt.judo.tatami</groupId>
                         <artifactId>judo-tatami-esm2psm</artifactId>
-                        <version>${judo-tatami-version}</version>
+                        <version>\${judo-tatami-version}</version>
                     </dependency>
                 </dependencies>
             </plugin>
@@ -72,7 +72,7 @@
             <plugin>
                 <groupId>hu.blackbelt.judo.tatami</groupId>
                 <artifactId>judo-tatami-workflow-maven-plugin</artifactId>
-                <version>${judo-tatami-version}</version>
+                <version>\${judo-tatami-version}</version>
                 <executions>
                     <execution>
                         <id>generate-sdk</id>
@@ -81,9 +81,9 @@
                             <goal>psm-default-workflow</goal>
                         </goals>
                         <configuration>
-                            <destination>${basedir}/target</destination>
-                            <modelName>${modelName}</modelName>
-                            <psmModelFile>${basedir}/target/classes/${modelName}-psm.model</psmModelFile>
+                            <destination>\${basedir}/target</destination>
+                            <modelName>\${modelName}</modelName>
+                            <psmModelFile>\${basedir}/target/classes/\${modelName}-psm.model</psmModelFile>
                             <dialectList>hsqldb,oracle</dialectList>
                             <ignorePsm2Measure>true</ignorePsm2Measure>
                             <ignoreAsm2Rdbms>true</ignoreAsm2Rdbms>
@@ -101,12 +101,12 @@
                     <dependency>
                         <groupId>hu.blackbelt.judo.tatami</groupId>
                         <artifactId>judo-tatami-asm2sdk</artifactId>
-                        <version>${judo-tatami-version}</version>
+                        <version>\${judo-tatami-version}</version>
                     </dependency>
                     <dependency>
                         <groupId>hu.blackbelt.judo.tatami</groupId>
                         <artifactId>judo-tatami-psm2asm</artifactId>
-                        <version>${judo-tatami-version}</version>
+                        <version>\${judo-tatami-version}</version>
                     </dependency>
                 </dependencies>
             </plugin>
@@ -125,7 +125,7 @@
                         <configuration>
                             <artifacts>
                                 <artifact>
-                                    <file>${basedir}/target/${modelName}-asm2sdk.jar</file>
+                                    <file>\${basedir}/target/\${modelName}-asm2sdk.jar</file>
                                     <type>jar</type>
                                     <classifier>sdk</classifier>
                                 </artifact>
