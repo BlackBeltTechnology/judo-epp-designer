@@ -14,101 +14,172 @@
 	<name>Judo :: Epp :: Package :: Designer :: Targetdefinition</name>
 
     <profiles>
-	    <profile>
-	    	<activation>
-	    		<activeByDefault>false</activeByDefault>
-	    	</activation>
-	    	<id>update-target-versions</id>
-	    	<build>
-    	        <plugins>
-		            <plugin>
-		                <groupId>com.google.code.maven-replacer-plugin</groupId>
-		                <artifactId>replacer</artifactId>
-		                <version>1.5.3</version>
-		                <executions>
-		                    <execution>
-		                        <phase>validate</phase>
-		                        <goals>
-		                            <goal>replace</goal>
-		                        </goals>
-		                    </execution>
-		                </executions>
-		                <configuration>
-		                    <file>${project.basedir}/${project.artifactId}.target</file>
-		                    <replacements>		
-                                <!-- JDK -->
-                                <replacement>
-		                            <token>(judo-eclipse-zulu-jdk\/)(.*)(\"\/&gt;)</token>
-		                            <value>$1${judo-eclipse-zulu-jdk-version}"/&gt;</value>
-		                        </replacement>
+        <profile>
+            <activation>
+                <property>
+                    <name>!localP2</name>
+                </property>
+            </activation>
+            <id>remote-p2-repositories</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>properties-maven-plugin</artifactId>
+                        <version>1.0.0</version>
+                        <executions>
+                            <execution>
+                                <phase>validate</phase>
+                                <goals>
+                                    <goal>read-project-properties</goal>
+                                </goals>
+                                <configuration>
+                                    <files>
+                                        <file>p2-remote.properties</file>
+                                    </files>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
 
-                                <!-- EPP Common -->
-								<replacement>
-		                            <token>(judo-epp-common\/)(.*)(\"\/&gt;)</token>
-		                            <value>$1${judo-epp-common-version}"/&gt;</value>
-		                        </replacement>
-
-		                        <!-- ESM -->
-		                        <replacement>
-		                            <token>(judo-meta-esm\/)(.*)(\"\/&gt;)</token>
-		                            <value>$1${judo-meta-esm-version}"/&gt;</value>
-		                        </replacement>
-
-		                        <!-- Judo Platform Eclipse -->
-								<replacement>
-									<token>(judo-platform-eclipse\/)(.*)(\"\/&gt;)</token>
-									<value>$1${judo-platform-eclipse-version}"/&gt;</value>
-								</replacement>
-								
-                                <!-- Because in ourt repository all versions are flattened, ever featur can be the last version -->
-                                <replacement>
-                                    <token>(feature.group\"\ version\=\")(.*)(\"\/&gt;)</token>
-                                    <value>$10.0.0"/&gt;</value>
-                                </replacement>
-		                    </replacements>
-		                    <regex>true</regex>
-		                </configuration>
-		            </plugin>
-		        </plugins>	
-	    	</build>
-	    </profile>	    
+        <profile>
+            <activation>
+                <property>
+                    <name>localP2</name>
+                </property>
+            </activation>
+            <id>local-p2-repositories</id>
+            <build>
+                <plugins>
+                    
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>properties-maven-plugin</artifactId>
+                        <version>1.0.0</version>
+                        <executions>
+                            <execution>
+                                <phase>validate</phase>
+                                <goals>
+                                    <goal>read-project-properties</goal>
+                                </goals>
+                                <configuration>
+                                    <files>
+                                        <file>p2-local.properties</file>
+                                    </files>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        
+        <profile>
+            <activation>
+                <activeByDefault>false</activeByDefault>
+            </activation>
+            <id>update-target-versions</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>de.smartics.maven.plugin</groupId>
+                        <artifactId>buildmetadata-maven-plugin</artifactId>
+                        <version>1.6.1</version>
+                        <executions>
+                            <execution>
+                                <phase>validate</phase>
+                                <goals>
+                                    <goal>provide-buildmetadata</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    
+                    <plugin>
+                        <artifactId>maven-resources-plugin</artifactId>
+                        <version>3.1.0</version>
+                        <executions>
+                            <execution>
+                                <id>replace-target-file</id>
+                                <phase>validate</phase>
+                                <goals>
+                                    <goal>copy-resources</goal>
+                                </goals>
+                                <configuration>
+                                    <outputDirectory>${basedir}</outputDirectory>
+                                    <resources>
+                                        <resource>
+                                            <directory>template</directory>
+                                            <filtering>true</filtering>
+                                        </resource>
+                                    </resources>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
     </profiles>
     <build>
         <pluginManagement>
-        	<plugins>
-        		<!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
-        		<plugin>
-        			<groupId>org.eclipse.m2e</groupId>
-        			<artifactId>lifecycle-mapping</artifactId>
-        			<version>1.0.0</version>
-        			<configuration>
-        				<lifecycleMappingMetadata>
-        					<pluginExecutions>
-        						<pluginExecution>
-        							<pluginExecutionFilter>
-        								<groupId>
-        									com.google.code.maven-replacer-plugin
-        								</groupId>
-        								<artifactId>
-        									replacer
-        								</artifactId>
-        								<versionRange>
-        									[1.5.3,)
-        								</versionRange>
-        								<goals>
-        									<goal>replace</goal>
-        								</goals>
-        							</pluginExecutionFilter>
-        							<action>
-        								<ignore></ignore>
-        							</action>
-        						</pluginExecution>
-        					</pluginExecutions>
-        				</lifecycleMappingMetadata>
-        			</configuration>
-        		</plugin>
-        	</plugins>
+            <plugins>
+                <!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
+                <plugin>
+                    <groupId>org.eclipse.m2e</groupId>
+                    <artifactId>lifecycle-mapping</artifactId>
+                    <version>1.0.0</version>
+                    <configuration>
+                        <lifecycleMappingMetadata>
+                            <pluginExecutions>
+                                <pluginExecution>
+                                    <pluginExecutionFilter>
+                                        <groupId>
+                                            de.smartics.maven.plugin
+                                        </groupId>
+                                        <artifactId>
+                                            buildmetadata-maven-plugin
+                                        </artifactId>
+                                        <versionRange>
+                                            [1,)
+                                        </versionRange>
+                                        <goals>
+                                            <goal>provide-buildmetadata</goal>
+                                        </goals>
+                                    </pluginExecutionFilter>
+                                    <action>
+                                        <ignore></ignore>
+                                    </action>
+                                </pluginExecution>
+                                
+                                <pluginExecution>
+                                    <pluginExecutionFilter>
+                                        <groupId>
+                                            org.codehaus.mojo
+                                        </groupId>
+                                        <artifactId>
+                                            properties-maven-plugin
+                                        </artifactId>
+                                        <versionRange>
+                                            [1,)
+                                        </versionRange>
+                                        <goals>
+                                            <goal>read-project-properties</goal>
+                                        </goals>
+                                    </pluginExecutionFilter>
+                                    <action>
+                                        <ignore></ignore>
+                                    </action>
+                                </pluginExecution>
+                                
+                            </pluginExecutions>
+                        </lifecycleMappingMetadata>
+                    </configuration>
+                </plugin>
+            </plugins>
         </pluginManagement>
     </build>
-
 </project>
