@@ -25,7 +25,7 @@
                             <goal>copy-resources</goal>
                         </goals>
                         <configuration>
-                            <outputDirectory>\${basedir}/target/classes</outputDirectory>
+                            <outputDirectory>\${basedir}/target/classes/model</outputDirectory>
                             <resources>
                                 <resource>
                                     <directory>model</directory>
@@ -52,7 +52,7 @@
                             <arguments>
                                 <argument>\${modelFile}</argument>
                                 <argument>\${modelName}</argument>
-                                <argument>\${basedir}/target/classes/\${modelName}-psm.model</argument>
+                                <argument>\${basedir}/target/classes/model/\${modelName}-psm.model</argument>
                             </arguments>
                             <includeProjectDependencies>true</includeProjectDependencies>
                             <includePluginDependencies>true</includePluginDependencies>
@@ -75,40 +75,35 @@
                 <version>\${judo-tatami-version}</version>
                 <executions>
                     <execution>
-                        <id>generate-sdk</id>
+                        <id>execute-model-from-file</id>
                         <phase>compile</phase>
                         <goals>
                             <goal>psm-default-workflow</goal>
                         </goals>
                         <configuration>
-                            <destination>\${basedir}/target</destination>
                             <modelName>\${modelName}</modelName>
-                            <psmModelFile>\${basedir}/target/classes/\${modelName}-psm.model</psmModelFile>
-                            <dialectList>hsqldb,oracle</dialectList>
-                            <ignorePsm2Measure>true</ignorePsm2Measure>
-                            <ignoreAsm2Rdbms>true</ignoreAsm2Rdbms>
-                            <ignoreAsm2Openapi>true</ignoreAsm2Openapi>
-                            <ignoreAsm2jaxrsapi>true</ignoreAsm2jaxrsapi>
-                            <ignoreRdbms2Liquibase>true</ignoreRdbms2Liquibase>
-                            <ignoreAsm2Expression>true</ignoreAsm2Expression>
-                            <ignoreAsm2Script>true</ignoreAsm2Script>
-                            <ignorePsm2Asm>false</ignorePsm2Asm>
-                            <ignoreAsm2Sdk>false</ignoreAsm2Sdk>
+                            <destination>\${basedir}/target/model</destination>                            
+                            <psmModelFile>\${basedir}/target/classes/model/\${modelName}-psm.model</psmModelFile>
+                            <dialectList>hsqldb,postgresql,oracle</dialectList>
                         </configuration>
                     </execution>
                 </executions>
-                <dependencies>
-                    <dependency>
-                        <groupId>hu.blackbelt.judo.tatami</groupId>
-                        <artifactId>judo-tatami-asm2sdk</artifactId>
-                        <version>\${judo-tatami-version}</version>
-                    </dependency>
-                    <dependency>
-                        <groupId>hu.blackbelt.judo.tatami</groupId>
-                        <artifactId>judo-tatami-psm2asm</artifactId>
-                        <version>\${judo-tatami-version}</version>
-                    </dependency>
-                </dependencies>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <version>3.5.1</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <instructions>
+                        <Judo-Models>name=\${modelName}</Judo-Models>
+                        <Include-Resource>
+                          {maven-resources},
+                          target/classes
+                        </Include-Resource>
+                    </instructions>
+                </configuration>
             </plugin>
 
             <plugin>
@@ -125,7 +120,7 @@
                         <configuration>
                             <artifacts>
                                 <artifact>
-                                    <file>\${basedir}/target/\${modelName}-asm2sdk.jar</file>
+                                    <file>\${basedir}/target/classes/model/\${modelName}-asm2sdk.jar</file>
                                     <type>jar</type>
                                     <classifier>sdk</classifier>
                                 </artifact>
@@ -137,5 +132,13 @@
 
         </plugins>
     </build>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>1.6.2</version>
+        </dependency>
+    </dependencies>
 
 </project>
