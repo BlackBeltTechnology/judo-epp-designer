@@ -82,7 +82,7 @@
                         </goals>
                         <configuration>
                             <modelName>\${modelName}</modelName>
-                            <destination>\${basedir}/target/model</destination>                            
+                            <destination>\${basedir}/target/classes/model</destination>                            
                             <psmModelFile>\${basedir}/target/classes/model/\${modelName}-psm.model</psmModelFile>
                             <dialectList>hsqldb,postgresql,oracle</dialectList>
                         </configuration>
