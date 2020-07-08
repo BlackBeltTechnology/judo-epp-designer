@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>__groupId__</groupId>
     <artifactId>__artifactId__</artifactId>
-    <packaging>jar</packaging>
+    <packaging>bundle</packaging>
     <version>__version__</version>
 
     <properties>
