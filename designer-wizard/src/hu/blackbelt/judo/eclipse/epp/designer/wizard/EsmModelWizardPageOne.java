@@ -22,6 +22,8 @@ import org.eclipse.jface.wizard.WizardPage;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.events.KeyEvent;
 import org.eclipse.swt.events.KeyListener;
+import org.eclipse.swt.events.SelectionEvent;
+import org.eclipse.swt.events.SelectionListener;
 import org.eclipse.swt.graphics.Color;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
@@ -50,6 +52,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 	private Text projectNameText;
 	private ComboViewer projectTemplateCombo;
 	private Button accessPointCheckBox;
+	private Text groupIDText;
 
 	private Model selectedModel;
 
@@ -77,16 +80,6 @@ public class EsmModelWizardPageOne extends WizardPage {
 		projectNameText.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
 		projectNameText.setText(generateDefaultName());
 		projectNameText.setToolTipText(REGEX_DESCRIPTION);
-		projectNameText.addKeyListener(new KeyListener() {
-			@Override
-			public void keyPressed(KeyEvent e) { }
-			@Override
-			public void keyReleased(KeyEvent e) {
-				boolean validName = projectNameCheck(projectNameText.getText());
-				projectNameText.setForeground(validName ? null : new Color(Display.getCurrent(), 255, 0, 0));
-				setPageComplete(validName);
-			}
-		});
 
 		
 		/*
@@ -99,12 +92,11 @@ public class EsmModelWizardPageOne extends WizardPage {
 		
 		projectTemplateCombo = new ComboViewer(container, SWT.READ_ONLY);
 		projectTemplateCombo.getCombo().setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
-		new Label(container, SWT.NONE);
 		
-		Label projectTemplateDescription = new Label(container, SWT.NONE);
-		new Label(container, SWT.NONE);
-		projectTemplateDescription.setFont(SWTResourceManager.getFont("Ubuntu", 9, SWT.ITALIC));
-		projectTemplateDescription.setText("Select the base model with fundamental elements.");
+//		new Label(container, SWT.NONE);
+//		Label projectTemplateDescription = new Label(container, SWT.NONE);
+//		projectTemplateDescription.setFont(SWTResourceManager.getFont("Ubuntu", 9, SWT.ITALIC));
+//		projectTemplateDescription.setText("Select the base model with fundamental elements.");
 		projectTemplateCombo.setContentProvider(ArrayContentProvider.getInstance());
 		projectTemplateCombo.setLabelProvider(new LabelProvider() {
 		    @Override
@@ -142,14 +134,50 @@ public class EsmModelWizardPageOne extends WizardPage {
 				projectTemplateCombo.setSelection(new StructuredSelection(mps));		
 				break;
 			}
+		
 		}
 
+		/*
+		 *           |--------------------| 
+		 * Group ID: | group ID           | 
+		 *           |--------------------|
+		 */
+		Label groupIDLabel = new Label(container, SWT.NONE);
+		groupIDLabel.setText("Group ID:");
 		
+		groupIDText = new Text(container, SWT.BORDER);
+		groupIDText.setEnabled(true);
+		groupIDText.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
+		groupIDText.setText("com.example");
+		groupIDText.setToolTipText("Group ID of the Maven artifacts generated from the model.");
+		groupIDText.addKeyListener(new KeyListener() {
+			@Override
+			public void keyPressed(KeyEvent e) { }
+			@Override
+			public void keyReleased(KeyEvent e) {
+				boolean validGroupId = groupIDText.getText().matches("[a-zA-Z](\\.?[a-zA-Z])*");
+				groupIDText.setForeground(validGroupId ? null : new Color(Display.getCurrent(), 255, 0, 0));
+				setPageComplete(validGroupId);
+			}
+		});
+			
+		projectNameText.addKeyListener(new KeyListener() {
+			@Override
+			public void keyPressed(KeyEvent e) { }
+			@Override
+			public void keyReleased(KeyEvent e) {
+				boolean validName = validateModelName(projectNameText.getText());
+				projectNameText.setForeground(validName ? null : new Color(Display.getCurrent(), 255, 0, 0));
+				setPageComplete(validName);
+			}
+		});
+				
 		/*
 		 * 					--
 		 * demoAccessPoint |  |
 		 * 					--
 		 */
+		new Label(container, SWT.NONE);
 		new Label(container, SWT.NONE);
 		new Label(container, SWT.NONE);
 		accessPointCheckBox = new Button(container, SWT.CHECK);
@@ -179,7 +207,11 @@ public class EsmModelWizardPageOne extends WizardPage {
 	public Boolean getAccessPoint() {
 		return accessPointCheckBox.getSelection();
 	}
-
+	
+	public String getGroupdID() {
+		return groupIDText.getText();
+	}
+	
 	//////////////////////////
 	//    HELPER METHODS    //
 	//////////////////////////
@@ -212,7 +244,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 	}
 	
 
-	private boolean projectNameCheck(final String name) {
+	private boolean validateModelName(final String name) {
 		if (name.isEmpty()) {
 			setErrorMessage("Project name can't be empty");
 			return false;
@@ -233,7 +265,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 	private String generateDefaultName() {
 		int i = 0;
 		String toReturn = DEFAULT_PROJECT_NAME;
-		while (!projectNameCheck(toReturn)) {
+		while (!validateModelName(toReturn)) {
 			toReturn = DEFAULT_PROJECT_NAME + "_" + (++i);
 		}
 		return toReturn;

@@ -41,54 +41,53 @@ public class EsmModelWizard extends Wizard implements INewWizard {
 		pageOne = new EsmModelWizardPageOne();
 		addPage(pageOne);
 	}
-	
+
 	@SuppressWarnings("restriction")
 	@Override
 	public boolean performFinish() {
-			String projectName = pageOne.getProjectName();
-			Model selectedModel = pageOne.getSelectedModel();
-			IWizardContainer container = getContainer();
-			Boolean demoAccessPoint = pageOne.getAccessPoint();
+		String projectName = pageOne.getProjectName();
+		Model selectedModel = pageOne.getSelectedModel();
+		IWizardContainer container = getContainer();
+		Boolean demoAccessPoint = pageOne.getAccessPoint();
+		String groupId = pageOne.getGroupdID();
 
-			try {
-				getContainer().run(true, true, new IRunnableWithProgress() {
-					public void run(IProgressMonitor monitor) {
-				    	  try {
-				    		  JudoProjectCreator jpc = new JudoProjectCreator();
-				    		  jpc.createProject(
-				    				  container, 
-				    				  projectName,
-				    				  selectedModel,
-				    				  demoAccessPoint,
-				    				  monitor);
-				    	  } catch (Exception e) {
-							Activator.log.error(e, "Error on project create (creator): ");
-							MessageBox msg = new MessageBox(getShell(), ERROR);
-							
-							if (e instanceof CoreException) {
-								msg.setMessage("An error occured while creating new judo project: " + e.getMessage());
-							} else if (e instanceof FileNotFoundException) {
-								msg.setMessage("Unable to find selected model");
-							} else if (e instanceof IOException) {
-								msg.setMessage("Unable to create file to save model: " + e.getMessage());
-							} else if (e instanceof EsmValidationException) {
-								msg.setMessage("Unable to validate model: " + e.getMessage());
-							} else {
-								msg.setMessage("Unknown exception: " + e.getMessage());
-							}
-							
-							msg.open();
+		try {
+			getContainer().run(true, true, new IRunnableWithProgress() {
+				public void run(IProgressMonitor monitor) {
+					try {
+						ProjectCreationData data = new ProjectCreationData.Builder().withProjectName(projectName)
+								.withTemplateModel(selectedModel).withDemoAccessPoint(demoAccessPoint)
+								.withGroupId(groupId).withArtifactId(projectName).build();
+						JudoProjectCreator jpc = new JudoProjectCreator(container, monitor, data);
+						jpc.createProject();
+					} catch (Exception e) {
+						Activator.log.error(e, "Error on project create (creator): ");
+						MessageBox msg = new MessageBox(getShell(), ERROR);
+
+						if (e instanceof CoreException) {
+							msg.setMessage("An error occured while creating new judo project: " + e.getMessage());
+						} else if (e instanceof FileNotFoundException) {
+							msg.setMessage("Unable to find selected model");
+						} else if (e instanceof IOException) {
+							msg.setMessage("Unable to create file to save model: " + e.getMessage());
+						} else if (e instanceof EsmValidationException) {
+							msg.setMessage("Unable to validate model: " + e.getMessage());
+						} else {
+							msg.setMessage("Unknown exception: " + e.getMessage());
 						}
-				      }
-				   });
-			} catch (InvocationTargetException | InterruptedException e) {
-				Activator.log.error(e, "Error on project create: ");
-				MessageBox msg = new MessageBox(getShell(), ERROR);
-				msg.setMessage("Get exception: " + e.getMessage());
-				msg.open();
-			}
-			
+
+						msg.open();
+					}
+				}
+			});
+		} catch (InvocationTargetException | InterruptedException e) {
+			Activator.log.error(e, "Error on project create: ");
+			MessageBox msg = new MessageBox(getShell(), ERROR);
+			msg.setMessage("Got exception: " + e.getMessage());
+			msg.open();
+		}
+
 		return true;
 	}
-	
+
 }
