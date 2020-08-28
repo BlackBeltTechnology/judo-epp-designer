@@ -48,9 +48,9 @@
 
         <judo-eclipse-zulu-jdk-version>8.0.242</judo-eclipse-zulu-jdk-version>
         <judo-epp-common-version>4.14.0.20200701_072710_546fcb4_develop</judo-epp-common-version>
-        <judo-platform-eclipse-version>1.0.0.20200814_114855_1c57fb7_develop</judo-platform-eclipse-version>
-        <judo-meta-esm-version>1.1.0.20200813_120309_311bd43_develop</judo-meta-esm-version>
-        <judo-tatami-version>1.1.0.20200814_105832_35643564_develop</judo-tatami-version>
+        <judo-platform-eclipse-version>1.0.0.20200828_203144_465d185_develop</judo-platform-eclipse-version>
+        <judo-meta-esm-version>1.1.0.20200827_135554_4ee84e2_develop</judo-meta-esm-version>
+        <judo-tatami-version>1.1.0.20200828_104705_f4447e30_develop</judo-tatami-version>
     </properties>
     <prerequisites>
         <maven>3.5.0</maven>
