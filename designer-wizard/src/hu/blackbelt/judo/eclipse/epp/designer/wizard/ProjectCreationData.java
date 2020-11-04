@@ -12,7 +12,6 @@ public class ProjectCreationData {
 
 	private String projectName;
 	private Model templateModel;
-	private Boolean demoAccessPoint;
 	private String groupId;
 	private String artifactId;
 	
@@ -27,11 +26,6 @@ public class ProjectCreationData {
 		
 		public Builder withTemplateModel(Model model) {
 			data.templateModel = model;
-			return this;
-		}
-		
-		public Builder withDemoAccessPoint(boolean demoAccessPoint) {
-			data.demoAccessPoint = demoAccessPoint;
 			return this;
 		}
 		
@@ -56,10 +50,6 @@ public class ProjectCreationData {
 
 	public Model getTemplateModel() {
 		return templateModel;
-	}
-
-	public Boolean getDemoAccessPoint() {
-		return demoAccessPoint;
 	}
 
 	public String getGroupId() {

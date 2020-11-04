@@ -22,18 +22,13 @@ import org.eclipse.jface.wizard.WizardPage;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.events.KeyEvent;
 import org.eclipse.swt.events.KeyListener;
-import org.eclipse.swt.events.SelectionEvent;
-import org.eclipse.swt.events.SelectionListener;
 import org.eclipse.swt.graphics.Color;
 import org.eclipse.swt.layout.GridData;
 import org.eclipse.swt.layout.GridLayout;
-import org.eclipse.swt.widgets.Button;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Label;
 import org.eclipse.swt.widgets.Text;
-import org.eclipse.wb.swt.SWTResourceManager;
-
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 
 public class EsmModelWizardPageOne extends WizardPage {
@@ -51,7 +46,6 @@ public class EsmModelWizardPageOne extends WizardPage {
 	private Composite container;
 	private Text projectNameText;
 	private ComboViewer projectTemplateCombo;
-	private Button accessPointCheckBox;
 	private Text groupIDText;
 
 	private Model selectedModel;
@@ -93,10 +87,6 @@ public class EsmModelWizardPageOne extends WizardPage {
 		projectTemplateCombo = new ComboViewer(container, SWT.READ_ONLY);
 		projectTemplateCombo.getCombo().setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1));
 		
-//		new Label(container, SWT.NONE);
-//		Label projectTemplateDescription = new Label(container, SWT.NONE);
-//		projectTemplateDescription.setFont(SWTResourceManager.getFont("Ubuntu", 9, SWT.ITALIC));
-//		projectTemplateDescription.setText("Select the base model with fundamental elements.");
 		projectTemplateCombo.setContentProvider(ArrayContentProvider.getInstance());
 		projectTemplateCombo.setLabelProvider(new LabelProvider() {
 		    @Override
@@ -171,30 +161,12 @@ public class EsmModelWizardPageOne extends WizardPage {
 				setPageComplete(validName);
 			}
 		});
-				
-		/*
-		 * 					--
-		 * demoAccessPoint |  |
-		 * 					--
-		 */
-		new Label(container, SWT.NONE);
-		new Label(container, SWT.NONE);
-		new Label(container, SWT.NONE);
-		accessPointCheckBox = new Button(container, SWT.CHECK);
-		new Label(container, SWT.NONE);
-		accessPointCheckBox.setText("Include access point");
-		accessPointCheckBox.setSelection(true);
-		
-		Label accessPointDescription = new Label(container, SWT.NONE);
-		accessPointDescription.setText("Automatically generate endpoints for modelled entities.");
-		accessPointDescription.setFont(SWTResourceManager.getFont("Ubuntu", 9, SWT.ITALIC));
 		
 		setControl(container);
 	}
 	
-	///////////////
-	//  GETTERS  //
-	///////////////
+	/////////////////////////////////////////////
+	//  GETTERS  ////////////////////////////////
 	
 	public String getProjectName() {
 		return projectNameText.getText();
@@ -204,17 +176,12 @@ public class EsmModelWizardPageOne extends WizardPage {
 		return selectedModel;
 	}
 	
-	public Boolean getAccessPoint() {
-		return accessPointCheckBox.getSelection();
-	}
-	
 	public String getGroupdID() {
 		return groupIDText.getText();
 	}
 	
-	//////////////////////////
-	//    HELPER METHODS    //
-	//////////////////////////
+	/////////////////////////////////////////////
+	//  HELPER METHODS //////////////////////////
 	
 	@SuppressWarnings("restriction")
 	private List<SelectableModel> collectTemplates() {

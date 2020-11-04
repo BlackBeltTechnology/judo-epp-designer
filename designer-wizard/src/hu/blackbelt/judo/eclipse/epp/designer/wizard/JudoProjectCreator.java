@@ -154,7 +154,6 @@ public class JudoProjectCreator {
 
 		Model newModel = EcoreUtil.copy(data.getTemplateModel());
 		newModel.setName(data.getProjectName());
-		newModel.setDemoAccessPoint(data.getDemoAccessPoint());
 
 		esmModel.addContent(newModel);
 
