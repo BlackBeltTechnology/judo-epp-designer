@@ -181,7 +181,7 @@ public class EsmModelWizardPageOne extends WizardPage {
 	}
 	
 	/////////////////////////////////////////////
-	//  HELPER METHODS //////////////////////////
+	//  HELPER METHODS  /////////////////////////
 	
 	@SuppressWarnings("restriction")
 	private List<SelectableModel> collectTemplates() {
