@@ -80,7 +80,7 @@
                 <executions>
                     <execution>
                         <id>execute-model-from-file</id>
-                        <phase>compile</phase>
+                        <phase>generate-sources</phase>
                         <goals>
                             <goal>psm-default-workflow</goal>
                         </goals>
@@ -172,7 +172,7 @@
             </activation>
             <properties>
                 <script.executor>bash</script.executor>
-                <flutter.create.execute>-c \"chmod +x ./flutterw;./flutterw create -t app --project-name \${client-project-name.fixed} --platforms web --org \${project.groupId} ./\"</flutter.create.execute>
+                <flutter.create.execute>-c "chmod +x ./flutterw;./flutterw create -t app --project-name \${client-project-name.fixed} --platforms web --org \${project.groupId} ./"</flutter.create.execute>
             </properties>
         </profile>
 
@@ -215,7 +215,7 @@
                         <executions>
                             <execution>
                                 <id>download-flutter-wrapper-bash</id>
-                                <phase>compile</phase>
+                                <phase>generate-sources</phase>
                                 <goals>
                                     <goal>download-single</goal>
                                 </goals>
@@ -227,7 +227,7 @@
                             </execution>
                             <execution>
                                 <id>download-flutter-wrapper-ps1</id>
-                                <phase>compile</phase>
+                                <phase>generate-sources</phase>
                                 <goals>
                                     <goal>download-single</goal>
                                 </goals>
@@ -251,7 +251,7 @@
                                 <goals>
                                     <goal>exec</goal>
                                 </goals>
-                                <phase>compile</phase>
+                                <phase>generate-sources</phase>
                                 <configuration>
                                     <workingDirectory>\${client-target-dir}/.skeleton</workingDirectory>
                                     <executable>\${script.executor}</executable>
@@ -269,7 +269,7 @@
                         <executions>
                             <execution>
                                 <id>generate-ui</id>
-                                <phase>compile</phase>
+                                <phase>generate-resources</phase>
                                 <goals>
                                     <goal>java</goal>
                                 </goals>
@@ -288,7 +288,7 @@
 
                             <execution>
                                 <id>generate-client-flutter</id>
-                                <phase>compile</phase>
+                                <phase>generate-resources</phase>
                                 <goals>
                                     <goal>java</goal>
                                 </goals>
@@ -301,6 +301,7 @@
                                         <argument>flutter/flutter.yaml</argument>
                                         <argument>\${client-generated-actors}</argument>
                                         <argument>\${client-target-dir}/.skeleton</argument>
+                                        <argument>\${basedir}/target/classes/model</argument>
                                     </arguments>
                                     <includeProjectDependencies>true</includeProjectDependencies>
                                     <includePluginDependencies>true</includePluginDependencies>
