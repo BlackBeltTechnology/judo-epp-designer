@@ -14,7 +14,7 @@
          </property>
          <property
                name="aboutText"
-               value="JUDO Designer">
+               value="%productAbout">
          </property>
          <property
                name="startupForegroundColor"

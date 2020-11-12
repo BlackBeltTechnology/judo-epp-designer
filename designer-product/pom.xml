@@ -261,7 +261,7 @@
                             <license>EPL</license>
                             <distribution>${applicationLongName}</distribution>
                             <summary>Judo Low code platform</summary>
-                            <url>http://blackbelt.hu</url>
+                            <url>https://judo.codes</url>
                             <group>Software/Development</group>
                             
                             <defaultUsername>root</defaultUsername>

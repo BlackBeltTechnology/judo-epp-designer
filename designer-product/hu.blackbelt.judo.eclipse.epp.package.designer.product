@@ -28,7 +28,7 @@ openFile
 2
       </programArgsLin>
       <vmArgs>-Dosgi.requiredJavaVersion=1.8
--Dosgi.instance.area.default=@user.dir/judo-designer-workspace
+-Dosgi.instance.area.default=@user.home/judo-designer-workspace
 -Xms256m
 -Xmx1024m
 -XX:+UseG1GC
