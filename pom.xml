@@ -49,7 +49,7 @@
         <judo-eclipse-zulu-jdk-version>11.0.8</judo-eclipse-zulu-jdk-version>
         <judo-epp-common-version>4.17.0.20201017_232051_3c226d6_develop</judo-epp-common-version>
         <judo-platform-eclipse-version>1.0.0.20201106_204611_6b2cdb3_develop</judo-platform-eclipse-version>
-        <judo-meta-esm-version>1.1.0.20201106_174102_2698258_develop</judo-meta-esm-version>
+        <judo-meta-esm-version>1.1.0.20201116_141747_9e98b3b_develop</judo-meta-esm-version>
         <judo-tatami-version>1.1.0.20201112_211734_6448136a_develop</judo-tatami-version>
         <judo-tatami-p2-version>1.0.0.20201106_201808_d5e685d_develop</judo-tatami-p2-version>
         <judo-meta-ui-version>1.0.0.20201106_193657_0bebcc0_develop</judo-meta-ui-version>
