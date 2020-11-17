@@ -11,10 +11,12 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import org.eclipse.core.resources.FileInfoMatcherDescription;
 import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IFolder;
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IResource;
+import org.eclipse.core.resources.IResourceFilterDescription;
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.emf.common.command.Command;
@@ -140,11 +142,26 @@ public class JudoProjectCreator {
 	private Session createModelingProject() throws CoreException {
 		project = ModelingProjectManager.INSTANCE.createNewModelingProject(data.getProjectName(), null, true,
 				progressMonitor);
+		addExcludeFolderFilter(project, "target", false, false);
+		addExcludeFolderFilter(project, "flutter-client", false, false);
 		ModelingProject nature = (ModelingProject) project.getNature(ModelingProject.NATURE_ID);
 		project.open(progressMonitor);
 		return nature.getSession();
 	}
 
+	private void addExcludeFolderFilter(IProject project, String directory, boolean caseSensitive, boolean regexp) throws CoreException {
+
+		FileInfoMatcherDescription fileInfoMatcherDescription = 
+				new FileInfoMatcherDescription("org.eclipse.ui.ide.multiFilter", "1.0-name-matches-" 
+						+ String.valueOf(caseSensitive) + "-" + String.valueOf(regexp) + "-" + directory);
+		project.createFilter(
+				IResourceFilterDescription.EXCLUDE_ALL +
+				IResourceFilterDescription.FOLDERS +
+				IResourceFilterDescription.INHERITABLE,
+				fileInfoMatcherDescription, IResource.BACKGROUND_REFRESH, null);
+		
+	}
+	
 	private URI createEsmModelFile(IFolder modelFolder) throws IOException, EsmValidationException {
 		URI modelUri = URI.createPlatformResourceURI(
 				modelFolder.getFullPath().append(modelFileName()).toString(), true);
