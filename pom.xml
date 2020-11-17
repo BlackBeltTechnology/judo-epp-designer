@@ -51,8 +51,8 @@
         <judo-platform-eclipse-version>1.0.0.20201106_204611_6b2cdb3_develop</judo-platform-eclipse-version>
         <judo-meta-esm-version>1.1.0.20201116_141747_9e98b3b_develop</judo-meta-esm-version>
         <judo-tatami-version>1.1.0.20201112_211734_6448136a_develop</judo-tatami-version>
-        <judo-tatami-p2-version>1.0.0.20201106_201808_d5e685d_develop</judo-tatami-p2-version>
-        <judo-meta-ui-version>1.0.0.20201106_193657_0bebcc0_develop</judo-meta-ui-version>
+        <judo-tatami-p2-version>1.0.0.20201117_081326_0ecc97c_develop</judo-tatami-p2-version>
+        <judo-meta-ui-version>1.0.0.20201111_153547_96fec30_develop</judo-meta-ui-version>
         <judo-meta-asm-version>1.1.0.20201106_190250_00d6b74_develop</judo-meta-asm-version>
         <epsilon-runtime-eclipse-version>1.2.5.20201106_173641_01b36ce_develop</epsilon-runtime-eclipse-version>
         <judo-esm-ui-preview-version>1.0.0.20201106_202029_9a58bd2_develop</judo-esm-ui-preview-version>
