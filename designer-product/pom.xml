@@ -33,6 +33,7 @@
                 </configuration>
             </plugin>
             
+            
             <plugin>
                 <groupId>org.eclipse.tycho</groupId>
                 <artifactId>tycho-p2-director-plugin</artifactId>
@@ -46,7 +47,7 @@
                     </execution>
                     <execution>
                         <id>archive-products</id>
-                        <phase>integration-test</phase>
+                        <phase>verify</phase>
                         <goals>
                             <goal>archive-products</goal>
                         </goals>
@@ -69,6 +70,49 @@
                         </product>
                     </products>
                 </configuration>
+            </plugin>
+
+            <plugin>
+              <groupId>name.abuchen</groupId>
+              <artifactId>fix-info-plist-maven-plugin</artifactId>
+              <version>1.5</version>
+              <executions>
+                <execution>
+                  <id>fix-info-plist</id>
+                  <phase>package</phase>
+                  <goals>
+                    <goal>fix-info-plist</goal>
+                  </goals>
+                </execution>
+              </executions>
+              <configuration>
+                <productId>hu.blackbelt.judo.eclipse.epp.package.designer.product</productId>
+                <appName>JudoDesigner.app</appName>
+                <properties>
+<!--
+                    <property>
+                    <name>CFBundleGetInfoString</name>
+                    <value>Replace default Eclipse copyright with your own.</value>
+                  </property>
+                  <property>
+                    <name>Eclipse</name>
+                    <value />
+                  </property>
+                  <property>
+                    <name>CFBundleTypeExtensions</name>
+                    <value>[comma,separated,array,values]</value>
+                  </property>
+                  <property>
+                    <name>CFBundleDocumentTypes</name>
+                    <value><![CDATA[<array><dict><key>CFBundleTypeIconFiles</key><array><string>rip-22x29.png</string></array></dict></array>]]></value>
+                  </property> -->
+
+                  <property>
+                      <name>NSAppTransportSecurity</name>
+                      <value><![CDATA[<dict><key>NSAllowsArbitraryLoads</key><true/></dict>]]></value>
+                  </property>
+                </properties>
+              </configuration>
             </plugin>
 
             <plugin>
