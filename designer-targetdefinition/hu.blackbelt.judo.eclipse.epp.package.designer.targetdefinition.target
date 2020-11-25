@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <?pde?>
-<target includeMode="feature" name="hu.blackbelt.judo.eclipse.epp.package.designer.targetdefinition.target" sequenceNumber="1605886937781">
+<target includeMode="feature" name="hu.blackbelt.judo.eclipse.epp.package.designer.targetdefinition.target" sequenceNumber="1606314013179">
   <locations>
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
 		  <repository location="https://nexus.judo.technology/repository/p2/judo-eclipse-zulu-jdk/11.0.8"/>
@@ -29,13 +29,13 @@
 	  </location>
 
       <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-  		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-esm/1.1.0.20201120_160952_ae040f9_develop"/>
+  		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-esm/1.1.0.20201125_111542_2c0aa4b_develop"/>
           <unit id="hu.blackbelt.judo.meta.esm.designer.feature.feature.group" version="0.0.0"/>
 		  <unit id="hu.blackbelt.judo.meta.esm.feature.feature.group" version="0.0.0"/>
       </location>
 
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <repository location="https://nexus.judo.technology/repository/p2/judo-platform-eclipse/1.0.0.20201120_195657_97aad8b_develop"/>
+		  <repository location="https://nexus.judo.technology/repository/p2/judo-platform-eclipse/1.0.0.20201125_161213_8658b8d_develop"/>
 		  <!-- <unit id="hu.blackbelt.epsilon.runtime.feature.feature.group" version="0.0.0"/> -->
 		  <unit id="hu.blackbelt.judo.platform.eclipse.feature.feature.group" version="0.0.0"/>
 		  <unit id="hu.blackbelt.judo.platform.eclipse.feature.source.feature.group" version="0.0.0"/>
@@ -54,22 +54,22 @@
 	  </location>
 
 	<location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		<repository location="https://nexus.judo.technology/repository/p2/judo-meta-ui/1.0.0.20201120_171920_13e5b2b_develop"/>
+		<repository location="https://nexus.judo.technology/repository/p2/judo-meta-ui/1.0.0.20201125_151322_994ed05_develop"/>
 		<unit id="hu.blackbelt.judo.meta.ui.feature.feature.group" version="0.0.0"/>
 	</location>
 
 	<location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		<repository location="https://nexus.judo.technology/repository/p2/judo-meta-asm/1.1.0.20201120_164640_704450c_develop"/>
+		<repository location="https://nexus.judo.technology/repository/p2/judo-meta-asm/1.1.0.20201125_143157_f7a2cf8_develop"/>
 		<unit id="hu.blackbelt.judo.meta.asm.feature.feature.group" version="0.0.0"/>
 	</location>
 	
 	<location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		<repository location="https://nexus.judo.technology/repository/p2/judo-tatami-p2/1.0.0.20201120_175627_25fe877_develop"/>
+		<repository location="https://nexus.judo.technology/repository/p2/judo-tatami-p2/1.0.0.20201125_154008_b1879cf_develop"/>
 		<unit id="hu.blackbelt.judo.tatami.esm2ui.feature.feature.group" version="0.0.0"/>
 	</location>
 
       <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-  		  <repository location="https://nexus.judo.technology/repository/p2/judo-esm-ui-preview/1.0.0.20201120_195617_229e1e4_develop"/>
+  		  <repository location="https://nexus.judo.technology/repository/p2/judo-esm-ui-preview/1.0.0.20201125_154207_5d13181_develop"/>
 	      <unit id="hu.blackbelt.judo.esm.ui.preview.feature.feature.group" version="0.0.0"/>
       </location>
 
