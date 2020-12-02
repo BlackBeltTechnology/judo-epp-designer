@@ -15,6 +15,6 @@ Require-Bundle: hu.blackbelt.judo.meta.esm.model,
  org.eclipse.ui.navigator
 Bundle-RequiredExecutionEnvironment: JavaSE-1.8
 Automatic-Module-Name: hu.blackbelt.judo.eclipse.epp.package.designer.wizard
-Bundle-ActivationPolicy: lazy
 Export-Package: hu.blackbelt.judo.eclipse.epp.designer.wizard
 Bundle-Vendor: BlackBelt Technology
+Bundle-ActivationPolicy: lazy

@@ -190,7 +190,8 @@ public class JudoProjectCreator {
 			templateString = templateString.replaceAll("__groupId__", data.getGroupId());
 			templateString = templateString.replaceAll("__artifactId__", data.getArtifactId());
 			templateString = templateString.replaceAll("__version__", "1.0.0-SNAPSHOT");
-			templateString = templateString.replaceAll("__modelFile__", "model/"+modelFileName());
+			templateString = templateString.replaceAll("__tatamiVersion__", Activator.getTatamiVersion());				
+			templateString = templateString.replaceAll("__modelFile__", "model/" + modelFileName());
 			templateString = templateString.replaceAll("__modelName__", data.getProjectName());
 
 			IFile generatedFile = project.getFile("pom.xml");

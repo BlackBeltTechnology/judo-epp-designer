@@ -9,7 +9,7 @@
     <properties>
         <modelFile>__modelFile__</modelFile>
         <modelName>__modelName__</modelName>
-        <judo-tatami-version>${judo-tatami-version}</judo-tatami-version>
+        <judo-tatami-version>__tatamiVersion__</judo-tatami-version>
 
         <client-target-dir>\${project.basedir}/flutter-client</client-target-dir>
         <client-project-name>\${project.artifactId}</client-project-name>

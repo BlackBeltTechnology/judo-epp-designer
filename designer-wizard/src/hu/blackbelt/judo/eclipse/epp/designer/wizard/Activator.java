@@ -1,5 +1,10 @@
 package hu.blackbelt.judo.eclipse.epp.designer.wizard;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+
 import org.eclipse.core.runtime.preferences.DefaultScope;
 import org.eclipse.e4.core.services.log.Logger;
 import org.eclipse.ui.PlatformUI;
@@ -19,6 +24,7 @@ public class Activator extends AbstractUIPlugin {
 
 	// The shared instance
 	private static Activator plugin;
+	//private static PomXmlTatamiVersionUpdate pomXmlTatamiVersionUpdate;
 	
 	public static Logger log;
 	
@@ -55,7 +61,20 @@ public class Activator extends AbstractUIPlugin {
 	
 	
 	public static String getDefaultTemplateName() {
-		// read values from the instance scope
 		return DefaultScope.INSTANCE.getNode(PLUGIN_ID).get(PROPERTY_NAME, NEW_TEMPLATE);
 	}
+	
+	public static String getTatamiVersion() throws IOException {
+		String line = "";
+		try {
+			InputStream templateStream = Activator.class.getResourceAsStream("/pom-template/tatamiversion.template");
+			InputStreamReader ir = new InputStreamReader(templateStream);
+			BufferedReader br = new BufferedReader(ir);
+			line = br.readLine(); 
+		    br.close();
+		} catch (IOException e) {
+		}
+	    return line;	
+	}
+
 }
