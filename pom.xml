@@ -47,24 +47,15 @@
         <project-repositoryId>BlackBeltTechnology/judo-epp-designer</project-repositoryId>
 
         <judo-eclipse-zulu-jdk-version>11.0.8</judo-eclipse-zulu-jdk-version>
-        <judo-epp-common-version>4.17.0.20210115_051252_66cbff0_develop
-</judo-epp-common-version>
-        <judo-platform-eclipse-version>1.0.0.20210116_034448_848530c_develop
-</judo-platform-eclipse-version>
-        <judo-meta-esm-version>1.1.0.20210115_134149_5e2bc69_develop
-</judo-meta-esm-version>
-        <judo-tatami-version>1.1.0.20210116_024251_340ff5e3_develop
-</judo-tatami-version>
-        <judo-tatami-p2-version>1.0.0.20210116_030135_3dcb49a_develop
-</judo-tatami-p2-version>
-        <judo-meta-ui-version>1.0.0.20210116_022008_6fca07b_develop
-</judo-meta-ui-version>
-        <judo-meta-asm-version>1.1.0.20210116_014325_4162aa9_develop
-</judo-meta-asm-version>
-        <epsilon-runtime-eclipse-version>1.2.5.20210115_043021_15e0c93_develop
-</epsilon-runtime-eclipse-version>
-        <judo-esm-ui-preview-version>1.0.0.20210116_032631_a157138_develop
-</judo-esm-ui-preview-version>
+        <judo-epp-common-version>4.17.0.20210115_051252_66cbff0_develop</judo-epp-common-version>
+        <judo-platform-eclipse-version>1.0.0.20210116_121605_57a116e_develop</judo-platform-eclipse-version>
+        <judo-meta-esm-version>1.1.0.20210116_095314_0fba4b9_develop</judo-meta-esm-version>
+        <judo-tatami-version>1.1.0.20210116_112223_18d2d727_develop</judo-tatami-version>
+        <judo-tatami-p2-version>1.0.0.20210116_114110_7175b62_develop</judo-tatami-p2-version>
+        <judo-meta-ui-version>1.0.0.20210116_110124_f06ba94_develop</judo-meta-ui-version>
+        <judo-meta-asm-version>1.1.0.20210116_103233_2c43239_develop</judo-meta-asm-version>
+        <epsilon-runtime-eclipse-version>1.2.5.20210115_043021_15e0c93_develop</epsilon-runtime-eclipse-version>
+        <judo-esm-ui-preview-version>1.0.0.20210116_114404_424be3f_develop</judo-esm-ui-preview-version>
     </properties>
     <prerequisites>
         <maven>3.5.0</maven>
