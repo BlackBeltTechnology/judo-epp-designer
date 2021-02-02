@@ -187,5 +187,6 @@
       <terms xmi:id="_1cs3YB86EemH1tWVVVMmqg" exponent="-1" unit="_eD5KMB1TEemwg4NgOjaKeA"/>
     </elements>
   </elements>
-  <annotations xmi:id="_08mnIGStEeuRaM6aPF_6_w" name="dashboard" className="hu.blackbelt.judo.meta.esm.ui.TransferObjectView"/>
+  <annotations xmi:id="_08mnIGStEeuRaM6aPF_6_w" name="dashboard" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
+  <annotations xmi:id="_yVrvIGUkEeuRaM6aPF_6_w" name="profile" className="hu.blackbelt.judo.meta.esm.accesspoint.Access"/>
 </namespace:Model>
