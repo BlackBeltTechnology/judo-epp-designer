@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <?pde?>
-<target includeMode="feature" name="hu.blackbelt.judo.eclipse.epp.package.designer.targetdefinition.target" sequenceNumber="1614007022919">
+<target includeMode="feature" name="hu.blackbelt.judo.eclipse.epp.package.designer.targetdefinition.target" sequenceNumber="1607982130414">
   <locations>
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
 		  <repository location="https://nexus.judo.technology/repository/p2/judo-eclipse-zulu-jdk/11.0.8"/>
@@ -59,7 +59,7 @@
 	</location>
 
 	<location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		<repository location="https://nexus.judo.technology/repository/p2/judo-meta-asm/1.1.0.20210222_143031_8fbe169_develop"/>
+		<repository location="https://nexus.judo.technology/repository/p2/judo-meta-asm/1.1.0.20210222_023933_c11700f_develop"/>
 		<unit id="hu.blackbelt.judo.meta.asm.feature.feature.group" version="0.0.0"/>
 	</location>
 	
