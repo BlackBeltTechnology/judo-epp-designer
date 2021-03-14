@@ -47,15 +47,25 @@
         <project-repositoryId>BlackBeltTechnology/judo-epp-designer</project-repositoryId>
 
         <judo-eclipse-zulu-jdk-version>11.0.8</judo-eclipse-zulu-jdk-version>
-        <judo-epp-common-version>4.17.0.20210222_011631_e780f7a_develop</judo-epp-common-version>
-        <judo-platform-eclipse-version>1.0.0.20210226_042326_9f8bcc3_develop</judo-platform-eclipse-version>
-        <judo-meta-esm-version>1.1.0.20210222_143031_8fbe169_develop</judo-meta-esm-version>
-        <judo-tatami-version>1.1.0.20210226_030857_91212bf7_develop</judo-tatami-version>
-        <judo-tatami-p2-version>1.0.0.20210226_034237_0cef1d3_develop</judo-tatami-p2-version>
-        <judo-meta-ui-version>1.0.0.20210225_185704_5becb12_develop</judo-meta-ui-version>
-        <judo-meta-asm-version>1.1.0.20210222_023933_c11700f_develop</judo-meta-asm-version>
-        <epsilon-runtime-eclipse-version>1.2.5.20210115_043021_15e0c93_develop</epsilon-runtime-eclipse-version>
-        <judo-esm-ui-preview-version>1.0.0.20210226_025132_2171af1_develop</judo-esm-ui-preview-version>
+        <judo-epp-common-version>4.17.0.20210314_202645_2d9d41f_feature_JNG_2563_AddParallelExecution</judo-epp-common-version>
+        <judo-platform-eclipse-version>1.0.0.20210314_213313_2788f0f_feature_JNG_2563_AddParallelExecution</judo-platform-eclipse-version>
+        <judo-tatami-p2-version>1.0.0.20210314_204230_9f1d657_feature_JNG_2563_AddParallelExecution</judo-tatami-p2-version>
+        <epsilon-runtime-eclipse-version>1.3.0.20210312_221119_c77dc24_feature_JNG_2563_UpdateEpsilon</epsilon-runtime-eclipse-version>
+        <judo-esm-ui-preview-version>1.0.0.20210314_221937_54ce140_feature_JNG_2563_AddParallelExecution</judo-esm-ui-preview-version>
+
+        <judo-tatami-version>1.1.0.20210314_163649_b8e4d618_feature_JNG_2563_AddParallelExecution</judo-tatami-version>
+
+        <judo-meta-esm-version>1.1.0.20210313_101735_5b200a9_feature_JNG_2563_AddParallelExecution</judo-meta-esm-version>
+        <judo-meta-ui-version>1.0.0.20210313_120523_da55125_feature_JNG_2563_AddParallelExecution</judo-meta-ui-version>
+        <judo-meta-asm-version>1.1.0.20210313_101707_ba2b4dc_feature_JNG_2563_AddParallelExecution</judo-meta-asm-version>
+        <judo-meta-expression-version>1.0.1.20210313_184532_c76a777_feature_JNG_2563_AddParallelExecution</judo-meta-expression-version>
+        <judo-meta-jql-version>1.0.1.20210313_121332_7aab4e8_feature_JNG_2563_AddParallelExecution</judo-meta-jql-version>
+        <judo-meta-jcl-version>1.0.1.20210313_120809_d96c920_feature_JNG_2563_AddParalelExecution</judo-meta-jcl-version>
+        <judo-meta-measure-version>1.0.0.20210313_103932_9d4d016_feature_JNG_2563_AddParallelExecution</judo-meta-measure-version>
+        <judo-meta-script-version>1.0.1.20210313_194819_7235398_feature_JNG_2365_AddParallelExecution</judo-meta-script-version>
+        <judo-jql-ide-eclipse-version>1.1.0.20210313_234707_05c6ec2_feature_JNG_2563_AddParallelExecution</judo-jql-ide-eclipse-version>
+        <judo-jcl-ide-eclipse-version>1.1.0.20210314_000307_668bf77_feature_JNG_2563_AddParallelExecution</judo-jcl-ide-eclipse-version>
+
     </properties>
     <prerequisites>
         <maven>3.5.0</maven>
