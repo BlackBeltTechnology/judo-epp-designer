@@ -43,8 +43,10 @@ import org.eclipse.sirius.viewpoint.description.RepresentationDescription;
 import org.eclipse.sirius.viewpoint.description.Viewpoint;
 
 import hu.blackbelt.judo.meta.esm.namespace.Model;
+import hu.blackbelt.judo.meta.esm.runtime.EsmModel.SaveArguments;
 import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
 import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport.EsmValidationException;
+import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport.SaveArguments.SaveArgumentsBuilder;
 
 @SuppressWarnings("restriction")
 public class JudoProjectCreator {
@@ -174,7 +176,7 @@ public class JudoProjectCreator {
 
 		esmModel.addContent(newModel);
 
-		esmModel.saveEsm();
+		esmModel.saveEsm(SaveArguments.esmSaveArgumentsBuilder().validateModel(false).toEsmModelResourceSupportSaveArgumentsBuilder());
 		return modelUri;
 	}
 

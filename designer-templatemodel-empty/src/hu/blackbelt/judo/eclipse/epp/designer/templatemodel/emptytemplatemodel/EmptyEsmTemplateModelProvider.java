@@ -20,6 +20,7 @@ public class EmptyEsmTemplateModelProvider extends Plugin implements EsmTemplate
 		try {
 			EsmModelResourceSupport esmModelResourceSupport = EsmModelResourceSupport.loadEsm(LoadArguments
 					.esmLoadArgumentsBuilder()
+					.validateModel(false)
 					.uri(URI.createURI("EmptyModel.model"))
 					.inputStream(getBundle().getEntry("model/EmptyModel.model").openStream()));
 			

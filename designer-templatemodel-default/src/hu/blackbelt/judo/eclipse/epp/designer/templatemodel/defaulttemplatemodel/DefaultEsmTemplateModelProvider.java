@@ -20,6 +20,7 @@ public class DefaultEsmTemplateModelProvider extends Plugin implements EsmTempla
 		try {
 			EsmModelResourceSupport esmModelResourceSupport = EsmModelResourceSupport.loadEsm(LoadArguments
 					.esmLoadArgumentsBuilder()
+					.validateModel(false)
 					.uri(URI.createURI("DefaultModel.model"))
 					.inputStream(getBundle().getEntry("model/DefaultModel.model").openStream()));
 			
