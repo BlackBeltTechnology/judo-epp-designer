@@ -36,7 +36,7 @@
     </developers>
     
     <properties>
-        <tycho-version>1.4.0</tycho-version>
+        <tycho-version>2.2.0</tycho-version>
         <tycho-extras-version>${tycho-version}</tycho-extras-version>
         <tycho.scmUrl>scm:git:https://github.com/BlackBeltTechnology/judo-epp-designer.git</tycho.scmUrl>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -47,7 +47,7 @@
         <project-repositoryId>BlackBeltTechnology/judo-epp-designer</project-repositoryId>
 
         <judo-eclipse-zulu-jdk-version>11.0.8</judo-eclipse-zulu-jdk-version>
-        <judo-epp-common-version>4.17.0.20210314_232645_2d70e05_develop</judo-epp-common-version>
+        <judo-epp-common-version>4.19.0.20210322_021214_af24fa9_develop</judo-epp-common-version>
         <judo-platform-eclipse-version>1.0.0.20210316_005820_f55a524_develop</judo-platform-eclipse-version>
         <judo-tatami-p2-version>1.0.0.20210316_001229_66af4cb_develop</judo-tatami-p2-version>
         <epsilon-runtime-eclipse-version>1.3.0.20210315_223212_a0c434d_develop</epsilon-runtime-eclipse-version>
