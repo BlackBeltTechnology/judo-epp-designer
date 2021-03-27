@@ -96,7 +96,7 @@
     </location>
 
     <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-      <repository location="https://nexus.judo.technology/repository/p2/judo-esm-ui-preview/1.0.0.20210314_221937_54ce140_feature_JNG_2563_AddParallelExecution"/>
+      <repository location="https://nexus.judo.technology/repository/p2/judo-esm-ui-preview/1.0.0.20210327_033444_3529455_develop"/>
       <unit id="hu.blackbelt.judo.esm.ui.preview.feature.feature.group" version="0.0.0"/>
     </location>
 
