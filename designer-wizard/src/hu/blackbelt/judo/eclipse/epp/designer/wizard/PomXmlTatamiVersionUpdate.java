@@ -5,6 +5,8 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IProject;
@@ -20,9 +22,14 @@ import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.core.runtime.IStatus;
 import org.eclipse.core.runtime.Status;
+import org.eclipse.jface.dialogs.MessageDialog;
+import org.eclipse.swt.widgets.Display;
 import org.eclipse.ui.IStartup;
 
 public class PomXmlTatamiVersionUpdate implements IStartup {
+
+	private static final String JUDO_TATAMI_VERSION = "<judo-tatami-version>(.*)</judo-tatami-version>";
+	private static final Pattern JUDO_TATAMI_VERSION_PATTERN = Pattern.compile(JUDO_TATAMI_VERSION);
 
 	private IResourceChangeListener resourceChangeListener;
 	private IWorkspace workspace = ResourcesPlugin.getWorkspace();
@@ -107,15 +114,41 @@ public class PomXmlTatamiVersionUpdate implements IStartup {
         }
         reader.close();
 
-        // replace a word in a file
-        String newtext = oldtext.replaceAll("<judo-tatami-version>(.*)</judo-tatami-version>", "<judo-tatami-version>" + version + "</judo-tatami-version>");
+        Matcher matcher = JUDO_TATAMI_VERSION_PATTERN.matcher(oldtext);
+        if (matcher.find()) {
+        	String versionInPom = matcher.group(1);
 
-        // Get bytes using the file's encoding
-        byte[] bytes = newtext.getBytes(pom.getCharset());
+        	if (!versionInPom.equals(version)) {
+        		
 
-        InputStream source = new ByteArrayInputStream(bytes);
+				final int [] returnCode = new int[1];
+				
+				Display.getDefault().syncExec(new Runnable() {
+				        @Override
+				        public void run() { 
+			                MessageDialog dialog = new MessageDialog(
+			                	      null, "Update JUDO version in pom.xml", null, "The tatami versions are different in the pom.xml and in the designer.\n\n"
+			                	      		+ "  Version in pom.xml: " + versionInPom + "\n"
+			                	      				+ "  Version to update: " + version + "\n"
+			                	      						+ "\nUpdate version?"  ,
+			                	      MessageDialog.QUESTION,
+			                	      new String[] {"Yes", "No"}, 0);
+				
+				           returnCode[0] = dialog.open();
+				        }
+				     });
 
-        pom.setContents(source, IResource.FORCE, null);	
+				if (returnCode[0] == 0) {
+					String newtext = matcher.replaceAll("<judo-tatami-version>" + version + "</judo-tatami-version>");
+				
+					// Get bytes using the file's encoding
+					byte[] bytes = newtext.getBytes(pom.getCharset());
+
+					InputStream source = new ByteArrayInputStream(bytes);
+					pom.setContents(source, IResource.FORCE, null);                  	
+                }
+        	}
+        }
     }
 
 	@Override
