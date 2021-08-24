@@ -63,7 +63,7 @@
         <judo-meta-jcl-version>1.0.1.20210326_234153_3b4d930_develop</judo-meta-jcl-version>
         <judo-meta-measure-version>1.0.0.20210518_100915_a009a81_develop</judo-meta-measure-version>
         <judo-meta-script-version>1.0.1.20210706_234330_d955f06_develop</judo-meta-script-version>
-        <judo-jql-ide-eclipse-version>1.1.0.20210706_234505_b445e05_develop</judo-jql-ide-eclipse-version>
+        <judo-jql-ide-eclipse-version>1.1.0.20210824_145554_6f61841_feature_JNG_2443_JQL_validation_is_slow_and_hinders_JQL_text_editing</judo-jql-ide-eclipse-version>
         <judo-jcl-ide-eclipse-version>1.1.0.20210706_235609_cc3fc25_develop</judo-jcl-ide-eclipse-version>
 
     </properties>
