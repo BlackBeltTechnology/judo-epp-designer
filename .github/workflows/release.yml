@@ -1,0 +1,61 @@
+name: Tagged Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    name: Create Release
+    runs-on: judong
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Get git variables
+        uses: FranzDiebold/github-env-vars-action@v1.2.0
+
+      - name: Print environment variables
+        run: |-
+          echo "GITHUB_REPOSITORY_SLUG=$GITHUB_REPOSITORY_SLUG"
+          echo "GITHUB_REPOSITORY_OWNER=$GITHUB_REPOSITORY_OWNER"
+          echo "GITHUB_REPOSITORY_OWNER_SLUG=$GITHUB_REPOSITORY_OWNER_SLUG"
+          echo "GITHUB_REPOSITORY_NAME=$GITHUB_REPOSITORY_NAME"
+          echo "GITHUB_REPOSITORY_NAME_SLUG=$GITHUB_REPOSITORY_NAME_SLUG"
+          echo "GITHUB_REF_SLUG=$GITHUB_REF_SLUG"
+          echo "GITHUB_REF_NAME=$GITHUB_REF_NAME"
+          echo "GITHUB_REF_NAME_SLUG=$GITHUB_REF_NAME_SLUG"
+          echo "GITHUB_SHA_SHORT=$GITHUB_SHA_SHORT"
+
+      - name: Calculate version number
+        id: version
+        run: |-
+          VERSION_NUMBER=${"${{ github.ref }}":1} 
+          echo "::set-output name=version::${VERSION_NUMBER}"
+            
+      - name: Create Release
+        id: create_release
+        uses: actions/create-release@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: ${{ github.ref }}
+          release_name: Release ${{ github.ref }}
+          body: |-
+            **P2 Update Site:** 
+            https://nexus.judo.technology/#browse/browse:p2:judo-epp-designer%2F${{ steps.version.outputs.version }}
+            Download
+            ========
+            ***MacOS***: 
+            https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-macosx.cocoa.x86_64.tar.gz
+            ***Linux***: 
+            https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-linux.gtk.x86_64.tar.gz
+            ***Linux Debian/Ubuntu***: 
+            https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-linux.gtk.x86_64_all.deb
+            ***Windows ZIP***: 
+            https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-win32.win32.x86_64.zip
+            ***Windows Installer***: 
+            https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-win32.win32.x86_64.exe
+          draft: false
+          prerelease: false
