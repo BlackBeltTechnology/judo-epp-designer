@@ -21,8 +21,7 @@
     <parent>
         <groupId>hu.blackbelt.judo.eclipse.epp</groupId>
         <artifactId>hu.blackbelt.judo.eclipse.epp.designer</artifactId>
-        <version>1.0.0-SNAPSHOT</version>
-        <relativePath>../</relativePath>
+        <version>${revision}</version>
     </parent>
 
     <name>Judo :: Epp :: Package :: Designer</name>

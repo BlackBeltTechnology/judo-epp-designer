@@ -11,7 +11,7 @@ Require-Bundle: org.eclipse.ui,
  hu.blackbelt.judo.meta.esm.model,
  org.eclipse.e4.core.services,
  hu.blackbelt.judo.eclipse.epp.package.designer.wizard;bundle-version="1.0.0"
-Bundle-RequiredExecutionEnvironment: JavaSE-1.8
+Bundle-RequiredExecutionEnvironment: JavaSE-11
 Automatic-Module-Name: hu.blackbelt.judo.eclipse.epp.package.designer.wizard.templatemodel.empty
 Bundle-ActivationPolicy: lazy
 Export-Package: hu.blackbelt.judo.eclipse.epp.designer.templatemodel.emptytemplatemodel
