@@ -178,9 +178,12 @@ jobs:
           release_name: Release v${{ steps.version.outputs.version }}
           body: |-
             **P2 Update Site:** 
+
             https://nexus.judo.technology/#browse/browse:p2:judo-epp-designer%2F${{ steps.version.outputs.version }}
+
             Download
             ========
+
             ***MacOS***: 
             https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-macosx.cocoa.x86_64.tar.gz
             ***Linux***: 
