@@ -449,9 +449,9 @@
 								</goals>
 								<configuration>
 									<serverId>judong-nexus-distribution</serverId>
-									<fromDir>${basedir}/site/target/repository</fromDir>
-									<includes>*/**</includes>
-									<url>dav:https://nexus.judo.technology/repository/p2-judong/</url>
+                                    <fromDir>${basedir}/designer-product/target/products</fromDir>
+                                    <includes>*.tar.gz,*.zip,*.exe,*.deb,*.rpm</includes>
+                                    <url>dav:https://nexus.judo.technology/repository/p2-judong/</url>
 									<toDir>${project-shortname}/${project.version}</toDir>
 								</configuration>
 							</execution>
