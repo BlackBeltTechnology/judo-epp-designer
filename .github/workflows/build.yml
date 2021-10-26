@@ -130,7 +130,7 @@ jobs:
         run: |-
           ./mvnw -B -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
+          -Psign-artifacts,release-judong,build-windows-installer,build-deb-installer \
           install
 
       - name: Release P2
