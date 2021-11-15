@@ -9,6 +9,7 @@
     <elements xsi:type="type:BooleanType" xmi:id="_l_cmqzCnEeqACamZUjRFWQ" name="Boolean"/>
     <elements xsi:type="type:DateType" xmi:id="_l_cmrTCnEeqACamZUjRFWQ" name="Date"/>
     <elements xsi:type="type:TimestampType" xmi:id="_l_cmrjCnEeqACamZUjRFWQ" name="Timestamp"/>
+    <elements xsi:type="type:TimeType" xmi:id="_l_cmrxCnEeqACamZUjRFWQ" name="Time"/>
     <elements xsi:type="type:StringType" xmi:id="_l_cmrzCnEeqACamZUjRFWQ" name="Phone" maxLength="20"/>
     <elements xsi:type="type:StringType" xmi:id="_l_cmsDCnEeqACamZUjRFWQ" name="Text" maxLength="250"/>
     <elements xsi:type="type:StringType" xmi:id="_l_cmsTCnEeqACamZUjRFWQ" name="URL" maxLength="1024"/>
