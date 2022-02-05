@@ -280,6 +280,7 @@
                         <version>1.9</version>
                         <executions>
                             <execution>
+                                <id>deb-installer-x86_64</id>
                                 <phase>verify</phase>
                                 <goals>
                                     <goal>jdeb</goal>
@@ -313,6 +314,7 @@
                         <version>1.9</version>
                         <executions>
                             <execution>
+                                <id>deb-installer-aarch64</id>
                                 <phase>verify</phase>
                                 <goals>
                                     <goal>jdeb</goal>
