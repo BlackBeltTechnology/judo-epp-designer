@@ -49,12 +49,12 @@
         <project-shortname>judo-epp-designer</project-shortname>
         <project-repositoryId>BlackBeltTechnology/judo-epp-designer</project-repositoryId>
 
-        <judo-eclipse-zulu-jdk-version>11.0.13.20211022_193812_df7ccf91_develop</judo-eclipse-zulu-jdk-version>
-        <judo-epp-common-version>4.19.0.20211022_122608_10e6ef76_develop</judo-epp-common-version>
+        <judo-eclipse-zulu-jdk-version>11.0.14.20220204_202811_bba1275c_develop</judo-eclipse-zulu-jdk-version>
+        <judo-epp-common-version>4.22.0.20220204_230123_41dcda45_feature_JNG_3516_UpdateEclipse</judo-epp-common-version>
         <judo-platform-eclipse-version>1.0.0.20220125_214337_d84ed1b5_develop</judo-platform-eclipse-version>
         <judo-tatami-p2-version>1.0.0.20220125_204328_3cafd812_develop</judo-tatami-p2-version>
         <epsilon-runtime-eclipse-version>1.4.0.20211025_235843_5805ea16_develop</epsilon-runtime-eclipse-version>
-        <judo-esm-ui-preview-version>1.0.0.20220125_214345_351db414_develop</judo-esm-ui-preview-version>
+        <judo-esm-ui-preview-version>1.0.0.20220204_235637_9127dfce_feature_JNG_3516_UpdateEclipse</judo-esm-ui-preview-version>
 
         <judo-tatami-version>1.1.0.20220125_202248_c4844849_develop</judo-tatami-version>
 
@@ -540,10 +540,11 @@
 		</profile>
 
         <profile>
-          <id>mac</id>
+          <id>mac-aarch64</id>
           <activation>
             <os>
               <family>mac</family>
+              <arch>aarch64</arch>
             </os>
           </activation>
           <build>
@@ -557,7 +558,7 @@
                                   <environment>
                                       <os>macosx</os>
                                       <ws>cocoa</ws>
-                                      <arch>x86_64</arch>
+                                      <arch>aarch64</arch>
                                   </environment>
                               </environments>
                           </configuration>
@@ -567,12 +568,74 @@
               </pluginManagement>
           </build>
         </profile>
+
         <profile>
-          <id>unix</id>
+          <id>mac-x86_64</id>
+          <activation>
+            <os>
+              <family>mac</family>
+              <arch>x86_64</arch>
+            </os>
+          </activation>
+          <build>
+              <pluginManagement>
+                  <plugins>
+                      <plugin>
+                          <groupId>org.eclipse.tycho</groupId>
+                          <artifactId>target-platform-configuration</artifactId>
+                          <configuration>
+                               <environments>
+                                  <environment>
+                                      <os>macosx</os>
+                                      <ws>cocoa</ws>
+                                      <arch>aarch64</arch>
+                                  </environment>
+                              </environments>
+                          </configuration>
+                      </plugin>
+
+                  </plugins>
+              </pluginManagement>
+          </build>
+        </profile>
+
+        <profile>
+          <id>linux-aarch64</id>
           <activation>
             <os>
               <family>unix</family>
               <name>Linux</name>
+              <arch>aarch64</arch>
+            </os>
+          </activation>
+          <build>
+              <pluginManagement>
+                  <plugins>
+                      <plugin>
+                          <groupId>org.eclipse.tycho</groupId>
+                          <artifactId>target-platform-configuration</artifactId>
+                          <configuration>
+                               <environments>
+                                  <environment>
+                                      <os>linux</os>
+                                      <ws>gtk</ws>
+                                      <arch>aarch64</arch>
+                                  </environment>
+                              </environments>
+                          </configuration>
+                      </plugin>
+                  </plugins>
+              </pluginManagement>
+          </build>
+        </profile>
+
+        <profile>
+          <id>linux-x86_64</id>
+          <activation>
+            <os>
+              <family>unix</family>
+              <name>Linux</name>
+              <arch>x86_64</arch>
             </os>
           </activation>
           <build>
@@ -596,6 +659,7 @@
               </pluginManagement>
           </build>
         </profile>
+
         <profile>
           <id>windows</id>
           <activation>
@@ -646,6 +710,11 @@
                                       <arch>x86_64</arch>
                                   </environment>
                                   <environment>
+                                      <os>linux</os>
+                                      <ws>gtk</ws>
+                                      <arch>aarch64</arch>
+                                  </environment>
+                                  <environment>
                                       <os>win32</os>
                                       <ws>win32</ws>
                                       <arch>x86_64</arch>
@@ -654,6 +723,11 @@
                                       <os>macosx</os>
                                       <ws>cocoa</ws>
                                       <arch>x86_64</arch>
+                                  </environment>
+                                  <environment>
+                                      <os>macosx</os>
+                                      <ws>cocoa</ws>
+                                      <arch>aarch64</arch>
                                   </environment>
                               </environments>
                           </configuration>
