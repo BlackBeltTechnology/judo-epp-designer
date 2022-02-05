@@ -540,10 +540,11 @@
 		</profile>
 
         <profile>
-          <id>mac</id>
+          <id>mac-aarch64</id>
           <activation>
             <os>
               <family>mac</family>
+              <arch>aarch64</arch>
             </os>
           </activation>
           <build>
@@ -557,8 +558,33 @@
                                   <environment>
                                       <os>macosx</os>
                                       <ws>cocoa</ws>
-                                      <arch>x86_64</arch>
+                                      <arch>aarch64</arch>
                                   </environment>
+                              </environments>
+                          </configuration>
+                      </plugin>
+
+                  </plugins>
+              </pluginManagement>
+          </build>
+        </profile>
+
+        <profile>
+          <id>mac-x86_64</id>
+          <activation>
+            <os>
+              <family>mac</family>
+              <arch>x86_64</arch>
+            </os>
+          </activation>
+          <build>
+              <pluginManagement>
+                  <plugins>
+                      <plugin>
+                          <groupId>org.eclipse.tycho</groupId>
+                          <artifactId>target-platform-configuration</artifactId>
+                          <configuration>
+                               <environments>
                                   <environment>
                                       <os>macosx</os>
                                       <ws>cocoa</ws>
@@ -572,12 +598,44 @@
               </pluginManagement>
           </build>
         </profile>
+
         <profile>
-          <id>unix</id>
+          <id>linux-aarch64</id>
           <activation>
             <os>
               <family>unix</family>
               <name>Linux</name>
+              <arch>aarch64</arch>
+            </os>
+          </activation>
+          <build>
+              <pluginManagement>
+                  <plugins>
+                      <plugin>
+                          <groupId>org.eclipse.tycho</groupId>
+                          <artifactId>target-platform-configuration</artifactId>
+                          <configuration>
+                               <environments>
+                                  <environment>
+                                      <os>linux</os>
+                                      <ws>gtk</ws>
+                                      <arch>aarch64</arch>
+                                  </environment>
+                              </environments>
+                          </configuration>
+                      </plugin>
+                  </plugins>
+              </pluginManagement>
+          </build>
+        </profile>
+
+        <profile>
+          <id>linux-x86_64</id>
+          <activation>
+            <os>
+              <family>unix</family>
+              <name>Linux</name>
+              <arch>x86_64</arch>
             </os>
           </activation>
           <build>
@@ -593,11 +651,6 @@
                                       <ws>gtk</ws>
                                       <arch>x86_64</arch>
                                   </environment>
-                                  <environment>
-                                      <os>linux</os>
-                                      <ws>gtk</ws>
-                                      <arch>aarch64</arch>
-                                  </environment>
                               </environments>
                           </configuration>
                       </plugin>
@@ -606,6 +659,7 @@
               </pluginManagement>
           </build>
         </profile>
+
         <profile>
           <id>windows</id>
           <activation>
