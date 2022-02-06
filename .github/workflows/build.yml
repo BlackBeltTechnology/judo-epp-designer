@@ -188,8 +188,10 @@ jobs:
             https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-macosx.cocoa.x86_64.tar.gz
             ***MacOS (Apple silicon)***: 
             https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-macosx.cocoa.aarch64.tar.gz
-            ***Linux***: 
+            ***Linux (x86_64)***: 
             https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-linux.gtk.x86_64.tar.gz
+            ***Linux (aarch64)***: 
+            https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-linux.gtk.aarch64.tar.gz
             ***Linux Debian/Ubuntu (x86_64)***: 
             https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-linux.gtk.x86_64_all.deb
             ***Linux Debian/Ubuntu (aarch64)***: 
