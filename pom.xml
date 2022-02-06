@@ -588,7 +588,7 @@
                                   <environment>
                                       <os>macosx</os>
                                       <ws>cocoa</ws>
-                                      <arch>aarch64</arch>
+                                      <arch>x86_64</arch>
                                   </environment>
                               </environments>
                           </configuration>
