@@ -25,7 +25,6 @@
             <plugin>
                 <groupId>org.eclipse.tycho</groupId>
                 <artifactId>tycho-p2-repository-plugin</artifactId>
-                <version>${tycho-version}</version>
                 <configuration>
                     <includeAllDependencies>true</includeAllDependencies>
                     <repositoryName>${applicationLongName} Build ${project.version}</repositoryName>
@@ -36,7 +35,6 @@
             <plugin>
                 <groupId>org.eclipse.tycho</groupId>
                 <artifactId>tycho-p2-director-plugin</artifactId>
-                <version>${tycho-version}</version>
                 <executions>
                     <execution>
                         <id>materialize-products</id>
@@ -127,7 +125,6 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>build-helper-maven-plugin</artifactId>
-                <version>1.9.1</version>
                 <executions>
                     <execution>
                         <id>parse-version</id>
@@ -271,7 +268,7 @@
             </build>
         </profile>
         <profile>
-            <id>build-deb-installer</id>
+            <id>build-deb-installer-x86_64</id>
             <build>
                 <plugins>
                     <plugin>
@@ -280,6 +277,7 @@
                         <version>1.9</version>
                         <executions>
                             <execution>
+                                <id>deb-installer-x86_64</id>
                                 <phase>verify</phase>
                                 <goals>
                                     <goal>jdeb</goal>
@@ -289,6 +287,40 @@
                                     <dataSet>
                                         <data>
                                             <src>${project.build.directory}/products/${applicationShortName}_${project.version}-linux.gtk.x86_64.tar.gz</src>
+                                            <type>archive</type>
+                                            <mapper>
+                                                <type>perm</type>
+                                                <prefix>/usr/lib/${applicationShortName}</prefix>
+                                            </mapper>
+                                        </data>
+                                    </dataSet>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <profile>
+            <id>build-deb-installer-aarch64</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <artifactId>jdeb</artifactId>
+                        <groupId>org.vafer</groupId>
+                        <version>1.9</version>
+                        <executions>
+                            <execution>
+                                <id>deb-installer-aarch64</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>jdeb</goal>
+                                </goals>
+                                <configuration>
+                                    <deb>${project.build.directory}/products/${applicationShortName}_${project.version}-linux.gtk.aarch64_all.deb</deb>
+                                    <dataSet>
+                                        <data>
+                                            <src>${project.build.directory}/products/${applicationShortName}_${project.version}-linux.gtk.aarch64.tar.gz</src>
                                             <type>archive</type>
                                             <mapper>
                                                 <type>perm</type>
