@@ -130,7 +130,7 @@ jobs:
         run: |-
           ./mvnw -B -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong,build-windows-installer,build-deb-installer \
+          -Psign-artifacts,release-judong,build-windows-installer,build-deb-installer-x86_64,build-deb-installer-aarch64 \
           install
 
       - name: Release P2
@@ -184,12 +184,18 @@ jobs:
             Download
             ========
 
-            ***MacOS***: 
+            ***MacOS (Intel)***: 
             https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-macosx.cocoa.x86_64.tar.gz
-            ***Linux***: 
+            ***MacOS (Apple silicon)***: 
+            https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-macosx.cocoa.aarch64.tar.gz
+            ***Linux (x86_64)***: 
             https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-linux.gtk.x86_64.tar.gz
-            ***Linux Debian/Ubuntu***: 
+            ***Linux (aarch64)***: 
+            https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-linux.gtk.aarch64.tar.gz
+            ***Linux Debian/Ubuntu (x86_64)***: 
             https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-linux.gtk.x86_64_all.deb
+            ***Linux Debian/Ubuntu (aarch64)***: 
+            https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-linux.gtk.aarch64_all.deb
             ***Windows ZIP***: 
             https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-win32.win32.x86_64.zip
             ***Windows Installer***: 
