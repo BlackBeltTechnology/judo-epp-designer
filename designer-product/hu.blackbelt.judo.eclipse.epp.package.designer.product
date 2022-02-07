@@ -43,6 +43,7 @@ openFile
 -javaagent:../Eclipse/lombok.jar
       </vmArgsMac>
       <vmArgsWin>-javaagent:lombok.jar
+-Dorg.eclipse.swt.browser.DefaultType=edge
       </vmArgsWin>
    </launcherArgs>
 
