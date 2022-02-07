@@ -35,6 +35,16 @@ InstallDir "$PROFILE\${FOLDER_NAME}"
 Page directory
 Page instfiles
 
+
+; These are the programs that are needed by ACME Suite.
+Section -Prerequisites
+  SetOutPath $INSTDIR\Prerequisites
+  MessageBox MB_YESNO "Install the Microsoft Edge WebView2?" /SD IDYES IDNO endNetCF
+    File "${EXTRA_DIR}\MicrosoftEdgeWebview2Setup.exe"
+    ExecWait "$INSTDIR\Prerequisites\MicrosoftEdgeWebview2Setup.exe"
+  endNetCF:
+SectionEnd
+
 Section
 
   Var /GLOBAL APPNAMEFULL
