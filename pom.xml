@@ -50,24 +50,24 @@
         <project-repositoryId>BlackBeltTechnology/judo-epp-designer</project-repositoryId>
 
         <judo-eclipse-zulu-jdk-version>11.0.14.20220204_202811_bba1275c_develop</judo-eclipse-zulu-jdk-version>
-        <judo-epp-common-version>4.22.0.20220204_230123_41dcda45_feature_JNG_3516_UpdateEclipse</judo-epp-common-version>
-        <judo-platform-eclipse-version>1.0.0.20220207_075813_57d281ce_feature_JNG_3516_UpdateEclipse</judo-platform-eclipse-version>
-        <judo-tatami-p2-version>1.0.0.20220125_204328_3cafd812_develop</judo-tatami-p2-version>
+        <judo-epp-common-version>4.22.0.20220207_104221_b25849a5_develop</judo-epp-common-version>
+        <judo-platform-eclipse-version>1.0.0.20220208_221243_cf077e2c_develop</judo-platform-eclipse-version>
+        <judo-tatami-p2-version>1.0.0.20220208_214019_d1041b87_develop</judo-tatami-p2-version>
         <epsilon-runtime-eclipse-version>1.4.0.20211025_235843_5805ea16_develop</epsilon-runtime-eclipse-version>
-        <judo-esm-ui-preview-version>1.0.0.20220207_005103_edad5f8d_feature_JNG_3516_UpdateEclipse</judo-esm-ui-preview-version>
+        <judo-esm-ui-preview-version>1.0.0.20220208_221249_3b422b1a_develop</judo-esm-ui-preview-version>
 
-        <judo-tatami-version>1.1.0.20220125_202248_c4844849_develop</judo-tatami-version>
+        <judo-tatami-version>1.1.0.20220208_212014_8431adb2_develop</judo-tatami-version>
 
-        <judo-meta-esm-version>1.1.0.20220206_213617_a9cab066_feature_JNG_3516_UpdateEclipse</judo-meta-esm-version>
-        <judo-meta-ui-version>1.0.0.20220206_225903_887cb112_feature_JNG_3516_UpdateEclipse</judo-meta-ui-version>
-        <judo-meta-asm-version>1.1.0.20220206_225221_ce6e9ce9_feature_JNG_3516_UpdateEclipse</judo-meta-asm-version>
-        <judo-meta-expression-version>1.0.1.20220206_235914_802d05bd_feature_JNG_3516_UpdateEclipse</judo-meta-expression-version>
-        <judo-meta-jql-version>1.0.1.20220206_214900_787b2fdb_feature_JNG_3516_UpdateEclipse</judo-meta-jql-version>
-        <judo-meta-jcl-version>1.0.1.20220206_215148_4b145487_feature_JNG_3516_UpdateEclipse</judo-meta-jcl-version>
-        <judo-meta-measure-version>1.0.0.20220206_224524_91085024_feature_JNG_3516_UpdateEclipse</judo-meta-measure-version>
-        <judo-meta-script-version>1.0.1.20220207_000550_d693ee17_feature_JNG_3516_UpdateEclipse</judo-meta-script-version>
-        <judo-jql-ide-eclipse-version>1.1.0.20220207_004200_6fd7dd7d_feature_JNG_3516_UpdateEclipse</judo-jql-ide-eclipse-version>
-        <judo-jcl-ide-eclipse-version>1.1.0.20220207_004444_d4e05604_feature_JNG_3516_UpdateEclipse</judo-jcl-ide-eclipse-version>
+        <judo-meta-esm-version>1.1.0.20220208_205625_7d624d23_develop</judo-meta-esm-version>
+        <judo-meta-ui-version>1.0.0.20220208_205728_a9c21e0a_develop</judo-meta-ui-version>
+        <judo-meta-asm-version>1.1.0.20220208_205620_7d1d86c0_develop</judo-meta-asm-version>
+        <judo-meta-expression-version>1.0.1.20220208_211010_2ae3982d_develop</judo-meta-expression-version>
+        <judo-meta-jql-version>1.0.1.20220208_205036_f329fbd1_develop</judo-meta-jql-version>
+        <judo-meta-jcl-version>1.0.1.20220208_205340_18e14dd1_develop</judo-meta-jcl-version>
+        <judo-meta-measure-version>1.0.0.20220208_205636_94f73b06_develop</judo-meta-measure-version>
+        <judo-meta-script-version>1.0.1.20220208_211444_ddbb2416_develop</judo-meta-script-version>
+        <judo-jql-ide-eclipse-version>1.1.0.20220208_211450_4ba98d2c_develop</judo-jql-ide-eclipse-version>
+        <judo-jcl-ide-eclipse-version>1.1.0.20220208_211836_e1dfc8cf_develop</judo-jcl-ide-eclipse-version>
     </properties>
     <prerequisites>
         <maven>3.5.0</maven>
@@ -305,7 +305,7 @@
                                         </goals>
                                     </pluginExecutionFilter>
                                     <action>
-                                        <ignore></ignore>
+                                        <ignore />
                                     </action>
                                 </pluginExecution>
                                 
@@ -325,7 +325,7 @@
                                         </goals>
                                     </pluginExecutionFilter>
                                     <action>
-                                        <ignore></ignore>
+                                        <ignore />
                                     </action>
                                 </pluginExecution>
 
@@ -345,7 +345,7 @@
                                 		</goals>
                                 	</pluginExecutionFilter>
                                 	<action>
-                                		<ignore></ignore>
+                                		<ignore />
                                 	</action>
                                 </pluginExecution>
                                 <pluginExecution>
@@ -379,7 +379,7 @@
     									</goals>
     								</pluginExecutionFilter>
     								<action>
-    									<ignore></ignore>
+    									<ignore />
     								</action>
     							</pluginExecution>
                             </pluginExecutions>
