@@ -72,7 +72,7 @@
             <plugin>
               <groupId>name.abuchen</groupId>
               <artifactId>fix-info-plist-maven-plugin</artifactId>
-              <version>1.5</version>
+              <version>1.7</version>
               <executions>
                 <execution>
                   <id>fix-info-plist</id>
@@ -108,6 +108,12 @@
                       <name>NSAppTransportSecurity</name>
                       <value><![CDATA[<dict><key>NSAllowsArbitraryLoads</key><true/></dict>]]></value>
                   </property>
+
+                  <property>
+                      <name>NSRequiresAquaSystemAppearance</name>
+                      <value><![CDATA[<true/>]]></value>
+                  </property>
+
                 </properties>
               </configuration>
             </plugin>
