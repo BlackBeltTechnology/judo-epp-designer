@@ -58,7 +58,7 @@
 
         <judo-tatami-version>1.1.0.20220222_214009_01b81a1a_develop</judo-tatami-version>
 
-        <judo-meta-esm-version>1.1.0.20220222_211540_d9c63dd9_develop</judo-meta-esm-version>
+        <judo-meta-esm-version>1.1.0.20220223_171211_33f80116_feature_JNG_3542_FixingInputRange</judo-meta-esm-version>
         <judo-meta-ui-version>1.0.0.20220222_211641_95b11853_develop</judo-meta-ui-version>
         <judo-meta-asm-version>1.1.0.20220222_211534_9f9ca295_develop</judo-meta-asm-version>
         <judo-meta-expression-version>1.0.1.20220222_212930_039c09f5_develop</judo-meta-expression-version>
