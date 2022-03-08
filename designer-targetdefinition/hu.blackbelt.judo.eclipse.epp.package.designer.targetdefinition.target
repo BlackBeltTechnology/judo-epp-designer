@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <?pde?>
-<target includeMode="feature" name="hu.blackbelt.judo.eclipse.epp.package.designer.targetdefinition.target" sequenceNumber="1645636598520">
+<target includeMode="feature" name="hu.blackbelt.judo.eclipse.epp.package.designer.targetdefinition.target" sequenceNumber="1646738011624">
   <locations>
     <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
       <repository location="https://nexus.judo.technology/repository/p2/judo-eclipse-zulu-jdk/11.0.14.20220204_202811_bba1275c_develop"/>
@@ -29,8 +29,7 @@
     </location>
 
     <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-<!--      <repository location="https://nexus.judo.technology/repository/p2/judo-meta-esm/1.1.0.20220223_171211_33f80116_feature_JNG_3542_FixingInputRange"/> -->
-      <repository location="file:/Project/judo-ng/models/judo-meta-esm/site/target/repository/"/>
+      <repository location="https://nexus.judo.technology/repository/p2/judo-meta-esm/1.1.0.20220308_102105_20e70ac8_feature_JNG_3612_AddM2E"/>
       <unit id="hu.blackbelt.judo.meta.esm.designer.feature.feature.group" version="0.0.0"/>
       <unit id="hu.blackbelt.judo.meta.esm.feature.feature.group" version="0.0.0"/>
     </location>
