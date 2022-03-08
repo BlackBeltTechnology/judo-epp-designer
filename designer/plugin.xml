@@ -78,6 +78,34 @@
          </property>
       </product>
    </extension>
+
+    
+	<extension point="org.eclipse.ui.navigator.navigatorContent">
+        <commonFilter
+            description="Hides *.aird resources"
+            id="hu.blackbelt.judo.meta.esm.designer.wizard.wizard.commonFilter.hideAird"
+            name="*.aird resources"
+            activeByDefault="true">
+            <filterExpression>
+                <and>
+                    <adapt type="org.eclipse.core.resources.IResource">
+                        <test property="org.eclipse.core.resources.name" value="*.aird"/>
+                    </adapt>
+                </and>
+            </filterExpression>
+        </commonFilter>
+    </extension>
+    
+    <extension point="org.eclipse.ui.navigator.viewer">
+        <viewerContentBinding
+              viewerId="org.eclipse.sirius.ui.tools.views.model.explorer">
+              <includes>
+                <contentExtension pattern="hu.blackbelt.judo.meta.esm.designer.wizard.wizard.commonFilter.hideAird"/> 
+              </includes>
+        </viewerContentBinding>
+    </extension>
+    
+    
     <!-- Make sure the 'launch' action sets are available with the modeling perspective, see bug 5180 -->
    <extension point="org.eclipse.ui.perspectiveExtensions">
 	<perspectiveExtension targetID="org.eclipse.sirius.ui.tools.perspective.modeling">

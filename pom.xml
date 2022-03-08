@@ -404,10 +404,6 @@
                 <module>designer</module>
                 <module>designer-feature</module>
                 <module>designer-product</module>
-                <module>designer-defaultmodelfactory</module>
-                <module>designer-wizard</module>
-                <module>designer-templatemodel-default</module>
-                <module>designer-templatemodel-empty</module>
             </modules>
         </profile>
         
