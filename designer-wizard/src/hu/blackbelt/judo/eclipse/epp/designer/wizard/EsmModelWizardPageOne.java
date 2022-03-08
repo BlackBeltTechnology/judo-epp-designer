@@ -29,6 +29,7 @@ import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Label;
 import org.eclipse.swt.widgets.Text;
+import hu.blackbelt.judo.meta.esm.designer.templatemodel.provider.EsmTemplateModelProvider;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 
 public class EsmModelWizardPageOne extends WizardPage {
