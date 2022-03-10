@@ -208,7 +208,6 @@ Java and all Java-based trademarks are trademarks of Oracle Corporation in the U
       <feature id="org.eclipse.platform" installMode="root"/>
       <feature id="org.eclipse.sirius.runtime.ide.ui" installMode="root"/>
       <feature id="org.eclipse.sirius.properties.feature" installMode="root"/>
-      <feature id="hu.blackbelt.judo.platform.eclipse.feature" installMode="root"/>
       <feature id="net.mihai-nita.ansicon" installMode="root"/>
       <feature id="org.eclipse.jdt" installMode="root"/>
       <feature id="hu.blackbelt.judo.jql.ide.eclipse.feature" installMode="root"/>
@@ -219,6 +218,9 @@ Java and all Java-based trademarks are trademarks of Oracle Corporation in the U
       <feature id="hu.blackbelt.judo.meta.measure.feature" installMode="root"/>
       <feature id="hu.blackbelt.judo.tatami.esm2ui.feature" installMode="root"/>
       <feature id="hu.blackbelt.judo.esm.ui.preview.feature" installMode="root"/>
+      <feature id="org.eclipse.m2e.feature" installMode="root"/>
+      <feature id="org.eclipse.m2e.lemminx.feature" installMode="root"/>
+      <feature id="org.eclipse.m2e.logback.feature" installMode="root"/>
    </features>
 
    <configurations>
