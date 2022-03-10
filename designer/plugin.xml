@@ -152,7 +152,7 @@
 <!--		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.sirius.*"/> -->
 			<activityPatternBinding  activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.sirius.ui.modelingproject.wizard"/>
 			<activityPatternBinding  activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.sirius.ui.session.creation"/>
-		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.pde.*"/>
+<!--		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.pde.*"/> -->
 		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.mylyn.*"/>
 		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.ui.run.*"/>
 <!--    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.ui.newWizards"/> -->
@@ -215,7 +215,6 @@
     		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.ui.actions.OpenDebugConfigurations"/>
     		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.internal.ui.actions.DebugWithConfigurationAction"/>
     		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.internal.ui.actions.DebugHistoryMenuAction"/>
-
     		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.ui.breakpointActionSet"/>
 
     		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.ui.profileActionSet"/>
@@ -223,5 +222,12 @@
 
 			<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.ui.launchGroup.debug"/>
 			<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.ui.launchGroup.profile"/>
+
+			<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/asciidoctoreditor.popup.any"/>
+			<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern="org.eclipse.debug.ui.launchActionSet/org.eclipse.debug.internal.ui.actions.DebugWithConfigurationAction"/>
+
+
+
+
        </extension>
 </plugin>
