@@ -94,6 +94,24 @@
                 </and>
             </filterExpression>
         </commonFilter>
+
+		<!--
+		<commonFilter id="org.eclipse.ui.navigator.resources.filters.SpecifyAnIdForYourFileType" 
+		             name="%filters.SpecifyAnIdForYourFileType.name" 
+		             description="%filters.SpecifyAnIdForYourFileType.description"
+		             activeByDefault="true">
+		  <filterExpression>
+		      <and>
+		         <instanceof value="org.eclipse.core.resources.IFile"/>
+		         <test property="org.eclipse.core.resources.name" value="your specific file"/>
+		      </and>
+		   </filterExpression>
+		</commonFilter>
+		plugin.properties
+
+		filters.SpecifyAnIdForYourFileType.name=your specific file files
+		filters.SpecifyAnIdForYourFileType.description=Hides files that match your specific file
+		-->
     </extension>
     
     <extension point="org.eclipse.ui.navigator.viewer">
@@ -207,7 +225,6 @@
     		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.ui.DebugPreferencePage"/>
     		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.ui.DebugActionGroupsPreferencePage"/>
     		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.ui.StringVariablePreferencePage"/>
-    		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.ui.DebugPreferencePage"/>
     		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.ui.DebugPreferencePage"/>
     		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.ui.debugActionSet"/>
     		<activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.debug.internal.ui.actions.DebugWithConfigurationAction"/>
