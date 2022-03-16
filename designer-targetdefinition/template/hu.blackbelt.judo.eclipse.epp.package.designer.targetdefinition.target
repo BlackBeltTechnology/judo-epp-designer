@@ -26,18 +26,19 @@
       <unit id="org.eclipse.jdt.feature.group" version="0.0.0"/>
       <unit id="net.mihai-nita.ansicon.feature.group" version="0.0.0"/>
       <unit id="net.mihai-nita.externalfilter.feature.group" version="0.0.0"/>
+      <unit id="com.ianbrandt.tools.m2e.mdp.feature.feature.group" version="0.0.0"/> 
+      <unit id="org.eclipse.m2e.feature.feature.group" version="0.0.0"/>
+      <unit id="org.eclipse.m2e.lemminx.feature.feature.group" version="0.0.0"/>
+      <unit id="org.eclipse.m2e.logback.feature.feature.group" version="0.0.0"/>
+      <unit id="org.eclipse.sirius.runtime.feature.group" version="0.0.0"/>
+      <unit id="org.sonatype.tycho.m2e.feature.feature.group" version="0.0.0"/>
+      <unit id="m2e.chromatic.feature.feature.group" version="0.0.0"/>
     </location>
 
     <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
       <repository location="${judo-meta-esm-location}"/>
       <unit id="hu.blackbelt.judo.meta.esm.designer.feature.feature.group" version="0.0.0"/>
       <unit id="hu.blackbelt.judo.meta.esm.feature.feature.group" version="0.0.0"/>
-    </location>
-
-    <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-      <repository location="${judo-platform-eclipse-location}"/>
-      <unit id="hu.blackbelt.judo.platform.eclipse.feature.feature.group" version="0.0.0"/>
-      <unit id="hu.blackbelt.judo.platform.eclipse.feature.source.feature.group" version="0.0.0"/>
     </location>
 
     <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
