@@ -39,7 +39,7 @@
     <properties>
         <revision>1.0.0-SNAPSHOT</revision>
         <maven>3.8.3</maven>
-        <tycho-version>2.6.0</tycho-version>
+        <tycho-version>2.7.3</tycho-version>
         <tycho-extras-version>${tycho-version}</tycho-extras-version>
         <tycho.scmUrl>scm:git:https://github.com/BlackBeltTechnology/judo-epp-designer.git</tycho.scmUrl>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -50,23 +50,21 @@
         <project-repositoryId>BlackBeltTechnology/judo-epp-designer</project-repositoryId>
 
         <judo-eclipse-zulu-jdk-version>11.0.14.20220301_152411_f177761a_develop</judo-eclipse-zulu-jdk-version>
-        <judo-epp-common-version>4.22.0.20220316_195019_68b6d470_develop</judo-epp-common-version>
+		<judo-epp-common-version>4.23.0.20220617_120427_1e370db3_develop</judo-epp-common-version>
         <judo-tatami-p2-version>1.0.0.20220427_100307_dfb5ee91_develop</judo-tatami-p2-version>
-        <epsilon-runtime-eclipse-version>1.4.0.20220316_214959_b720d1b7_develop</epsilon-runtime-eclipse-version>
-        <judo-esm-ui-preview-version>1.0.0.20220427_101355_37f3a3f8_develop</judo-esm-ui-preview-version>
+        <epsilon-runtime-eclipse-version>1.4.0.20220616_120313_0d84d4a0_develop</epsilon-runtime-eclipse-version>
+        <judo-esm-ui-preview-version>1.0.0.20220617_161547_68543eaf_feature_JNG_3784_FixingCrash</judo-esm-ui-preview-version>
 
-        <judo-tatami-version>1.1.0.20220411_100226_8bf5bb27_develop</judo-tatami-version>
-
-        <judo-meta-esm-version>1.1.0.20220405_162202_08801cc6_develop</judo-meta-esm-version>
-        <judo-meta-ui-version>1.0.0.20220405_162301_6a7e3462_develop</judo-meta-ui-version>
-        <judo-meta-asm-version>1.1.0.20220405_162156_c69f1a74_develop</judo-meta-asm-version>
-        <judo-meta-expression-version>1.0.1.20220405_162647_f55885a1_develop</judo-meta-expression-version>
-        <judo-meta-jql-version>1.0.1.20220405_161348_f273cd5a_develop</judo-meta-jql-version>
-        <judo-meta-jcl-version>1.0.1.20220405_161807_52e7b547_develop</judo-meta-jcl-version>
-        <judo-meta-measure-version>1.0.0.20220405_162220_28539f03_develop</judo-meta-measure-version>
-        <judo-meta-script-version>1.0.1.20220405_163241_c9ac58dd_develop</judo-meta-script-version>
-        <judo-jql-ide-eclipse-version>1.1.0.20220405_163248_c2b89d8e_develop</judo-jql-ide-eclipse-version>
-        <judo-jcl-ide-eclipse-version>1.1.0.20220405_163755_de36ba1f_develop</judo-jcl-ide-eclipse-version>
+        <judo-meta-esm-version>1.1.0.20220617_163909_f8e8cda8_develop</judo-meta-esm-version>
+		<judo-meta-ui-version>1.0.0.20220617_110709_85a39299_feature_JNG_3784_FixingTycho</judo-meta-ui-version>
+        <judo-meta-asm-version>1.1.0.20220617_110521_ddbfbfec_feature_JNG_3784_FixingTycho</judo-meta-asm-version>
+        <judo-meta-expression-version>1.0.1.20220616_235047_08db5e0f_feature_JNG_3784_FixingTycho</judo-meta-expression-version>
+        <judo-meta-jcl-version>1.0.1.20220616_234910_c257cce9_feature_JNG_3784_FixingTycho</judo-meta-jcl-version>
+        <judo-meta-jql-version>1.0.1.20220616_233726_d15ba154_feature_JNG_3784_FixingTycho</judo-meta-jql-version>
+        <judo-meta-measure-version>1.0.0.20220616_233813_180a2739_feature_JNG_3784_FixingTycho</judo-meta-measure-version>
+        <judo-meta-script-version>1.0.1.20220617_000006_afb5f10d_feature_JNG_3784_FixingTycho</judo-meta-script-version>
+        <judo-jql-ide-eclipse-version>1.1.0.20220617_155907_b885a132_feature_JNG_3784_FixingCrash</judo-jql-ide-eclipse-version>
+        <judo-jcl-ide-eclipse-version>1.1.0.20220617_161018_8f49bda8_feature_JNG_3769_Improve_logging</judo-jcl-ide-eclipse-version>
     </properties>
     <prerequisites>
         <maven>3.5.0</maven>
