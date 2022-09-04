@@ -51,21 +51,21 @@
 
         <judo-eclipse-zulu-jdk-version>11.0.15.20220628_204554_4ebcc312_develop</judo-eclipse-zulu-jdk-version>
 		<judo-epp-common-version>4.23.0.20220617_120427_1e370db3_develop</judo-epp-common-version>
-        <judo-tatami-p2-version>1.0.0.20220902_204446_39b421bc_develop</judo-tatami-p2-version>
+        <judo-tatami-p2-version>1.0.0.20220904_234250_7732ff19_develop</judo-tatami-p2-version>
         <epsilon-runtime-eclipse-version>1.4.0.20220629_124147_7f70e44e_develop</epsilon-runtime-eclipse-version>
-        <judo-esm-ui-preview-version>1.0.0.20220902_205312_c643312d_develop</judo-esm-ui-preview-version>
+        <judo-esm-ui-preview-version>1.0.0.20220904_235134_b6c0c21b_develop</judo-esm-ui-preview-version>
 
         <judo-meta-esm-version>1.1.0.20220831_205922_ce084765_develop</judo-meta-esm-version>
 		<judo-meta-ui-version>1.0.0.20220629_125135_0e807c2b_develop</judo-meta-ui-version>
         <judo-meta-asm-version>1.1.0.20220901_121048_5b18a69d_develop</judo-meta-asm-version>
         <judo-meta-expression-version>1.0.1.20220902_155839_54554c59_develop</judo-meta-expression-version>
-        <judo-meta-expression-esm-version>1.0.1.20220904_211022_4fd2a9b6_feature_JNG_3988_EvlInvocationTargetExceotion</judo-meta-expression-esm-version>
+        <judo-meta-expression-esm-version>1.0.1.20220904_230732_569bf4e3_develop</judo-meta-expression-esm-version>
         <judo-meta-jcl-version>1.0.1.20220902_155504_9ae32ba7_develop</judo-meta-jcl-version>
         <judo-meta-jql-version>1.0.1.20220901_121131_aff994b2_develop</judo-meta-jql-version>
         <judo-meta-measure-version>1.0.0.20220901_121041_607ea7b1_develop</judo-meta-measure-version>
-        <judo-meta-script-version>1.0.1.20220902_160505_ad0abb13_develop</judo-meta-script-version>
-        <judo-jql-ide-eclipse-version>1.1.0.20220904_211622_c1e50c3b_feature_JNG_3988_EvlInvocationTargetExceotion</judo-jql-ide-eclipse-version>
-        <judo-jcl-ide-eclipse-version>1.1.0.20220904_212432_4fbbf508_feature_JNG_3988_EvlInvocationTargetExceotion</judo-jcl-ide-eclipse-version>
+        <judo-meta-script-version>1.0.1.20220904_231455_8e9253c3_develop</judo-meta-script-version>
+        <judo-jql-ide-eclipse-version>1.1.0.20220904_231500_1b234a6a_develop</judo-jql-ide-eclipse-version>
+        <judo-jcl-ide-eclipse-version>1.1.0.20220904_231935_0d545c0b_develop</judo-jcl-ide-eclipse-version>
     </properties>
     <prerequisites>
         <maven>3.5.0</maven>
