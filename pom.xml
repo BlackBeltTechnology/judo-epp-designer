@@ -49,8 +49,8 @@
         <project-shortname>judo-epp-designer</project-shortname>
         <project-repositoryId>BlackBeltTechnology/judo-epp-designer</project-repositoryId>
 
-        <judo-eclipse-zulu-jdk-version>11.0.15.20220628_204554_4ebcc312_develop</judo-eclipse-zulu-jdk-version>
-		<judo-epp-common-version>4.23.0.20220617_120427_1e370db3_develop</judo-epp-common-version>
+        <judo-eclipse-zulu-jdk-version>11.0.16</judo-eclipse-zulu-jdk-version>
+		<judo-epp-common-version>4.23.0.20220919_071730</judo-epp-common-version>
         <judo-tatami-p2-version>1.0.0.20220909_121603_dba80bf4_develop</judo-tatami-p2-version>
         <epsilon-runtime-eclipse-version>1.5.0.20220916_075622</epsilon-runtime-eclipse-version>
         <judo-esm-ui-preview-version>1.0.0.20220909_122443_82ca3e82_develop</judo-esm-ui-preview-version>
@@ -476,6 +476,7 @@
 							<serverId>ossrh</serverId>
 							<nexusUrl>https://oss.sonatype.org/</nexusUrl>
 							<autoReleaseAfterClose>true</autoReleaseAfterClose>
+                            <stagingProgressTimeoutMinutes>15</stagingProgressTimeoutMinutes>
 						</configuration>
 					</plugin>
 
