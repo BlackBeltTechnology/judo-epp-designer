@@ -49,11 +49,10 @@
         <project-shortname>judo-epp-designer</project-shortname>
         <project-repositoryId>BlackBeltTechnology/judo-epp-designer</project-repositoryId>
 
-        <judo-eclipse-zulu-jdk-version>11.0.16.20220923_132706_abe61764_develop</judo-eclipse-zulu-jdk-version>
-		<judo-epp-common-version>4.23.1</judo-epp-common-version>
+        <judo-epp-common-version>4.26.0.20230109_151320_12e789e5_feature_JNG_4204_Java17</judo-epp-common-version>
         <judo-tatami-p2-version>1.0.0.20230106_042010_1fcd73cc_develop</judo-tatami-p2-version>
         <epsilon-runtime-eclipse-version>1.5.4.20230104_100116_1be597ba_develop</epsilon-runtime-eclipse-version>
-        <judo-esm-ui-preview-version>1.0.0.20230106_042216_32dd3a60_develop</judo-esm-ui-preview-version>
+        <judo-esm-ui-preview-version>1.0.0.20230109_162931_12a4e36f_feature_JNG_4204_Java17</judo-esm-ui-preview-version>
 
         <judo-meta-esm-version>1.1.1.20230104_100946_58cce477_develop</judo-meta-esm-version>
 		<judo-meta-ui-version>1.0.1.20230104_101017_35c9244e_develop</judo-meta-ui-version>
@@ -71,6 +70,110 @@
         <maven>3.5.0</maven>
     </prerequisites>
 
+    <repositories>
+        <repository>
+            <id>justj</id>
+            <url>https://download.eclipse.org/justj/jres/17/updates/release/</url>
+            <layout>p2</layout>
+        </repository>
+
+        <repository>
+            <id>jetty</id>
+            <url>mvn:org.eclipse.jetty:jetty-p2:11.0.9:zip:p2site</url>
+            <layout>p2</layout>
+        </repository>
+
+        <repository>
+            <id>judo-meta-esm</id>
+            <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.esm.site:${judo-meta-esm-version}:zip</url>
+            <layout>p2</layout>
+        </repository>
+
+        <repository>
+            <id>judo-meta-ui</id>
+            <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.ui.site:${judo-meta-ui-version}:zip</url>
+            <layout>p2</layout>
+        </repository>
+
+        <repository>
+            <id>judo-meta-asm</id>
+            <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.asm.site:${judo-meta-asm-version}:zip</url>
+            <layout>p2</layout>
+        </repository>
+
+        <repository>
+            <id>judo-meta-expression</id>
+            <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.expression.site:${judo-meta-expression-version}:zip</url>
+            <layout>p2</layout>
+        </repository>
+
+        <repository>
+            <id>judo-meta-expression-esm</id>
+            <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.expression.esm.site:${judo-meta-expression-esm-version}:zip</url>
+            <layout>p2</layout>
+        </repository>
+
+        <repository>
+            <id>judo-meta-jql</id>
+            <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.jql.site:${judo-meta-jql-version}:zip</url>
+            <layout>p2</layout>
+        </repository>
+
+        <repository>
+            <id>judo-meta-jcl</id>
+            <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.jcl.site:${judo-meta-jcl-version}:zip</url>
+            <layout>p2</layout>
+        </repository>
+
+        <repository>
+            <id>judo-meta-script</id>
+            <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.script.site:${judo-meta-script-version}:zip</url>
+            <layout>p2</layout>
+        </repository>
+
+        <repository>
+            <id>judo-meta-measure</id>
+            <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.measure.site:${judo-meta-measure-version}:zip</url>
+            <layout>p2</layout>
+        </repository>
+
+        <repository>
+            <id>judo-jql-ide-eclipse</id>
+            <url>mvn:hu.blackbelt.judo:hu.blackbelt.judo.jql.ide.site:${judo-jql-ide-eclipse-version}:zip</url>
+            <layout>p2</layout>
+        </repository>
+
+        <repository>
+            <id>judo-jcl-ide-eclipse</id>
+            <url>mvn:hu.blackbelt.judo:hu.blackbelt.judo.jcl.ide.site:${judo-jcl-ide-eclipse-version}:zip</url>
+            <layout>p2</layout>
+        </repository>
+
+        <repository>
+            <id>judo-tatami-p2</id>
+            <url>mvn:hu.blackbelt.eclipse:judo-tatami-p2:${judo-tatami-p2-version}:zip:site</url>
+            <layout>p2</layout>
+        </repository>
+
+        <repository>
+            <id>judo-esm-ui-preview</id>
+            <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.esm.ui.preview.site:${judo-esm-ui-preview-version}:zip</url>
+            <layout>p2</layout>
+        </repository>
+
+        <repository>
+            <id>epsilon-runtime-eclipse</id>
+            <url>mvn:hu.blackbelt.epsilon:hu.blackbelt.epsilon.runtime.site:${epsilon-runtime-eclipse-version}:zip</url>
+            <layout>p2</layout>
+        </repository>
+
+        <repository>
+            <id>judo-epp-commons</id>
+            <url>mvn:hu.blackbelt.judo.eclipse.epp:hu.blackbelt.judo.eclipse.epp.package.common.site:${judo-epp-common-version}:zip</url>
+            <layout>p2</layout>
+        </repository>
+    </repositories>
+
     <build>
         <plugins>
             
@@ -83,8 +186,13 @@
             <plugin>
                 <groupId>org.eclipse.tycho</groupId>
                 <artifactId>target-platform-configuration</artifactId>
+
                 <configuration>
                     <includePackedArtifacts>true</includePackedArtifacts>
+                    <executionEnvironment>org.eclipse.justj.openjdk.hotspot.jre.full.stripped-17</executionEnvironment>
+                    <!--
+                    <resolveWithExecutionEnvironmentConstraints>false</resolveWithExecutionEnvironmentConstraints>
+                    -->
                     <!-- The Parallel Package feature.xml includes a number of other
                      features that are marked as optional, and unfortunately they
                      seem to be missing in Mars. Ignoring these options features
@@ -93,6 +201,7 @@
                      <optionalDependencies>ignore</optionalDependencies>
                      </dependency-resolution>
                      -->
+                    <!--
                     <target>
                         <artifact>
 						    <groupId>hu.blackbelt.judo.eclipse.epp</groupId>
@@ -100,6 +209,13 @@
                             <version>${project.version}</version>
                         </artifact>
                     </target>
+                    -->
+                    <dependency-resolution>
+                        <profileProperties>
+                            <org.eclipse.justj.buildtime>true</org.eclipse.justj.buildtime>
+                        </profileProperties>
+                    </dependency-resolution>
+
                 </configuration>
             </plugin>
             
@@ -125,7 +241,8 @@
                     <sourceReferences>
                         <generate>true</generate>
                     </sourceReferences>
-                </configuration>            </plugin>
+                </configuration>
+            </plugin>
 
 
             <plugin>
@@ -398,7 +515,6 @@
                 </property>
             </activation>
             <modules>
-                <module>designer-targetdefinition</module>
                 <module>designer</module>
                 <module>designer-feature</module>
                 <module>designer-product</module>

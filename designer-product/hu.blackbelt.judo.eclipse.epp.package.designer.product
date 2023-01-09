@@ -27,7 +27,7 @@ openFile
       <programArgsLin>--launcher.GTK_version
 2
       </programArgsLin>
-      <vmArgs>-Dosgi.requiredJavaVersion=11
+      <vmArgs>-Dosgi.requiredJavaVersion=17
 -Dosgi.instance.area.default=@user.home/judo-designer-workspace
 -Xms256m
 -Xmx1024m
@@ -201,7 +201,7 @@ Java and all Java-based trademarks are trademarks of Oracle Corporation in the U
    </plugins>
 
    <features>
-      <feature id="hu.blackbelt.judo.eclipse.jdk.zulu.feature" installMode="root"/>
+      <feature id="org.eclipse.justj.openjdk.hotspot.jre.full.stripped" installMode="root"/>
       <feature id="hu.blackbelt.judo.eclipse.epp.package.designer.feature" installMode="root"/>
       <feature id="hu.blackbelt.judo.meta.esm.feature" installMode="root"/>
       <feature id="hu.blackbelt.judo.meta.esm.designer.feature" installMode="root"/>
@@ -221,7 +221,9 @@ Java and all Java-based trademarks are trademarks of Oracle Corporation in the U
       <feature id="org.eclipse.m2e.feature" installMode="root"/>
       <feature id="org.eclipse.m2e.lemminx.feature" installMode="root"/>
       <feature id="org.eclipse.m2e.logback.feature" installMode="root"/>
-      <feature id="m2e.chromatic.feature" installMode="root"/>
+      <feature id="org.eclipse.linuxtools.docker.feature"/>
+      <feature id="org.eclipse.linuxtools.docker.editor.ls.feature"/>
+      <feature id="org.eclipse.epp.mpc" installMode="root"/>
    </features>
 
    <configurations>

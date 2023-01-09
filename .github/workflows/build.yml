@@ -103,22 +103,6 @@ jobs:
           -Dtycho.mode=maven \
           versions:set
 
-      - name: Update target definition
-        run: |-
-          ./mvnw -B -Dstyle.color=always \
-          -Dtycho.mode=maven  \
-          -P update-target-versions \
-          -f ./designer-targetdefinition/pom.xml \
-          install
-
-#      - name: Update category
-#        run: |-
-#          ./mvnw -B -Dstyle.color=always \
-#          -Dtycho.mode=maven \
-#          -P update-category-versions \
-#          -f ./designer-site/pom.xml \
-#          validate
-
       - name: Set tycho version
         run: |-
           ./mvnw -B -Dstyle.color=always \
@@ -174,10 +158,6 @@ jobs:
           tag_name: v${{ steps.version.outputs.version }}
           release_name: Release v${{ steps.version.outputs.version }}
           body: |-
-            **P2 Update Site:** 
-
-            https://nexus.judo.technology/#browse/browse:p2:judo-epp-designer%2F${{ steps.version.outputs.version }}
-
             Download
             ========
 
