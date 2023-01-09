@@ -49,10 +49,10 @@
         <project-shortname>judo-epp-designer</project-shortname>
         <project-repositoryId>BlackBeltTechnology/judo-epp-designer</project-repositoryId>
 
-		<judo-epp-common-version>4.23.1</judo-epp-common-version>
+        <judo-epp-common-version>4.26.0.20230109_151320_12e789e5_feature_JNG_4204_Java17</judo-epp-common-version>
         <judo-tatami-p2-version>1.0.0.20230106_042010_1fcd73cc_develop</judo-tatami-p2-version>
         <epsilon-runtime-eclipse-version>1.5.4.20230104_100116_1be597ba_develop</epsilon-runtime-eclipse-version>
-        <judo-esm-ui-preview-version>1.0.0.20230106_042216_32dd3a60_develop</judo-esm-ui-preview-version>
+        <judo-esm-ui-preview-version>1.0.0.20230109_162931_12a4e36f_feature_JNG_4204_Java17</judo-esm-ui-preview-version>
 
         <judo-meta-esm-version>1.1.1.20230104_100946_58cce477_develop</judo-meta-esm-version>
 		<judo-meta-ui-version>1.0.1.20230104_101017_35c9244e_develop</judo-meta-ui-version>
@@ -172,13 +172,6 @@
             <url>mvn:hu.blackbelt.judo.eclipse.epp:hu.blackbelt.judo.eclipse.epp.package.common.site:${judo-epp-common-version}:zip</url>
             <layout>p2</layout>
         </repository>
-
-        <repository>
-            <id>judo-zulu-jdk</id>
-            <url>mvn:hu.blackbelt.judo.eclipse.jdk.zulu:hu.blackbelt.judo.eclipse.jdk.zulu.updatesite:${judo-eclipse-zulu-jdk-version}:zip</url>
-            <layout>p2</layout>
-        </repository>
-
     </repositories>
 
     <build>
@@ -248,7 +241,8 @@
                     <sourceReferences>
                         <generate>true</generate>
                     </sourceReferences>
-                </configuration>            </plugin>
+                </configuration>
+            </plugin>
 
 
             <plugin>
@@ -521,7 +515,6 @@
                 </property>
             </activation>
             <modules>
-                <module>designer-targetdefinition</module>
                 <module>designer</module>
                 <module>designer-feature</module>
                 <module>designer-product</module>
