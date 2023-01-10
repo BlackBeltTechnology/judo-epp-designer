@@ -142,8 +142,10 @@
               </enabledWhen>
 
            </activity>
-    
+
+<!--    
             <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/org.eclipse.equinox.p2.ui.sdk.install"/>
+-->
 		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/com.genuitec.*"/>
 		    <activityPatternBinding activityId="hu.blackbelt.judo.designer.acvities.disable.extensions" pattern=".*/com.onpositive.*"/>
 
