@@ -4,7 +4,7 @@ Bundle-Name: Judo EPP Designer Bundle
 Bundle-SymbolicName: hu.blackbelt.judo.eclipse.epp.package.designer;singleton:=true
 Bundle-Version: 1.0.0.qualifier
 Bundle-Vendor: BlackBelt Technology
-Bundle-RequiredExecutionEnvironment: JavaSE-11
+Bundle-RequiredExecutionEnvironment: JavaSE-17
 Require-Bundle: org.eclipse.core.runtime;bundle-version="[3.5.0,4.0.0)",
  org.eclipse.emf.ecore.xmi;bundle-version="[2.10.0,3.0.0)",
  org.eclipse.emf.edit.ui;bundle-version="[2.10.0,3.0.0)",
