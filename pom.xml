@@ -49,7 +49,8 @@
         <project-shortname>judo-epp-designer</project-shortname>
         <project-repositoryId>BlackBeltTechnology/judo-epp-designer</project-repositoryId>
 
-        <judo-epp-common-version>4.26.0.20230109_151320_12e789e5_feature_JNG_4204_Java17</judo-epp-common-version>
+        <judo-epp-common-version>4.26.0.20230110_101424_5c3a7fd3_feature_JNG_4204_Java17</judo-epp-common-version>
+
         <judo-tatami-p2-version>1.0.0.20230106_042010_1fcd73cc_develop</judo-tatami-p2-version>
         <epsilon-runtime-eclipse-version>1.5.4.20230104_100116_1be597ba_develop</epsilon-runtime-eclipse-version>
         <judo-esm-ui-preview-version>1.0.0.20230109_162931_12a4e36f_feature_JNG_4204_Java17</judo-esm-ui-preview-version>
