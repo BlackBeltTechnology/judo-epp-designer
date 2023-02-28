@@ -281,7 +281,7 @@
                     <plugin>
                         <artifactId>jdeb</artifactId>
                         <groupId>org.vafer</groupId>
-                        <version>1.9</version>
+                        <version>1.10</version>
                         <executions>
                             <execution>
                                 <id>deb-installer-x86_64</id>
@@ -315,7 +315,7 @@
                     <plugin>
                         <artifactId>jdeb</artifactId>
                         <groupId>org.vafer</groupId>
-                        <version>1.9</version>
+                        <version>1.10</version>
                         <executions>
                             <execution>
                                 <id>deb-installer-aarch64</id>
