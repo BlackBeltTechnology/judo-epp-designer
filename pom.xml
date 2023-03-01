@@ -49,23 +49,23 @@
         <project-shortname>judo-epp-designer</project-shortname>
         <project-repositoryId>BlackBeltTechnology/judo-epp-designer</project-repositoryId>
 
-        <judo-epp-common-version>4.26.0.20230112_142558_abc6093e_develop</judo-epp-common-version>
+        <judo-epp-common-version>4.26.0.20230228_152153_034ddbe7_develop</judo-epp-common-version>
 
-        <judo-tatami-p2-version>1.0.0.20230224_043858_8f44cd53_develop</judo-tatami-p2-version>
-        <epsilon-runtime-eclipse-version>1.5.4.20230207_041509_3d79e9b8_develop</epsilon-runtime-eclipse-version>
-        <judo-esm-ui-preview-version>1.0.0.20230224_044146_1f0d2708_develop</judo-esm-ui-preview-version>
+        <judo-tatami-p2-version>1.0.0.20230301_083845_67f4ec8f_develop</judo-tatami-p2-version>
+        <epsilon-runtime-eclipse-version>1.5.4.20230228_151544_2976a285_develop</epsilon-runtime-eclipse-version>
+        <judo-esm-ui-preview-version>1.0.0.20230301_085211_eac155bf_develop</judo-esm-ui-preview-version>
 
-        <judo-meta-esm-version>1.1.1.20230216_132639_2e2105e8_develop</judo-meta-esm-version>
-		<judo-meta-ui-version>1.0.1.20230213_193724_b9e98a1c_develop</judo-meta-ui-version>
-        <judo-meta-asm-version>1.1.4.20230207_041953_d839053d_develop</judo-meta-asm-version>
-        <judo-meta-expression-version>1.0.5.20230223_142148_3596885b_develop</judo-meta-expression-version>
-        <judo-meta-expression-esm-version>1.0.2.20230224_040753_995e4d60_develop</judo-meta-expression-esm-version>
-        <judo-meta-jcl-version>1.0.2.20230224_013757_a6a825c7_develop</judo-meta-jcl-version>
-        <judo-meta-jql-version>1.0.4.20230131_040907_eb2d118a_develop</judo-meta-jql-version>
-        <judo-meta-measure-version>1.0.2.20230207_042013_39921fb5_develop</judo-meta-measure-version>
-        <judo-meta-script-version>1.0.2.20230224_041000_45fb4743_develop</judo-meta-script-version>
-        <judo-jql-ide-eclipse-version>1.1.0.20230224_040926_aa302387_develop</judo-jql-ide-eclipse-version>
-        <judo-jcl-ide-eclipse-version>1.1.0.20230224_041440_63d21d0f_develop</judo-jcl-ide-eclipse-version>
+        <judo-meta-esm-version>1.2.0.20230301_040922_5d4aca11_develop</judo-meta-esm-version>
+		<judo-meta-ui-version>1.1.0.20230301_040932_6f0a751c_develop</judo-meta-ui-version>
+        <judo-meta-asm-version>1.1.4.20230301_041300_52553682_develop</judo-meta-asm-version>
+        <judo-meta-expression-version>1.0.5.20230301_041516_0da32240_develop</judo-meta-expression-version>
+        <judo-meta-expression-esm-version>1.0.2.20230301_041853_85ec114d_develop</judo-meta-expression-esm-version>
+        <judo-meta-jcl-version>1.0.2.20230301_041314_9b90cd36_develop</judo-meta-jcl-version>
+        <judo-meta-jql-version>1.0.4.20230301_040932_81b5ba16_develop</judo-meta-jql-version>
+        <judo-meta-measure-version>1.0.2.20230301_041300_fd454131_develop</judo-meta-measure-version>
+        <judo-meta-script-version>1.0.2.20230301_042113_6b79a123_develop</judo-meta-script-version>
+        <judo-jql-ide-eclipse-version>1.1.0.20230301_042039_49592428_develop</judo-jql-ide-eclipse-version>
+        <judo-jcl-ide-eclipse-version>1.1.0.20230301_042632_e0a81564_develop</judo-jcl-ide-eclipse-version>
 
         <!--suppress UnresolvedMavenProperty -->
         <logback-test-config>${maven.multiModuleProjectDirectory}/logback-test.xml</logback-test-config>
