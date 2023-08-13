@@ -59,7 +59,7 @@
         <project-shortname>judo-epp-designer</project-shortname>
         <project-repositoryId>BlackBeltTechnology/judo-epp-designer</project-repositoryId>
 
-        <judo-epp-common-version>4.26.0.20230228_152153_034ddbe7_develop</judo-epp-common-version>
+        <judo-epp-common-version>4.28.0.20230811_014253_51992ba6_feature_JNG_5076_JasperIntegration</judo-epp-common-version>
 
         <judo-tatami-p2-version>1.0.0.20230706_192959_1a3d2152_feature_JNG_2424_CopyContainers</judo-tatami-p2-version>
         <epsilon-runtime-eclipse-version>1.5.4.20230310_041023_a04c8e1f_develop</epsilon-runtime-eclipse-version>
