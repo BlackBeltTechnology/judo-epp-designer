@@ -79,6 +79,8 @@
                                     </includes>
                                 </fileSet>
                             </additionalFileSets>
+    						<format>yyyyMMdd-HHmm</format>    						
+    						<strictVersions>true</strictVersions>
                         </configuration>
                     </plugin>
                 </plugins>

@@ -45,8 +45,8 @@
     
     <properties>
         <revision>1.0.0-SNAPSHOT</revision>
-        <maven>3.8.3</maven>
-        <tycho-version>2.7.5</tycho-version>
+        <maven>3.9.4</maven>
+        <tycho-version>4.0.1</tycho-version>
         <tycho-extras-version>${tycho-version}</tycho-extras-version>
         <tycho.scmUrl>scm:git:https://github.com/BlackBeltTechnology/judo-epp-designer.git</tycho.scmUrl>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -221,7 +221,6 @@
                 <artifactId>target-platform-configuration</artifactId>
 
                 <configuration>
-                    <includePackedArtifacts>true</includePackedArtifacts>
                     <executionEnvironment>org.eclipse.justj.openjdk.hotspot.jre.full.stripped-17</executionEnvironment>
                     <!--
                     <resolveWithExecutionEnvironmentConstraints>false</resolveWithExecutionEnvironmentConstraints>
@@ -238,7 +237,7 @@
                     <target>
                         <artifact>
 						    <groupId>hu.blackbelt.judo.eclipse.epp</groupId>
-						    <artifactId>hu.blackbelt.judo.eclipse.epp.package.designer.targetdefinition</artifactId>
+						    <artifactId>hu.blackbelt.judo.eclipse.epp.package.report.targetdefinition</artifactId>
                             <version>${project.version}</version>
                         </artifact>
                     </target>
@@ -255,25 +254,8 @@
             <plugin>
                 <groupId>org.eclipse.tycho</groupId>
                 <artifactId>tycho-packaging-plugin</artifactId>
-                <dependencies>
-                    <dependency>
-                        <groupId>org.eclipse.tycho.extras</groupId>
-                        <artifactId>tycho-buildtimestamp-jgit</artifactId>
-                        <version>${tycho-extras-version}</version>
-                    </dependency>
-                    <dependency>
-                        <groupId>org.eclipse.tycho.extras</groupId>
-                        <artifactId>tycho-sourceref-jgit</artifactId>
-                        <version>${tycho-extras-version}</version>
-                    </dependency>
-                </dependencies>
                 <configuration>
-                    <timestampProvider>jgit</timestampProvider>
-                    <jgit.dirtyWorkingTree>ignore</jgit.dirtyWorkingTree>
                     <format>yyyyMMdd-HHmm</format>
-                    <sourceReferences>
-                        <generate>true</generate>
-                    </sourceReferences>
                 </configuration>
             </plugin>
 
@@ -490,20 +472,6 @@
                 <plugin>
                     <groupId>org.eclipse.tycho</groupId>
                     <artifactId>tycho-source-plugin</artifactId>
-                    <version>${tycho-version}</version>
-                    <configuration>
-                        <archive>
-                            <addMavenDescriptor>false</addMavenDescriptor>
-                        </archive>
-                    </configuration>
-                    <executions>
-                        <execution>
-                            <id>plugin-source</id>
-                            <goals>
-                                <goal>plugin-source</goal>
-                            </goals>
-                        </execution>
-                    </executions>
                 </plugin>
                 <plugin>
                     <groupId>org.eclipse.tycho.extras</groupId>
@@ -526,20 +494,16 @@
                     <version>2.6</version>
                 </plugin>
                 <plugin>
-                    <groupId>org.eclipse.tycho.extras</groupId>
-                    <artifactId>tycho-source-feature-plugin</artifactId>
-                    <version>${tycho-extras-version}</version>
-                    <configuration>
-                        <archive>
-                            <addMavenDescriptor>false</addMavenDescriptor>
-                        </archive>
-                    </configuration>
+                    <groupId>org.eclipse.tycho</groupId>
+                    <artifactId>tycho-source-plugin</artifactId>
+                    <version>${tycho-version}</version>
                     <executions>
                         <execution>
-                            <id>source-feature</id>
-                            <phase>package</phase>
+                            <id>plugin-source</id>
                             <goals>
-                                <goal>source-feature</goal>
+                                <goal>plugin-source</goal>
+                                <goal>feature-source</goal>
+                                <goal>generate-pde-source-header</goal>
                             </goals>
                         </execution>
                     </executions>
