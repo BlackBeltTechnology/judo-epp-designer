@@ -104,7 +104,7 @@
 
         <repository>
             <id>jetty</id>
-            <url>mvn:org.eclipse.jetty:jetty-p2:11.0.9:zip:p2site</url>
+            <url>mvn:org.eclipse.jetty:jetty-p2:10.0.15:zip:p2site</url>
             <layout>p2</layout>
         </repository>
 
