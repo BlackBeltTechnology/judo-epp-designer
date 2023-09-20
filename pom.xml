@@ -60,7 +60,7 @@
         <project-shortname>judo-epp-designer</project-shortname>
         <project-repositoryId>BlackBeltTechnology/judo-epp-designer</project-repositoryId>
 
-        <judo-epp-common-version>4.28.0.20230911_125338_37ffc630_develop</judo-epp-common-version>
+        <judo-epp-common-version>4.29.0-SNAPSHOT</judo-epp-common-version>
 
         <judo-tatami-p2-version>1.0.0.20230914_122806_9e9ce2c9_develop</judo-tatami-p2-version>
         <epsilon-runtime-eclipse-version>1.5.4.20230914_115404_bc7b4442_develop</epsilon-runtime-eclipse-version>
@@ -521,111 +521,6 @@
                 </plugin>
 
 
-                <!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
-                <plugin>
-                    <groupId>org.eclipse.m2e</groupId>
-                    <artifactId>lifecycle-mapping</artifactId>
-                    <version>1.0.0</version>
-                    <configuration>
-                        <lifecycleMappingMetadata>
-                            <pluginExecutions>
-                                <pluginExecution>
-                                    <pluginExecutionFilter>
-                                        <groupId>
-                                            de.smartics.maven.plugin
-                                        </groupId>
-                                        <artifactId>
-                                            buildmetadata-maven-plugin
-                                        </artifactId>
-                                        <versionRange>
-                                            [1,)
-                                        </versionRange>
-                                        <goals>
-                                            <goal>provide-buildmetadata</goal>
-                                        </goals>
-                                    </pluginExecutionFilter>
-                                    <action>
-                                        <ignore />
-                                    </action>
-                                </pluginExecution>
-                                
-                                <pluginExecution>
-                                    <pluginExecutionFilter>
-                                        <groupId>
-                                            org.codehaus.mojo
-                                        </groupId>
-                                        <artifactId>
-                                            properties-maven-plugin
-                                        </artifactId>
-                                        <versionRange>
-                                            [1,)
-                                        </versionRange>
-                                        <goals>
-                                            <goal>read-project-properties</goal>
-                                        </goals>
-                                    </pluginExecutionFilter>
-                                    <action>
-                                        <ignore />
-                                    </action>
-                                </pluginExecution>
-
-                                <pluginExecution>
-                                	<pluginExecutionFilter>
-                                		<groupId>
-                                			org.codehaus.mojo
-                                		</groupId>
-                                		<artifactId>
-                                			flatten-maven-plugin
-                                		</artifactId>
-                                		<versionRange>
-                                			[1.1.0,)
-                                		</versionRange>
-                                		<goals>
-                                			<goal>flatten</goal>
-                                		</goals>
-                                	</pluginExecutionFilter>
-                                	<action>
-                                		<ignore />
-                                	</action>
-                                </pluginExecution>
-                                <pluginExecution>
-                                    <pluginExecutionFilter>
-                                        <groupId>org.codehaus.mojo</groupId>
-                                        <artifactId>
-                                            build-helper-maven-plugin
-                                        </artifactId>
-                                        <versionRange>[1.8,)</versionRange>
-                                        <goals>
-                                            <goal>regex-property</goal>
-                                        </goals>
-                                    </pluginExecutionFilter>
-                                    <action>
-                                        <ignore />
-                                    </action>
-                                </pluginExecution>
-    							<pluginExecution>
-    								<pluginExecutionFilter>
-    									<groupId>
-    										org.eclipse.tycho
-    									</groupId>
-    									<artifactId>
-    										target-platform-configuration
-    									</artifactId>
-    									<versionRange>
-    										[2.5.0,)
-    									</versionRange>
-    									<goals>
-    										<goal>target-platform</goal>
-    									</goals>
-    								</pluginExecutionFilter>
-    								<action>
-    									<ignore />
-    								</action>
-    							</pluginExecution>
-                            </pluginExecutions>
-                        </lifecycleMappingMetadata>
-                    </configuration>
-                </plugin>
             </plugins>
         </pluginManagement>
     </build>
