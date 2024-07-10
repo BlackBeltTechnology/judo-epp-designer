@@ -66,7 +66,7 @@
         <epsilon-runtime-eclipse-version>1.5.4.20240414_042100_3279622b_develop</epsilon-runtime-eclipse-version>
         <judo-esm-ui-preview-version>1.0.0.20240710_041621_48cac1d4_develop</judo-esm-ui-preview-version>
 
-        <judo-meta-esm-version>1.2.0.20240708_233738_070ce126_develop</judo-meta-esm-version>
+        <judo-meta-esm-version>1.2.0.20240709_224441_fd2ce164_feature_JNG_5829_TargetDefienedVipedOut</judo-meta-esm-version>
         <judo-meta-ui-version>1.1.0.20240708_083112_18bbdd70_develop</judo-meta-ui-version>
         <judo-meta-asm-version>1.1.4.20240414_042403_a93471de_develop</judo-meta-asm-version>
         <judo-meta-expression-version>1.0.5.20240414_043040_426cab39_develop</judo-meta-expression-version>
