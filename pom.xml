@@ -99,7 +99,7 @@
     <repositories>
         <repository>
             <id>justj</id>
-            <url>https://download.eclipse.org/justj/jres/21/updates/release/</url>
+            <url>https://download.eclipse.org/justj/jres/17/updates/release/</url>
             <layout>p2</layout>
         </repository>
 
@@ -225,7 +225,7 @@
                 <artifactId>target-platform-configuration</artifactId>
 
                 <configuration>
-                    <executionEnvironment>org.eclipse.justj.openjdk.hotspot.jre.full.stripped-21</executionEnvironment>
+                    <executionEnvironment>org.eclipse.justj.openjdk.hotspot.jre.full.stripped-17</executionEnvironment>
                     <!--
                     <resolveWithExecutionEnvironmentConstraints>false</resolveWithExecutionEnvironmentConstraints>
                     -->
