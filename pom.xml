@@ -46,8 +46,8 @@
     <properties>
         <revision>1.0.0-SNAPSHOT</revision>
         <qualifier>-SNAPSHOT</qualifier>
-        <maven>3.9.4</maven>
-        <tycho-version>4.0.7</tycho-version>
+        <maven>3.9.9</maven>
+        <tycho-version>4.0.9</tycho-version>
         <tycho-extras-version>${tycho-version}</tycho-extras-version>
         <tycho.scmUrl>scm:git:https://github.com/BlackBeltTechnology/judo-epp-designer.git</tycho.scmUrl>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -60,27 +60,27 @@
         <project-shortname>judo-epp-designer</project-shortname>
         <project-repositoryId>BlackBeltTechnology/judo-epp-designer</project-repositoryId>
 
-        <judo-epp-common-version>4.29.0.20240410_065423_a90724bb_develop</judo-epp-common-version>
+        <judo-epp-common-version>4.33.0.20241102_103326_c584a408_feature_JNG_5995_UpdateEclipse</judo-epp-common-version>
 
-        <judo-tatami-p2-version>1.0.0.20241120_103707_887cd904_develop</judo-tatami-p2-version>
-        <epsilon-runtime-eclipse-version>1.5.4.20240414_042100_3279622b_develop</epsilon-runtime-eclipse-version>
-        <judo-esm-ui-preview-version>1.0.0.20241021_040940_38a3e4b7_develop</judo-esm-ui-preview-version>
+        <judo-tatami-p2-version>1.0.0.20241126_015929_689989cb_feature_JNG_5995_UpdateEclipse</judo-tatami-p2-version>
+        <epsilon-runtime-eclipse-version>1.5.4.20241126_014059_3ee55f13_feature_JNG_5995_UpdateEclipse</epsilon-runtime-eclipse-version>
 
-        <judo-meta-esm-version>1.2.0.20241113_173937_86754c01_develop</judo-meta-esm-version>
-        <judo-meta-ui-version>1.1.0.20241108_101226_9e56a9c2_develop</judo-meta-ui-version>
-        <judo-meta-asm-version>1.1.4.20240414_042403_a93471de_develop</judo-meta-asm-version>
-        <judo-meta-expression-version>1.0.5.20240414_043040_426cab39_develop</judo-meta-expression-version>
-        <judo-meta-expression-esm-version>1.0.2.20241114_040701_95202aa5_develop</judo-meta-expression-esm-version>
-        <judo-meta-jcl-version>1.0.2.20240410_091642_ec4b6cd3_develop</judo-meta-jcl-version>
-        <judo-meta-jql-version>1.0.4.20240410_091349_e488ea5d_develop</judo-meta-jql-version>
-        <judo-meta-measure-version>1.0.2.20240414_042420_a2e6a9e7_develop</judo-meta-measure-version>
-        <judo-meta-script-version>1.0.2.20241114_041049_7394065b_develop</judo-meta-script-version>
-        <judo-jql-ide-eclipse-version>1.1.0.20241114_041043_c3e75a61_develop</judo-jql-ide-eclipse-version>
-        <judo-jcl-ide-eclipse-version>1.1.0.20241114_041908_e13861e0_develop</judo-jcl-ide-eclipse-version>
+        <judo-meta-esm-version>1.2.0.20241126_014705_80b360b8_feature_JNG_5995_UpdateEclipse</judo-meta-esm-version>
+        <judo-meta-asm-version>1.1.4.20241126_014654_ff7f91a6_feature_JNG_5995_UpdateEclipse</judo-meta-asm-version>
+        <judo-meta-expression-version>1.0.5.20241126_015206_3381a2ad_feature_JNG_5995_UpdateEclipse</judo-meta-expression-version>
+        <judo-meta-expression-esm-version>1.0.2.20241126_015625_83328a6c_feature_JNG_5995_UpdateEclipse</judo-meta-expression-esm-version>
+        <judo-meta-jcl-version>1.0.2.20241126_014337_19617ebd_feature_JNG_5995_UpdateEclipse</judo-meta-jcl-version>
+        <judo-meta-jql-version>1.0.4.20241126_013900_c599a469_feature_JNG_5995_UpdateEclipse</judo-meta-jql-version>
+        <judo-meta-measure-version>1.0.2.20241126_014704_04debade_feature_JNG_5995_UpdateEclipse</judo-meta-measure-version>
+        <judo-meta-script-version>1.0.2.20241126_015934_d9bc501e_feature_JNG_5995_UpdateEclipse</judo-meta-script-version>
+        <judo-jql-ide-eclipse-version>1.1.0.20241126_015941_a44d71ce_feature_JNG_5995_UpdateEclipse</judo-jql-ide-eclipse-version>
+        <judo-jcl-ide-eclipse-version>1.1.0.20241126_020646_686a6e6e_feature_JNG_5995_UpdateEclipse</judo-jcl-ide-eclipse-version>
         <!--suppress UnresolvedMavenProperty -->
         <logback-test-config>${maven.multiModuleProjectDirectory}/logback-test.xml</logback-test-config>
+        <logback-version>1.5.12</logback-version>
+        <lombok-version>1.18.34</lombok-version>
 
-        <surefire-version>3.0.0-M7</surefire-version>
+        <surefire-version>3.5.1</surefire-version>
 
         <!-- Code Quality-->
         <sonar-maven-plugin-version>3.9.1.2184</sonar-maven-plugin-version>
@@ -88,7 +88,7 @@
         <sonar.java.coveragePlugin>jacoco</sonar.java.coveragePlugin>
         <sonar.language>java</sonar.language>
         <sonar.java.source>${java.version}</sonar.java.source>
-        <jacoco.version>0.8.8</jacoco.version>
+        <jacoco.version>0.8.12</jacoco.version>
 
     </properties>
     <prerequisites>
@@ -111,12 +111,6 @@
         <repository>
             <id>judo-meta-esm</id>
             <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.esm.site:${judo-meta-esm-version}:zip</url>
-            <layout>p2</layout>
-        </repository>
-
-        <repository>
-            <id>judo-meta-ui</id>
-            <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.ui.site:${judo-meta-ui-version}:zip</url>
             <layout>p2</layout>
         </repository>
 
@@ -173,19 +167,7 @@
             <url>mvn:hu.blackbelt.judo:hu.blackbelt.judo.jcl.ide.site:${judo-jcl-ide-eclipse-version}:zip</url>
             <layout>p2</layout>
         </repository>
-
-        <repository>
-            <id>judo-tatami-p2</id>
-            <url>mvn:hu.blackbelt.eclipse:judo-tatami-p2:${judo-tatami-p2-version}:zip:site</url>
-            <layout>p2</layout>
-        </repository>
-
-        <repository>
-            <id>judo-esm-ui-preview</id>
-            <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.esm.ui.preview.site:${judo-esm-ui-preview-version}:zip</url>
-            <layout>p2</layout>
-        </repository>
-
+        
         <repository>
             <id>epsilon-runtime-eclipse</id>
             <url>mvn:hu.blackbelt.epsilon:hu.blackbelt.epsilon.runtime.site:${epsilon-runtime-eclipse-version}:zip:site</url>
@@ -203,7 +185,7 @@
         <dependency>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-classic</artifactId>
-            <version>1.4.11</version>
+            <version>${logback-version}</version>
         </dependency>
     </dependencies>
 
@@ -363,7 +345,7 @@
                         <dependency>
                             <groupId>org.projectlombok</groupId>
                             <artifactId>lombok</artifactId>
-                            <version>1.18.24</version>
+                            <version>${lombok-version}</version>
                         </dependency>
                     </dependencies>
                 </plugin>
