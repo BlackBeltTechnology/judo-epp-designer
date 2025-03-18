@@ -62,19 +62,19 @@
 
         <judo-epp-common-version>4.33.0.20241127_230009_11b7d34a_develop</judo-epp-common-version>
 
-        <judo-tatami-p2-version>1.0.0.20250308_041851_a62986b8_develop</judo-tatami-p2-version>
+        <judo-tatami-p2-version>1.0.0.20250318_041859_70ac77cc_develop</judo-tatami-p2-version>
         <epsilon-runtime-eclipse-version>1.5.4.20250221_041403_bc62954e_develop</epsilon-runtime-eclipse-version>
 
-        <judo-meta-esm-version>1.2.0.20250307_103315_011e6733_develop</judo-meta-esm-version>
+        <judo-meta-esm-version>1.2.0.20250317_191346_679e685e_develop</judo-meta-esm-version>
         <judo-meta-asm-version>1.1.4.20250224_090702_f96624c2_develop</judo-meta-asm-version>
         <judo-meta-expression-version>1.0.5.20250222_041137_c751bf6e_develop</judo-meta-expression-version>
-        <judo-meta-expression-esm-version>1.0.2.20250308_041342_c8cdc695_develop</judo-meta-expression-esm-version>
+        <judo-meta-expression-esm-version>1.0.2.20250318_041424_d29a86d5_develop</judo-meta-expression-esm-version>
         <judo-meta-jcl-version>1.0.2.20250222_041058_ccdd5cb9_develop</judo-meta-jcl-version>
         <judo-meta-jql-version>1.0.4.20250222_040637_1cddfa73_develop</judo-meta-jql-version>
         <judo-meta-measure-version>1.0.2.20250222_040644_be0843f8_develop</judo-meta-measure-version>
-        <judo-meta-script-version>1.0.2.20250308_041703_2dfb0560_develop</judo-meta-script-version>
-        <judo-jql-ide-eclipse-version>1.1.0.20250308_041703_07ded801_develop</judo-jql-ide-eclipse-version>
-        <judo-jcl-ide-eclipse-version>1.1.0.20250308_042603_f0c6fcaf_develop</judo-jcl-ide-eclipse-version>
+        <judo-meta-script-version>1.0.2.20250318_041842_a393da2d_develop</judo-meta-script-version>
+        <judo-jql-ide-eclipse-version>1.1.0.20250318_041849_6a7b4a61_develop</judo-jql-ide-eclipse-version>
+        <judo-jcl-ide-eclipse-version>1.1.0.20250318_042529_5a1c2a5d_develop</judo-jcl-ide-eclipse-version>
         <!--suppress UnresolvedMavenProperty -->
         <logback-test-config>${maven.multiModuleProjectDirectory}/logback-test.xml</logback-test-config>
         <logback-version>1.5.12</logback-version>
