@@ -54,8 +54,8 @@
         <maven.build.timestamp.format>yyyyMMdd-HHmm</maven.build.timestamp.format>
         <build>${maven.build.timestamp}</build>
 
-        <maven.compiler.target>17</maven.compiler.target>
-        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <maven.compiler.source>21</maven.compiler.source>
         
         <project-shortname>judo-epp-designer</project-shortname>
         <project-repositoryId>BlackBeltTechnology/judo-epp-designer</project-repositoryId>
@@ -98,7 +98,7 @@
     <repositories>
         <repository>
             <id>justj</id>
-            <url>https://download.eclipse.org/justj/jres/17/updates/release/</url>
+            <url>https://download.eclipse.org/justj/jres/21/updates/release/</url>
             <layout>p2</layout>
         </repository>
 
@@ -203,7 +203,7 @@
                 <artifactId>target-platform-configuration</artifactId>
 
                 <configuration>
-                    <executionEnvironment>org.eclipse.justj.openjdk.hotspot.jre.full.stripped-17</executionEnvironment>
+                    <executionEnvironment>org.eclipse.justj.openjdk.hotspot.jre.full.stripped-21</executionEnvironment>
                     <!--
                     <resolveWithExecutionEnvironmentConstraints>false</resolveWithExecutionEnvironmentConstraints>
                     -->
