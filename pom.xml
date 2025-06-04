@@ -62,19 +62,19 @@
 
         <judo-epp-common-version>4.35.0.20250602_084007_7078e337_feature_JNG_6310_UpdateEpsilon</judo-epp-common-version>
 
-        <judo-tatami-p2-version>1.0.0.20250602_091940_c3b3fd5d_feature_JNG_6310_UpdateEpsilon</judo-tatami-p2-version>
-        <epsilon-runtime-eclipse-version>2.8.0.20250602_084050_dbf00519_feature_JNG_6310_UpdateEpsilon</epsilon-runtime-eclipse-version>
+        <judo-tatami-p2-version>1.0.0.20250604_011749_83fa889e_feature_JNG_6310_UpdateEpsilon</judo-tatami-p2-version>
+        <epsilon-runtime-eclipse-version>2.8.0.20250604_010329_52e113a0_feature_JNG_6310_UpdateEpsilon</epsilon-runtime-eclipse-version>
 
-        <judo-meta-esm-version>1.2.0.20250602_090710_bb51535f_feature_JNG_6310_UpdateEpsilon</judo-meta-esm-version>
-        <judo-meta-asm-version>1.1.4.20250602_090702_148f6b2e_feature_JNG_6310_UpdateEpsilon</judo-meta-asm-version>
-        <judo-meta-expression-version>1.0.5.20250602_091457_09e1d468_feature_JNG_6310_UpdateEpsilon</judo-meta-expression-version>
-        <judo-meta-expression-esm-version>1.0.2.20250602_091825_45165844_feature_JNG_6310_UpdateEpsilon</judo-meta-expression-esm-version>
-        <judo-meta-jcl-version>1.0.2.20250602_091449_cb254dd3_feature_JNG_6310_UpdateEpsilon</judo-meta-jcl-version>
-        <judo-meta-jql-version>1.0.4.20250602_090807_7bc1d933_feature_JNG_6310_UpdateEpsilon</judo-meta-jql-version>
-        <judo-meta-measure-version>1.0.2.20250602_090652_b12c43f7_feature_JNG_6310_UpdateEpsilon</judo-meta-measure-version>
-        <judo-meta-script-version>1.0.2.20250602_092322_042de9ef_feature_JNG_6310_UpdateEpsilon</judo-meta-script-version>
-        <judo-jql-ide-eclipse-version>1.1.0.20250602_092230_fe72739a_feature_JNG_6310_UpdateEpsilon</judo-jql-ide-eclipse-version>
-        <judo-jcl-ide-eclipse-version>1.1.0.20250602_092835_91e3cd48_feature_JNG_6310_UpdateEpsilon</judo-jcl-ide-eclipse-version>
+        <judo-meta-esm-version>1.2.0.20250604_010830_2e13c187_feature_JNG_6310_UpdateEpsilon</judo-meta-esm-version>
+        <judo-meta-asm-version>1.1.4.20250604_010838_37156b2f_feature_JNG_6310_UpdateEpsilon</judo-meta-asm-version>
+        <judo-meta-expression-version>1.0.5.20250604_013133_bff7d9b3_feature_JNG_6310_UpdateEpsilon</judo-meta-expression-version>
+        <judo-meta-expression-esm-version>1.0.2.20250604_013428_6b7dd10a_feature_JNG_6310_UpdateEpsilon</judo-meta-expression-esm-version>
+        <judo-meta-jcl-version>1.0.2.20250604_010907_02ee9624_feature_JNG_6310_UpdateEpsilon</judo-meta-jcl-version>
+        <judo-meta-jql-version>1.0.4.20250604_010324_c0fd26d0_feature_JNG_6310_UpdateEpsilon</judo-meta-jql-version>
+        <judo-meta-measure-version>1.0.2.20250604_010910_49562b37_feature_JNG_6310_UpdateEpsilon</judo-meta-measure-version>
+        <judo-meta-script-version>1.0.2.20250604_013658_722b0e4e_feature_JNG_6310_UpdateEpsilon</judo-meta-script-version>
+        <judo-jql-ide-eclipse-version>1.1.0.20250604_013631_c551f339_feature_JNG_6310_UpdateEpsilon</judo-jql-ide-eclipse-version>
+        <judo-jcl-ide-eclipse-version>1.1.0.20250604_014351_c2f3ebe2_feature_JNG_6310_UpdateEpsilon</judo-jcl-ide-eclipse-version>
         <!--suppress UnresolvedMavenProperty -->
         <logback-test-config>${maven.multiModuleProjectDirectory}/logback-test.xml</logback-test-config>
         <logback-version>1.5.12</logback-version>
@@ -529,7 +529,7 @@
                     <plugin>
                         <groupId>org.simplify4u.plugins</groupId>
                         <artifactId>sign-maven-plugin</artifactId>
-                        <version>1.0.1</version>
+                        <version>1.1.0</version>
                         <executions>
                             <execution>
                                 <goals>
