@@ -62,7 +62,6 @@
 
         <judo-epp-common-version>4.35.0.20250602_084007_7078e337_feature_JNG_6310_UpdateEpsilon</judo-epp-common-version>
 
-        <judo-tatami-p2-version>1.0.0.20250604_125406_fe1a742f_feature_JNG_6310_UpdateEpsilon</judo-tatami-p2-version>
         <epsilon-runtime-eclipse-version>2.8.0.20250604_121744_111a09ff_feature_JNG_6310_UpdateEpsilon</epsilon-runtime-eclipse-version>
 
         <judo-meta-esm-version>1.2.0.20250604_124539_2f70b2bb_feature_JNG_6310_UpdateEpsilon</judo-meta-esm-version>
