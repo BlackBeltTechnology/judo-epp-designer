@@ -71,9 +71,9 @@
         <judo-meta-jcl-version>1.0.2.20250820_074655_81b68a9b_develop</judo-meta-jcl-version>
         <judo-meta-jql-version>1.0.4.20250820_074230_9d12e127_develop</judo-meta-jql-version>
         <judo-meta-measure-version>1.0.2.20250820_074920_7f26d068_develop</judo-meta-measure-version>
-        <judo-meta-script-version>1.0.2.20250820_080052_8727aece_develop</judo-meta-script-version>
+        <judo-meta-script-version>1.0.2.20250920_041552_6df9eab9_develop</judo-meta-script-version>
         <judo-jql-ide-eclipse-version>1.1.0.20250820_080022_f969647d_develop</judo-jql-ide-eclipse-version>
-        <judo-jcl-ide-eclipse-version>1.1.0.20250820_080844_da9cbe81_develop</judo-jcl-ide-eclipse-version>
+        <judo-jcl-ide-eclipse-version>1.1.0.20250920_042120_eb744c61_develop</judo-jcl-ide-eclipse-version>
         <!--suppress UnresolvedMavenProperty -->
         <logback-test-config>${maven.multiModuleProjectDirectory}/logback-test.xml</logback-test-config>
         <logback-version>1.5.12</logback-version>
