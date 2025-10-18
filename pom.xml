@@ -625,7 +625,7 @@
 									<serverId>judong-distribution</serverId>
                                     <fromDir>${basedir}/designer-product/target/products</fromDir>
                                     <includes>*.tar.gz,*.zip,*.exe,*.deb,*.rpm</includes>
-                                    <url>dav:https://repository.judo.technology/repository/p2-judong/</url>
+                                    <url>dav:https://repository.judo.technology/repository/p2-judong-upstream/</url>
 									<toDir>${project-shortname}/${project.version}</toDir>
 								</configuration>
 							</execution>
