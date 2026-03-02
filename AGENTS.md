@@ -1,0 +1,148 @@
+# Judo EPP Designer - Project Documentation
+
+## Project Overview
+
+**Repository:** BlackBeltTechnology/judo-epp-designer
+**License:** Eclipse Public License 2.0 (EPL-2.0)
+**Java Version:** 21 (JavaSE-21)
+**Build System:** Maven 3.9.9 with Tycho 4.0.13 (Eclipse build tooling)
+
+1. **Eclipse Packaging Project (EPP):** Assembles a branded Eclipse RCP desktop application called "Judo Designer" that bundles modeling tools and Judo-specific language support into a single IDE product.
+2. **Product Branding:** Provides custom splash screen, about dialog, launcher icons, welcome page, and UI activity filters that hide irrelevant Eclipse features (debug, search, etc.) to present a focused modeling experience.
+3. **Feature Aggregation:** Collects upstream Judo ecosystem plugins (ESM/ASM metamodels, JQL/JCL language IDEs, Epsilon scripting, Sirius modeling) along with Eclipse platform features (JDT, M2E, Marketplace Client) into a single installable feature.
+4. **Multi-Platform Distribution:** Builds platform-specific archives (tar.gz for Linux/macOS, zip for Windows) and native installers (NSIS .exe, .deb, .rpm) for five OS/arch combinations.
+
+## Directory Structure
+
+```
+judo-epp-designer/
+├── designer/                  # Eclipse plugin - product branding & UI customization
+│   ├── META-INF/MANIFEST.MF   # OSGi bundle manifest
+│   ├── plugin.xml              # Eclipse extension points (product, navigator filters, activities)
+│   ├── plugin_customization.ini # Eclipse preference defaults
+│   ├── images/                 # Splash screen, about image, branding graphics
+│   └── icons/                  # Application icons (various sizes and formats)
+├── designer-feature/           # Eclipse feature - dependency aggregation
+│   └── feature.xml             # Feature includes and plugin dependencies
+├── designer-product/           # Eclipse repository - product definition & packaging
+│   ├── *.product               # Product definition file
+│   ├── icons/                  # Launcher icons per platform
+│   └── pom.xml                 # Installer build profiles (NSIS, deb, rpm)
+├── .github/
+│   └── workflows/              # GitHub Actions CI/CD pipelines
+├── .mvn/
+│   └── extensions.xml          # Tycho build extension registration
+├── pom.xml                     # Parent POM - all version properties and P2 repositories
+└── logback-test.xml            # Test logging configuration
+```
+
+## Core Modules
+
+### Product Layer
+
+| Module | Type | Purpose |
+|--------|------|---------|
+| `designer/` | `eclipse-plugin` | OSGi bundle (`hu.blackbelt.judo.eclipse.epp.package.designer`) providing product branding: splash screen, about dialog, intro page, navigator content filters (hides `*.aird` files), perspective extensions (launch actions in Sirius modeling perspective), and UI activity bindings that disable irrelevant Eclipse features |
+| `designer-feature/` | `eclipse-feature` | Feature (`hu.blackbelt.judo.eclipse.epp.package.designer.feature`) aggregating the designer plugin with M2E plugins (archetype, core, JDT, profiles, sourcelookup, APT) and declaring imports on Eclipse platform, EMF, P2, Sirius, and JDT bundles |
+| `designer-product/` | `eclipse-repository` | Product definition (`hu.blackbelt.judo.eclipse.epp.package.designer.product`) that materializes the full IDE with JustJ OpenJDK 21 runtime, Sirius IDE UI, JDT, M2E, Eclipse Marketplace Client, and all Judo modeling features |
+
+## Technology Stack
+
+### Core Technologies
+- **Eclipse RCP** — Rich Client Platform base application framework
+- **Eclipse Sirius** — Graphical modeling workbench (runtime IDE UI + properties)
+- **Eclipse EMF** — Eclipse Modeling Framework for metamodel handling
+- **Eclipse JDT** — Java Development Tools
+- **Eclipse M2E** — Maven integration for Eclipse
+- **Epsilon Runtime** — Model-to-model/model-to-text transformation engine (v2.8.0)
+- **Judo Meta-ESM / Meta-ASM** — Judo Entity State Model and Abstract State Model metamodels
+- **Judo JQL/JCL IDE** — Judo Query Language and Judo Configuration Language editor support
+- **Lombok** — Java annotation processor (v1.18.34, bundled as javaagent in the product)
+- **JustJ OpenJDK 21** — Bundled JRE shipped with the product
+
+### Build & Quality
+- **Maven 3.9.9** with Maven Wrapper (`./mvnw`)
+- **Tycho 4.0.13** — Maven plugins for building Eclipse/OSGi artifacts
+- **Flatten Maven Plugin** — CI-friendly `${revision}` versioning
+- **JaCoCo** (v0.8.12) — Code coverage
+- **SonarQube** (v3.9.1) — Static analysis
+- **Surefire** (v3.5.1) — Test execution with `--add-opens` for Java module access
+
+## Build Commands
+
+```bash
+# Full build (current platform only)
+./mvnw clean install
+
+# Run tests
+./mvnw clean test
+
+# Build for all platforms (as CI does)
+CI=true ./mvnw clean install
+
+# Skip sub-modules (parent-only build)
+./mvnw clean install -DskipModules=true
+```
+
+### Maven Profiles
+
+| Profile | Purpose |
+|---------|---------|
+| `modules` | Activates sub-modules — enabled by default unless `-DskipModules=true` |
+| `sign-artifacts` | Signs Maven artifacts with simplify4u sign-maven-plugin |
+| `release-dummy` | Deploys to local `/tmp/` directory for testing |
+| `release-judong` | Deploys to Nexus JudoNG snapshot/release repository |
+| `release-central` | Deploys to Maven Central via OSSRH with nexus-staging-maven-plugin |
+| `release-p2-judong` | Uploads product archives to P2 JudoNG repository via WebDAV |
+| `target-ci` | Auto-activated when `CI=true`; builds for all 5 platform/arch targets |
+| `mac-aarch64`, `mac-x86_64` | Auto-detected on macOS; targets respective architecture |
+| `linux-aarch64`, `linux-x86_64` | Auto-detected on Linux; targets respective architecture |
+| `windows` | Auto-detected on Windows; targets x86_64 |
+| `generate-github-asciidoc-diagrams` | Generates PNG diagrams from AsciiDoc PlantUML sources |
+| `update-source-code-license` | Updates EPL-2.0 license headers in Java source files |
+
+## Key Configuration Files
+
+| File | Purpose |
+|------|---------|
+| `pom.xml` | Parent POM with all Judo ecosystem version properties, P2 repository URLs, and build plugin configuration |
+| `designer/plugin.xml` | Eclipse extension points: product definition, navigator content filters, perspective extensions, UI activity bindings |
+| `designer/META-INF/MANIFEST.MF` | OSGi bundle manifest with required bundles and execution environment |
+| `designer/plugin_customization.ini` | Default Eclipse preference overrides for the product |
+| `designer-feature/feature.xml` | Feature definition listing included plugins (M2E suite) and required imports |
+| `designer-product/*.product` | Product definition: launcher args, VM args, splash config, included features, OSGi start levels |
+| `.mvn/extensions.xml` | Registers Tycho build extension for Maven |
+| `logback-test.xml` | Logback configuration for test execution |
+
+## Development Environment
+
+**Required:**
+- Java 21 JDK
+- Maven 3.9.9+ (or use the included `./mvnw` wrapper)
+
+**Recommended IDE:**
+- Eclipse IDE (dogfooding with Judo Designer itself) or IntelliJ IDEA
+- For VS Code / Zed: IDE settings are provided in `.vscode/settings.json` and `.zed/settings.json`
+
+## Git Workflow
+
+- **Main Branch:** `develop`
+- **Release Branch:** `master`
+- **Versioning:** CI-friendly `${revision}` property (default `1.0.0-SNAPSHOT`), resolved by flatten-maven-plugin
+- **Branch Naming:** `feature/JNG-xxx`, `bugfix/JNG-xxx`, `support/JNG-xxx`, `hotfix/JNG-xxx`
+- **Commit Rule:** Every commit must reference a JIRA ticket number (`JNG-xxx`)
+- **CI/CD:** GitHub Actions with automated build, release PR creation, version bumping, and changelog generation
+
+## Important Notes
+
+1. **P2 Repository Resolution:** All Eclipse/Judo dependencies are resolved from P2 repositories using `mvn:` URL schemes in the parent POM. If a dependency version property is changed, verify the corresponding P2 site URL resolves correctly.
+2. **Platform-Specific Builds:** Local builds only target your current OS/architecture. To build for all platforms (as CI does), set `CI=true`.
+3. **Bundled JRE:** The product ships with JustJ OpenJDK 21. The JRE is pulled from `https://download.eclipse.org/justj/jres/21/updates/release/`.
+4. **Lombok as Javaagent:** The product configures `-javaagent:lombok.jar` in VM arguments for all platforms. Lombok is bundled directly in the product distribution.
+5. **UI Activity Filtering:** The `plugin.xml` extensively uses Eclipse UI activities to hide features not relevant to Judo modeling (debug perspectives, search views, JDT wizards, Ant, Buildship, EGit, etc.). When adding new Eclipse features, check if they need activity pattern bindings.
+6. **No Application Source Code:** This project contains no Java application source code — it is purely a product packaging project. All functional code lives in the upstream Judo ecosystem modules (judo-meta-esm, judo-jql-ide-eclipse, etc.).
+
+## Related Documentation
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution guidelines with build commands and project structure
+- [.github/CIFLOW.md](.github/CIFLOW.md) — CI/CD pipeline documentation with workflow diagrams
