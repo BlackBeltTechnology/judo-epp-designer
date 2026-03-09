@@ -2,6 +2,7 @@
 
 ## Project Overview
 
+
 **Repository:** BlackBeltTechnology/judo-epp-designer
 **License:** Eclipse Public License 2.0 (EPL-2.0)
 **Java Version:** 21 (JavaSE-21)
@@ -11,6 +12,17 @@
 2. **Product Branding:** Provides custom splash screen, about dialog, launcher icons, welcome page, and UI activity filters that hide irrelevant Eclipse features (debug, search, etc.) to present a focused modeling experience.
 3. **Feature Aggregation:** Collects upstream Judo ecosystem plugins (ESM/ASM metamodels, JQL/JCL language IDEs, Epsilon scripting, Sirius modeling) along with Eclipse platform features (JDT, M2E, Marketplace Client) into a single installable feature.
 4. **Multi-Platform Distribution:** Builds platform-specific archives (tar.gz for Linux/macOS, zip for Windows) and native installers (NSIS .exe, .deb, .rpm) for five OS/arch combinations.
+
+## Code Instructions
+
+1. First think through the problem, read the codebase for relevant files.
+2. Before you make any major changes, check in with me and I will verify the plan.
+3. Please every step of the way just give me a high level explanation of what changes you made.
+4. Make every task and code change you do as simple as possible. We want to avoid making any massive or complex changes. Every change should impact as little code as possible. Everything is about simplicity.
+5. Maintain a documentation file that describes how the architecture of the app works inside and out.
+6. Never speculate about code you have not opened. If the user references a specific file, you MUST read the file before answering. Make sure to investigate and read relevant files BEFORE answering questions about the codebase. Never make any claims about code before investigating unless you are certain of the correct answer - give grounded and hallucination-free answers.
+7. For implementation use TDD (Test-Driven Development): write or update tests first to define the expected behaviour, verify they fail, then write the minimal implementation to make them pass.
+8. Use DRY (Don't Repeat Yourself): extract reusable logic into separate classes, utilities, or components. If the same pattern appears in multiple places, refactor it into a shared helper.
 
 ## Directory Structure
 
