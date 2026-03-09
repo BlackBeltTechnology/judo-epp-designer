@@ -1,0 +1,29 @@
+# Judo EPP Designer
+
+> Eclipse Packaging Project (EPP) that assembles a branded Eclipse RCP desktop IDE called "Judo Designer", bundling JUDO modeling tools (Editor Specific Model / Architecture Specific Model metamodels, JQL/JCL language editors, Sirius graphical modeling) into a single multi-platform distribution.
+
+Key facts:
+- Java 21, Eclipse RCP application (no application source code — purely product packaging)
+- Maven 3.9.9 with Tycho 4.0.13 (Eclipse/OSGi build tooling), 3 modules
+- Bundles Eclipse Sirius, EMF, JDT, M2E, Epsilon runtime, Lombok, and JustJ OpenJDK 21
+- Builds platform-specific archives (tar.gz, zip) and native installers (NSIS .exe, .deb, .rpm) for Linux, macOS, and Windows
+- License: Eclipse Public License 2.0 (EPL-2.0)
+
+## Docs
+
+- [AGENTS.md](AGENTS.md): Comprehensive project documentation — architecture, build commands, module descriptions, technology stack, and development environment
+- [CONTRIBUTING.md](CONTRIBUTING.md): Contribution guidelines with build commands and project structure
+- [.github/CIFLOW.md](.github/CIFLOW.md): CI/CD pipeline documentation with workflow diagrams
+
+## Modules
+
+- [designer/META-INF/MANIFEST.MF](designer/META-INF/MANIFEST.MF): Eclipse plugin providing product branding — splash screen, about dialog, intro page, navigator content filters, perspective extensions, and UI activity bindings that hide irrelevant Eclipse features
+- [designer-feature/feature.xml](designer-feature/feature.xml): Eclipse feature aggregating the designer plugin with M2E plugins and declaring imports on Eclipse platform, EMF, P2, Sirius, and JDT bundles
+- [designer-product/hu.blackbelt.judo.eclipse.epp.package.designer.product](designer-product/hu.blackbelt.judo.eclipse.epp.package.designer.product): Product definition that materializes the full IDE with JustJ OpenJDK 21 runtime, Sirius, JDT, M2E, Marketplace Client, and all JUDO modeling features
+
+## Optional
+
+- [pom.xml](pom.xml): Parent POM with all JUDO ecosystem version properties, P2 repository URLs, and build plugin configuration
+- [.github/workflows/build.yml](.github/workflows/build.yml): CI build pipeline
+- [.github/workflows/release.yml](.github/workflows/release.yml): Release pipeline
+- [LICENSE.txt](LICENSE.txt): EPL-2.0 license text
