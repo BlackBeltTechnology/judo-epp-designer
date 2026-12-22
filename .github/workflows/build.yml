@@ -55,14 +55,14 @@ jobs:
           servers: >
             [
                 {
-                    "id": "judong-nexus-mirror",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                    "id": "judong",
+                    "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                    "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
                 },
                 {
-                    "id": "judong-nexus-distribution",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
+                    "id": "judong-distribution",
+                    "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                    "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
                 },
                 {
                     "id": "ossrh",
@@ -71,14 +71,6 @@ jobs:
                 }
             ]
 
-          mirrors: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "mirrorOf": "*",
-                    "url": "https://nexus.judo.technology/repository/maven-judong/"
-                 }
-            ]
 
       - name: 🔢 Calculate version number
         id: version
@@ -199,21 +191,21 @@ jobs:
             ========
 
             ***MacOS (Intel)***: 
-            https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-macosx.cocoa.x86_64.tar.gz
+            https://repository.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-macosx.cocoa.x86_64.tar.gz
             ***MacOS (Apple silicon)***: 
-            https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-macosx.cocoa.aarch64.tar.gz
+            https://repository.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-macosx.cocoa.aarch64.tar.gz
             ***Linux (x86_64)***: 
-            https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-linux.gtk.x86_64.tar.gz
+            https://repository.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-linux.gtk.x86_64.tar.gz
             ***Linux (aarch64)***: 
-            https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-linux.gtk.aarch64.tar.gz
+            https://repository.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-linux.gtk.aarch64.tar.gz
             ***Linux Debian/Ubuntu (x86_64)***: 
-            https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-linux.gtk.x86_64_all.deb
+            https://repository.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-linux.gtk.x86_64_all.deb
             ***Linux Debian/Ubuntu (aarch64)***: 
-            https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-linux.gtk.aarch64_all.deb
+            https://repository.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-linux.gtk.aarch64_all.deb
             ***Windows ZIP***: 
-            https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-win32.win32.x86_64.zip
+            https://repository.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-win32.win32.x86_64.zip
             ***Windows Installer***: 
-            https://nexus.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-win32.win32.x86_64.exe
+            https://repository.judo.technology/repository/p2/judo-epp-designer/${{ steps.version.outputs.version }}/judo-designer_${{ steps.version.outputs.version }}-win32.win32.x86_64.exe
           draft: true
           prerelease: true
 

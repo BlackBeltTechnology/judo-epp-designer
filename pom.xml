@@ -1,3 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     
@@ -93,93 +94,88 @@
     <prerequisites>
         <maven>3.5.0</maven>
     </prerequisites>
-
     <repositories>
         <repository>
             <id>justj</id>
             <url>https://download.eclipse.org/justj/jres/21/updates/release/</url>
             <layout>p2</layout>
         </repository>
-
         <repository>
             <id>jetty</id>
             <url>mvn:org.eclipse.jetty:jetty-p2:10.0.15:zip:p2site</url>
             <layout>p2</layout>
         </repository>
-
         <repository>
             <id>judo-meta-esm</id>
             <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.esm.site:${judo-meta-esm-version}:zip</url>
             <layout>p2</layout>
         </repository>
-
         <repository>
             <id>judo-meta-asm</id>
             <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.asm.site:${judo-meta-asm-version}:zip</url>
             <layout>p2</layout>
         </repository>
-
         <repository>
             <id>judo-meta-expression</id>
             <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.expression.site:${judo-meta-expression-version}:zip</url>
             <layout>p2</layout>
         </repository>
-
         <repository>
             <id>judo-meta-expression-esm</id>
             <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.expression.esm.site:${judo-meta-expression-esm-version}:zip</url>
             <layout>p2</layout>
         </repository>
-
         <repository>
             <id>judo-meta-jql</id>
             <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.jql.site:${judo-meta-jql-version}:zip</url>
             <layout>p2</layout>
         </repository>
-
         <repository>
             <id>judo-meta-jcl</id>
             <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.jcl.site:${judo-meta-jcl-version}:zip</url>
             <layout>p2</layout>
         </repository>
-
         <repository>
             <id>judo-meta-script</id>
             <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.script.site:${judo-meta-script-version}:zip</url>
             <layout>p2</layout>
         </repository>
-
         <repository>
             <id>judo-meta-measure</id>
             <url>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.measure.site:${judo-meta-measure-version}:zip</url>
             <layout>p2</layout>
         </repository>
-
         <repository>
             <id>judo-jql-ide-eclipse</id>
             <url>mvn:hu.blackbelt.judo:hu.blackbelt.judo.jql.ide.site:${judo-jql-ide-eclipse-version}:zip</url>
             <layout>p2</layout>
         </repository>
-
         <repository>
             <id>judo-jcl-ide-eclipse</id>
             <url>mvn:hu.blackbelt.judo:hu.blackbelt.judo.jcl.ide.site:${judo-jcl-ide-eclipse-version}:zip</url>
             <layout>p2</layout>
         </repository>
-        
         <repository>
             <id>epsilon-runtime-eclipse</id>
             <url>mvn:hu.blackbelt.epsilon:hu.blackbelt.epsilon.runtime.site:${epsilon-runtime-eclipse-version}:zip:site</url>
             <layout>p2</layout>
         </repository>
-
         <repository>
             <id>judo-epp-commons</id>
             <url>mvn:hu.blackbelt.judo.eclipse.epp:hu.blackbelt.judo.eclipse.epp.package.common.site:${judo-epp-common-version}:zip</url>
             <layout>p2</layout>
         </repository>
+        <repository>
+            <id>judong</id>
+            <url>https://repository.judo.technology/repository/maven-judong/</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
     </repositories>
-
     <dependencies>
         <dependency>
             <groupId>ch.qos.logback</groupId>
@@ -263,8 +259,7 @@
 					<flattenMode>resolveCiFriendliesOnly</flattenMode>
                     <pomElements>
                         <dependencies>flatten</dependencies>
-                        <repositories>flatten</repositories>
-                    </pomElements>
+                        <repositories>flatten</repositories></pomElements>
 				</configuration>
 				<executions>
 					<execution>
@@ -559,14 +554,14 @@
 			<id>release-judong</id>
 			<distributionManagement>
 				<snapshotRepository>
-					<id>judong-nexus-distribution</id>
+					<id>judong-distribution</id>
 					<!--suppress UnresolvedMavenProperty -->
-					<url>https://nexus.judo.technology/repository/maven-judong-snapshots/</url>
+					<url>https://repository.judo.technology/repository/maven-judong-upstream/</url>
 				</snapshotRepository>
 				<repository>
-					<id>judong-nexus-distribution</id>
+					<id>judong-distribution</id>
 					<!--suppress UnresolvedMavenProperty -->
-					<url>https://nexus.judo.technology/repository/maven-judong-snapshots/</url>
+					<url>https://repository.judo.technology/repository/maven-judong-upstream/</url>
 				</repository>
 			</distributionManagement>
 		</profile>
@@ -627,10 +622,10 @@
 									<goal>upload</goal>
 								</goals>
 								<configuration>
-									<serverId>judong-nexus-distribution</serverId>
+									<serverId>judong-distribution</serverId>
                                     <fromDir>${basedir}/designer-product/target/products</fromDir>
                                     <includes>*.tar.gz,*.zip,*.exe,*.deb,*.rpm</includes>
-                                    <url>dav:https://nexus.judo.technology/repository/p2-judong/</url>
+                                    <url>dav:https://repository.judo.technology/repository/p2-judong-upstream/</url>
 									<toDir>${project-shortname}/${project.version}</toDir>
 								</configuration>
 							</execution>
@@ -913,7 +908,7 @@
                                         <toc>left</toc>
                                         <icons>font</icons>
                                         <sectanchors>true</sectanchors>
-                                        <idprefix />
+                                        <idprefix/>
                                         <idseparator>-</idseparator>
                                     </attributes>
                                 </configuration>
