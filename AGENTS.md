@@ -76,7 +76,7 @@ judo-epp-designer/
 - **Maven 3.9.9** with Maven Wrapper (`./mvnw`)
 - **Tycho 4.0.13** — Maven plugins for building Eclipse/OSGi artifacts
 - **Flatten Maven Plugin** — CI-friendly `${revision}` versioning
-- **JaCoCo** (v0.8.12) — Code coverage
+- **JaCoCo** (v0.8.16) — Code coverage
 - **SonarQube** (v3.9.1) — Static analysis
 - **Surefire** (v3.5.1) — Test execution with `--add-opens` for Java module access
 
