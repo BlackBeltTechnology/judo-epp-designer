@@ -1,0 +1,10 @@
+[
+  {
+    "path": "designer-product/src/deb/control",
+    "reason": "Shipped as it is, a file here would become part of the product: installer control files"
+  },
+  {
+    "path": "designer-product/src/rpm",
+    "reason": "Shipped as it is, a file here would become part of the product: installer control files"
+  }
+]
